@@ -1,0 +1,280 @@
+{
+ "checked": "2026-12-13",
+ "method": "Αυτόματος καθημερινός έλεγχος",
+ "items": [
+  {
+   "id": "deddie-ischys-prosforas-1012",
+   "cat": "law",
+   "date": "2026-12-10",
+   "t": "ΔΕΔΔΗΕ: ισχύς Προσφοράς/Σύμβασης Σύνδεσης από 15/9/2026 και νέο έντυπο ενεργοποίησης",
+   "x": "Για σταθμούς αυτοκατανάλωσης (άρθρα 13, 13α) με ταυτοχρονισμένο ή εικονικό συμψηφισμό που είχαν Οριστική Προσφορά ή Σύμβαση Σύνδεσης αλλά δεν λειτούργησαν, η ισχύς εκκινεί από 15/9/2026 (άρθρο 15 παρ. 1–2 ΥΑ 102876/1958)· ακυρωμένες αιτήσεις αναβιώνουν με «Επιστολή Ενδιαφέροντος» στο ape.deddie.gr, χωρίς δυνατότητα επιδότησης ΤΑΑ. Εκδόθηκε επικαιροποιημένο έντυπο «Αίτησης Ενεργοποίησης Σύνδεσης» (Δεκ. 2026) με συνημμένα 3.1–3.15, π.χ. ΥΔ προστασιών (3.8: περιορισμός 73% όπου ισχύει, ρυθμίσεις αποθήκευσης), πιστοποιητικά EN 50549/RfG και ΥΔ τηλεποπτείας για ΦΒ >400 kW.",
+   "st": "Σε ισχύ",
+   "sc": "ok",
+   "src": [
+    [
+     "ΔΕΔΔΗΕ (ανακοίνωση)",
+     "https://www.deddie.gr/el/anakoinosi-tou-deddie-anaforika-me-tin-diarkeia-ischyos-tis-oristikis-prosforas-syndesis-i-tis-symvasis-syndesis-gia-tous-stathmous-aftokatanalosis-me-taftochronismeno-kai-eikoniko-taftochronismeno-s/"
+    ],
+    [
+     "ΔΕΔΔΗΕ (έντυπο ενεργοποίησης Δεκ. 2026)",
+     "https://www.deddie.gr/wp-content/uploads/2026/12/Entypo-Aitisis-Energopoiisis-Syndesis-gia-stathmo-Taftochronismenou-i-Eikonikou-Taftochronismenou-Simpsifismou_dekembrios-2026-2.pdf"
+    ]
+   ],
+   "imp": true
+  },
+  {
+   "id": "dam-ape-dimoi",
+   "cat": "sub",
+   "date": "2026-11-09",
+   "due": "2027-11-30",
+   "t": "Μεγαλόπολη: ΑΠΕ για τις ενεργειακές δαπάνες των Δήμων (ΠΔΑΜ)",
+   "x": "Πρόσκληση 2.2.5.5_5.2.11 μόνο για Δήμους· 3 εκατ. € για το ΕΣΔΙΜ Μεγαλόπολης (20 εκατ. € συνολικά). Έργα ΑΠΕ έως 2 MW με net-billing, virtual net-billing ή μηδενική έγχυση, μαζί με αποθήκευση και σύνδεση. Υποβολή 16/11/2026–30/11/2027· η σελίδα δεν ονομάζει ρητά Τρίπολη, Γορτυνία ή Οιχαλία ως δικαιούχους.",
+   "st": "Ανοιχτή πρόσκληση",
+   "sc": "ok",
+   "src": [
+    [
+     "ΕΥΔΑΜ",
+     "https://eydam.gr/en/9-11-2026-prosklisi-gia-tin-ypovoli-protaseon-sto-programma-dikaii-anaptyxiaki-metavasi-me-titlo-paragogi-energeias-apo-tin-ape-gia-tin-kalypsi-ton-energeiakon-dapanon-ton-dimon/"
+    ]
+   ],
+   "imp": true
+  },
+  {
+   "id": "apothikefsi-epix-1112",
+   "cat": "due",
+   "date": "2026-11-18",
+   "due": "2026-12-11",
+   "t": "«Συστήματα Αποθήκευσης στις Επιχειρήσεις»: ολοκλήρωση έως 11/12/2026",
+   "x": "Αφορά μόνο ήδη ενταγμένα έργα (όχι νέες αιτήσεις). Με την ΥΠΕΝ/ΔΕΠΕΑ/132682/871/23.11.2026 (ΦΕΚ Β΄ 7097/27.11.2026) έως 11/12/2026 πρέπει να γίνουν ολοκλήρωση, εγκατάσταση με δήλωση ετοιμότητας ή αίτηση ενεργοποίησης στον ΔΕΔΔΗΕ και αίτημα τελικής πιστοποίησης δαπανών.",
+   "st": "Έληξε",
+   "sc": "no",
+   "src": [
+    [
+     "insider.gr",
+     "https://www.insider.gr/epiheiriseis/433149/epidotiseis-gia-exoikonomisi-energeias-poioi-kerdizoyn-hrono-eos-ton-dekembrio"
+    ],
+    [
+     "taxheaven (ΥΠΕΝ/ΔΕΠΕΑ/132682/871)",
+     "https://www.taxheaven.gr/circulars/56081/ypen-depea-132682-871-23-11-2026"
+    ]
+   ],
+   "upd": "2026-12-12"
+  },
+  {
+   "id": "plugin-portal",
+   "cat": "law",
+   "date": "2026-12-01",
+   "t": "Ψηφιακή πύλη ΔΕΔΔΗΕ για τα plug-in",
+   "x": "Αναμένεται έως το τέλος του 2026. Για συστήματα που μπαίνουν πριν ανοίξει, ισχύει μεταβατική διάταξη (άρθρο 15 παρ. 7 της ΥΑ).",
+   "st": "Αναμένεται",
+   "sc": "wait",
+   "src": [
+    [
+     "b2green",
+     "https://news.b2green.gr/82028/epidotiseis-katoikias-mixanikoi-egkatastates"
+    ],
+    [
+     "michanikos-online",
+     "https://www.michanikos-online.gr/%CE%B5%CE%BD%CE%B5%CF%81%CE%B3%CE%B5%CE%B9%CE%B1%CE%BA%CE%AD%CF%82-%CE%B5%CF%80%CE%B9%CE%B4%CE%BF%CF%84%CE%AE%CF%83%CE%B5%CE%B9%CF%82-2027-%CF%84%CE%BF-%CE%B5%CF%80%CE%AF%CF%83%CE%B7%CE%BC%CE%BF/"
+    ]
+   ],
+   "imp": true
+  },
+  {
+   "id": "forologia-39b",
+   "cat": "sub",
+   "date": "2026-12-01",
+   "t": "Έκπτωση φόρου για αναβάθμιση κατοικίας (άρθρο 39Β ΚΦΕ)",
+   "x": "Έως 16.000 € σε 5 χρόνια (έως 3.200 € τον χρόνο), με ηλεκτρονική πληρωμή και παραστατικά. Καλύπτει δαπάνες έως 31/12/2027 (παράταση με ν. 5355/2026). Ισχύει για ΦΒ με ή χωρίς μπαταρία, χωρίς άλλη επιδότηση.",
+   "st": "Σε ισχύ",
+   "sc": "ok",
+   "src": [
+    [
+     "b2green",
+     "https://news.b2green.gr/82028/epidotiseis-katoikias-mixanikoi-egkatastates"
+    ]
+   ]
+  },
+  {
+   "id": "dmak-megalopoli",
+   "cat": "sub",
+   "date": "2026-11-19",
+   "t": "Δυτική Μακεδονία και Μεγαλόπολη: 49,8 εκατ. €",
+   "x": "10.000 νοικοκυριά: 5.000 αντλίες θερμότητας, 3.000 ηλιακοί θερμοσίφωνες και 2.000 φωτοβολταϊκά στη στέγη με μπαταρία. Όροι και ημερομηνίες δεν έχουν ανακοινωθεί.",
+   "st": "Αναμένεται",
+   "sc": "wait",
+   "src": [
+    [
+     "b2green",
+     "https://news.b2green.gr/82028/epidotiseis-katoikias-mixanikoi-egkatastates"
+    ],
+    [
+     "michanikos-online",
+     "https://www.michanikos-online.gr/%CE%B5%CE%BD%CE%B5%CF%81%CE%B3%CE%B5%CE%B9%CE%B1%CE%BA%CE%AD%CF%82-%CE%B5%CF%80%CE%B9%CE%B4%CE%BF%CF%84%CE%AE%CF%83%CE%B5%CE%B9%CF%82-2027-%CF%84%CE%BF-%CE%B5%CF%80%CE%AF%CF%83%CE%B7%CE%BC%CE%BF/"
+    ]
+   ],
+   "note": "epidotiseis-2027"
+  },
+  {
+   "id": "exoikonomo-kkt",
+   "cat": "sub",
+   "date": "2026-11-19",
+   "t": "Νέο Εξοικονομώ (Κοινωνικό Ταμείο για το Κλίμα): περίπου 1,2 δισ. €",
+   "x": "62.000 ευάλωτα νοικοκυριά, επιδότηση πάνω από 80%, αναβάθμιση κατά τουλάχιστον 3 ενεργειακές κατηγορίες, αποπληρωμή μέσω του λογαριασμού ρεύματος. Πρόσκληση το β΄ τρίμηνο 2027.",
+   "st": "Β΄ τρίμ. 2027",
+   "sc": "wait",
+   "src": [
+    [
+     "michanikos-online",
+     "https://www.michanikos-online.gr/%CE%B5%CE%BD%CE%B5%CF%81%CE%B3%CE%B5%CE%B9%CE%B1%CE%BA%CE%AD%CF%82-%CE%B5%CF%80%CE%B9%CE%B4%CE%BF%CF%84%CE%AE%CF%83%CE%B5%CE%B9%CF%82-2027-%CF%84%CE%BF-%CE%B5%CF%80%CE%AF%CF%83%CE%B7%CE%BC%CE%BF/"
+    ]
+   ],
+   "note": "epidotiseis-2027"
+  },
+  {
+   "id": "thermansi-930",
+   "cat": "sub",
+   "date": "2026-11-19",
+   "t": "«Αλλάζω σύστημα θέρμανσης και θερμοσίφωνα»: 930 εκατ. €",
+   "x": "Αντλίες θερμότητας και ηλιακοί θερμοσίφωνες, επιδότηση έως 80%. Πρόσκληση το β΄ τρίμηνο 2027.",
+   "st": "Β΄ τρίμ. 2027",
+   "sc": "wait",
+   "src": [
+    [
+     "michanikos-online",
+     "https://www.michanikos-online.gr/%CE%B5%CE%BD%CE%B5%CF%81%CE%B3%CE%B5%CE%B9%CE%B1%CE%BA%CE%AD%CF%82-%CE%B5%CF%80%CE%B9%CE%B4%CE%BF%CF%84%CE%AE%CF%83%CE%B5%CE%B9%CF%82-2027-%CF%84%CE%BF-%CE%B5%CF%80%CE%AF%CF%83%CE%B7%CE%BC%CE%BF/"
+    ],
+    [
+     "b2green",
+     "https://news.b2green.gr/82028/epidotiseis-katoikias-mixanikoi-egkatastates"
+    ]
+   ]
+  },
+  {
+   "id": "antlies-200",
+   "cat": "sub",
+   "date": "2026-12-01",
+   "t": "Αντλίες θερμότητας και ηλιακοί: 200 εκατ. € από εθνικούς πόρους",
+   "x": "50% (55% για ευάλωτους), διαδοχικές προσκλήσεις των 10–30 εκατ. με σειρά προτεραιότητας. Οι αιτήσεις δεν έχουν ανοίξει· η έναρξη μπορεί να πάει στο 2027.",
+   "st": "Αναμένεται",
+   "sc": "wait",
+   "src": [
+    [
+     "b2green",
+     "https://news.b2green.gr/82028/epidotiseis-katoikias-mixanikoi-egkatastates"
+    ]
+   ]
+  },
+  {
+   "id": "elot-60364",
+   "cat": "law",
+   "date": "2026-10-30",
+   "due": "2026-12-30",
+   "t": "Plug-in και ΕΛΟΤ HD 60364: διαβούλευση έως 30/12/2026",
+   "x": "Οι προδιαγραφές του ΔΕΔΔΗΕ (Οκτ. 2026) σημειώνουν ότι το ισχύον ΕΛΟΤ HD 60364 δεν επιτρέπει αυτή τη σύνδεση σε τυπικό τελικό κύκλωμα. Η τροποποίηση του προτύπου είναι σε διαβούλευση· πριν από κάθε εγκατάσταση χρειάζεται έλεγχος από ηλεκτρολόγο.",
+   "st": "Διαβούλευση",
+   "sc": "wait",
+   "src": [
+    [
+     "michanikos-online",
+     "https://www.michanikos-online.gr/%CE%B5%CE%BD%CE%B5%CF%81%CE%B3%CE%B5%CE%B9%CE%B1%CE%BA%CE%AD%CF%82-%CE%B5%CF%80%CE%B9%CE%B4%CE%BF%CF%84%CE%AE%CF%83%CE%B5%CE%B9%CF%82-2027-%CF%84%CE%BF-%CE%B5%CF%80%CE%AF%CF%83%CE%B7%CE%BC%CE%BF/"
+    ]
+   ],
+   "imp": true
+  },
+  {
+   "id": "bat200",
+   "cat": "sub",
+   "date": "2026-10-23",
+   "t": "Μπαταρίες: πρόγραμμα 200 εκατ. € για 2027–2028",
+   "x": "Τέσσερις δράσεις των 50 εκατ.: επιχειρήσεις (περίπου 30–40%), ΟΤΑ (50%, μαζί με το «Απόλλων»), μπαταρίες με ΦΒ που φορτίζουν μόνο από το δικό τους ΦΒ, και αυτόνομες μπαταρίες. Όσες φορτίζουν και από το δίκτυο εξαιρούνται από τη δράση ΦΒ με αποθήκευση. Νοικοκυριά δεν αναφέρονται. Οι προσκλήσεις είχαν στόχο να ανοίξουν έως τον Δεκέμβριο 2026.",
+   "st": "Αναμένεται πρόσκληση",
+   "sc": "wait",
+   "src": [
+    [
+     "iefimerida",
+     "https://www.iefimerida.gr/oikonomia/mpataries-epidotisi-200-ekat"
+    ],
+    [
+     "energypress",
+     "https://energypress.gr/news/mpainei-sto-harti-apo-ypen-shima-epidotisis-mpatarion-me-200-ekat-eyro-poies-einai-oi"
+    ]
+   ],
+   "note": "epidotiseis-2027"
+  },
+  {
+   "id": "ya-autokatanalosi",
+   "cat": "law",
+   "date": "2026-09-14",
+   "t": "Νέο πλαίσιο αυτοκατανάλωσης σε ισχύ",
+   "x": "ΥΑ ΥΠΕΝ/ΔΑΠΕΕΚ/102876/1958 (ΦΕΚ 5573Β/14.9.2026): net-billing, φωτοβολταϊκά μπαλκονιού έως 800 W (1.000 W πάνελ, ένα ανά παροχή), αυτόνομες μπαταρίες χωρίς έγχυση.",
+   "st": "Σε ισχύ",
+   "sc": "ok",
+   "src": [
+    [
+     "Οδηγός ΣΕΦ",
+     "https://helapco.gr/xoorigle/2026/09/HELAPCO_Self_Consumption_Sep2026.pdf"
+    ],
+    [
+     "b2green",
+     "https://news.b2green.gr/82028/epidotiseis-katoikias-mixanikoi-egkatastates"
+    ]
+   ],
+   "note": "plaisio",
+   "imp": true
+  },
+  {
+   "id": "fv-stegi-closed",
+   "cat": "sub",
+   "date": "2026-06-30",
+   "t": "«Φωτοβολταϊκά στη Στέγη»: έκλεισε",
+   "x": "Οι αιτήσεις έκλεισαν στις 15/5/2024 και η ολοκλήρωση έργων έληξε στις 30/6/2026. Νέο ΦΒ στη στέγη γίνεται πλέον χωρίς αυτό το πρόγραμμα.",
+   "st": "Έληξε",
+   "sc": "no",
+   "src": [
+    [
+     "selectra",
+     "https://selectra.gr/energeia/energeia-epidomata/programma-fotovoltaika-sti-stegi"
+    ]
+   ]
+  },
+  {
+   "id": "esdim-ypf-mme-g",
+   "cat": "sub",
+   "date": "2026-11-16",
+   "t": "Τρίπολη και Μεγαλόπολη (ΕΣΔΙΜ): Υφιστάμενες ΜΜΕ, φάση Γ΄, έκλεισε",
+   "x": "Οι αιτήσεις έτρεξαν από 15/7 έως 16/11/2026 (μετά από παράταση) και κάλυπταν και τον Δήμο Τρίπολης. Επιχορηγούμενος προϋπολογισμός από 300.000 € έως 12 εκατ. € ανά σχέδιο, άρα δεν αφορά μικρά έργα όπως ένα ΦΒ καταστήματος. Νέος κύκλος δεν έχει ανακοινωθεί.",
+   "st": "Έκλεισε",
+   "sc": "no",
+   "src": [
+    [
+     "espa.gr",
+     "https://www.espa.gr/el/Pages/ProclamationsFS.aspx?item=7300"
+    ],
+    [
+     "opske.gr",
+     "https://opske.gr/el/call/enishysi-ependytikon-shedion-yfistamenon-mme-poy-ylopoioyntai-stis-ipeirotikes-periohes-0"
+    ]
+   ]
+  },
+  {
+   "id": "leader-arkadia",
+   "cat": "sub",
+   "date": "2026-12-07",
+   "t": "Αρκαδία: LEADER 2023–2027 για ιδιωτικά έργα, αναμένεται",
+   "x": "Η ΟΤΔ Πάρνωνα, που καλύπτει μέρος της Αρκαδίας, έχει βγάλει μόνο πρόσκληση δημόσιου χαρακτήρα (λήξη 10/8/2026). Πρόσκληση ιδιωτικών έργων για την Αρκαδία δεν βρέθηκε έως 7/12/2026, ενώ σε άλλους νομούς άνοιξαν τον Νοέμβριο (π.χ. Μεσσηνία, 19/11/2026–4/3/2027). Περιοχές και επιλέξιμες δαπάνες, π.χ. ΦΒ, θα φανούν στην πρόσκληση.",
+   "st": "Αναμένεται",
+   "sc": "wait",
+   "src": [
+    [
+     "Αναπτυξιακή Πάρνωνα",
+     "https://www.parnonas.gr/en/"
+    ],
+    [
+     "Αναπτυξιακή Μεσσηνίας",
+     "https://www.anmess.gr/leader20232027/1i-prosklisi-gia-tin-ypovoli-protaseon-gia-erga-idiotikou-charaktira-sto-plaisio-tou-leader-ss-kap-2023-2027/"
+    ]
+   ]
+  }
+ ]
+}
