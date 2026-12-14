@@ -318,6 +318,7 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
     <p class="lead" style="margin:4px 0 12px;font-size:13.5px">Αρκούν το repo και το κλειδί. Τον λογαριασμό τον βρίσκει μόνη της η εφαρμογή από το κλειδί.</p>
     <div class="bar"><button class="btn cr" type="submit">Σύνδεση</button><button class="btn" type="button" id="ghOff" hidden>Αποσύνδεση από αυτή τη συσκευή</button></div>
     <p class="msg" id="ghMsg" aria-live="polite"></p>
+    <p class="lead" id="ghWhy" style="font-size:14px;color:var(--rose)" hidden></p>
    </form>
   </details>
   <div class="egrid">
@@ -2513,14 +2514,22 @@ async function ghWho(){
  try{const r=await fetch('https://api.github.com/user',{cache:'no-store',headers:{Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json'}});
   if(r.status===401)return {auth:false};if(!r.ok)return {};const j=await r.json();return {login:j&&j.login||''}}catch(e){return {}}
 }
+async function ghSee(){
+ try{const r=await fetch('https://api.github.com/user/repos?per_page=100&sort=updated',{cache:'no-store',headers:{Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json'}});
+  if(!r.ok)return null;const j=await r.json();return Array.isArray(j)?j.map(x=>({name:String(x.name||''),owner:x.owner&&x.owner.login||'',priv:!!x.private,push:!!(x.permissions&&x.permissions.push)})):null}catch(e){return null}
+}
 async function ghRead(again){
+ E.ghSee=null;
  const r=GH.owner?await ghReq('GET'):{status:404,ok:false};
  if(r.status===401||r.status===403)throw {gh:'auth'};
  if(r.status===404){const rr=GH.owner?await ghReq('GET',null,false):{status:404,ok:false};
   if(!rr.ok){
    if(rr.status===401||rr.status===403)throw {gh:'auth'};
    const w=await ghWho();if(w.auth===false)throw {gh:'auth'};
-   if(!again&&w.login&&w.login.toLowerCase()!==String(GH.owner).toLowerCase()){GH.owner=w.login;store.set(GHK,GH);ghForm();return ghRead(true)}
+   if(!again&&w.login&&w.login.toLowerCase()!==String(GH.owner).toLowerCase()){GH.owner=w.login;store.set(GHK,GH);ghForm();return ghRead(1)}
+   const see=await ghSee();E.ghSee=see;
+   if((again||0)<2&&see){const k=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,'');const hit=see.find(x=>k(x.name)===k(GH.repo));
+    if(hit&&(hit.name!==GH.repo||hit.owner!==GH.owner)){GH.owner=hit.owner||GH.owner;GH.repo=hit.name;store.set(GHK,GH);ghForm();return ghRead(2)}}
    throw {gh:'repo'};
   }
   E.ghSha=null;E.remote={P:{},I:{}};return}
@@ -2610,6 +2619,14 @@ addEventListener('online',()=>eFlush());
 function eSyncChip(){
  const el=$('eSync');if(!el)return;
  const n=E.out.length;let t,c;
+ const why=$('ghWhy');
+ if(why){let w='';
+  if(E.mode==='gh'&&E.ghErr==='repo'&&GH){const see=E.ghSee;
+   if(see&&!see.length)w=`Το κλειδί δεν βλέπει κανένα repo. Φτιάξε νέο κλειδί: στο «Repository access» διάλεξε «Only select repositories» → ${GH.repo}, και στο «Contents» βάλε «Read and write».`;
+   else if(see)w=`Το κλειδί βλέπει μόνο: ${see.map(x=>x.name).join(', ')}. Το ${GH.repo} δεν είναι ανάμεσά τους: ή δεν έχει φτιαχτεί ακόμα (ιδιωτικό repo στον λογαριασμό ${GH.owner}), ή το κλειδί φτιάχτηκε χωρίς αυτό.`;
+   else w=`Έλεγξε ότι υπάρχει το ιδιωτικό repo ${GH.repo} στον λογαριασμό ${GH.owner} και ότι το κλειδί έχει πρόσβαση σε αυτό με «Contents: Read and write».`;}
+  else if(E.mode==='gh'&&E.ghErr==='auth')w='Το κλειδί λείπει, έληξε ή δεν έχει δικαίωμα «Contents: Read and write». Φτιάξε νέο και βάλ\' το εδώ.';
+  why.textContent=w;why.hidden=!w}
  if(E.mode==='gh'&&E.ghErr){t=E.ghErr==='auth'?'Το κλειδί GitHub δεν δουλεύει · έλεγξέ το':E.ghErr==='repo'?'Δεν βρέθηκε το '+(GH&&GH.repo||'repo')+' ή το κλειδί δεν έχει πρόσβαση σε αυτό':'Το data.json δεν διαβάζεται';c='var(--rose)'}
  else if(E.mode==='gh'&&E.busy&&!E.stale&&!n){t='Συγχρονισμός με GitHub…';c='var(--mute)'}
  else if(E.mode==='local'){t='Μόνο σε αυτή τη συσκευή · ρύθμισε τον συγχρονισμό';c='var(--amber)'}
