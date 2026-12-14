@@ -311,10 +311,11 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
    <p class="lead" style="margin-top:8px">Τα έργα, οι εκκρεμότητες και οι παραγγελίες γράφονται στο ιδιωτικό σου repo, ώστε να τα βλέπεις σε κινητό και υπολογιστή. Τα στοιχεία μπαίνουν μία φορά σε κάθε συσκευή.</p>
    <form id="ghF">
     <div class="fields">
-     <label class="fld"><span>Λογαριασμός GitHub</span><input id="ghOwner" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="60"></label>
-     <label class="fld"><span>Repo δεδομένων</span><input id="ghRepo" autocapitalize="off" spellcheck="false" maxlength="100"></label>
+     <label class="fld"><span>Λογαριασμός GitHub (προαιρετικό)</span><input id="ghOwner" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="π.χ. GeorgeSkount, χωρίς @"></label>
+     <label class="fld"><span>Repo δεδομένων</span><input id="ghRepo" autocapitalize="off" spellcheck="false" maxlength="140" placeholder="work-guide-data"></label>
      <label class="fld wide"><span>Κλειδί (fine-grained token)</span><input id="ghTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     </div>
+    <p class="lead" style="margin:4px 0 12px;font-size:13.5px">Αρκούν το repo και το κλειδί. Τον λογαριασμό τον βρίσκει μόνη της η εφαρμογή από το κλειδί.</p>
     <div class="bar"><button class="btn cr" type="submit">Σύνδεση</button><button class="btn" type="button" id="ghOff" hidden>Αποσύνδεση από αυτή τη συσκευή</button></div>
     <p class="msg" id="ghMsg" aria-live="polite"></p>
    </form>
@@ -2493,7 +2494,14 @@ function ePut(col,id,data){
 /* Ένα αρχείο data.json στο ιδιωτικό repo: {v,updated,P,I}. Οι αλλαγές μπαίνουν στην ουρά
    και γράφονται με ένα commit. Αν άλλη συσκευή έγραψε στο μεταξύ (409), ξαναδιαβάζει και ξαναγράφει. */
 const GHK='wg.gh.v1';
-let GH=(()=>{const g=store.get(GHK,null);return g&&g.owner&&g.repo&&g.token?g:null})();
+function ghClean(o,r){
+ const u=x=>String(x||'').trim().replace(/^https?:\/\//i,'').replace(/^(www\.)?github\.com\//i,'').replace(/\.git$/i,'').replace(/^@+/,'').replace(/\/+$/,'');
+ o=u(o);r=u(r);
+ if(o.includes('/')){const [a,b]=o.split('/');o=a;if(b&&(!r||r==='work-guide-data'))r=b}
+ if(r.includes('/')){const [a,b]=r.split('/');if(!o)o=a;r=b||''}
+ return {owner:o.replace(/[^A-Za-z0-9-]/g,''),repo:r.replace(/[^A-Za-z0-9._-]/g,'')};
+}
+let GH=(()=>{const g=store.get(GHK,null);if(!(g&&g.repo&&g.token))return null;Object.assign(g,ghClean(g.owner,g.repo));return g})();
 const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const b64enc=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(x)};
 function ghNorm(d){const P={},I={};if(d&&typeof d==='object'){for(const [k,v] of Object.entries(d.P||{}))if(v&&typeof v==='object')P[k]=cleanP(v);for(const [k,v] of Object.entries(d.I||{}))if(v&&typeof v==='object')I[k]=cleanI(v)}return{P,I}}
@@ -2501,10 +2509,21 @@ function ghUrl(file){return `https://api.github.com/repos/${encodeURIComponent(G
 function ghReq(method,body,file=true){
  return fetch(ghUrl(file),{method,cache:'no-store',headers:{Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
 }
-async function ghRead(){
- const r=await ghReq('GET');
+async function ghWho(){
+ try{const r=await fetch('https://api.github.com/user',{cache:'no-store',headers:{Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json'}});
+  if(r.status===401)return {auth:false};if(!r.ok)return {};const j=await r.json();return {login:j&&j.login||''}}catch(e){return {}}
+}
+async function ghRead(again){
+ const r=GH.owner?await ghReq('GET'):{status:404,ok:false};
  if(r.status===401||r.status===403)throw {gh:'auth'};
- if(r.status===404){const rr=await ghReq('GET',null,false);if(!rr.ok)throw {gh:rr.status===401||rr.status===403?'auth':'repo'};E.ghSha=null;E.remote={P:{},I:{}};return}
+ if(r.status===404){const rr=GH.owner?await ghReq('GET',null,false):{status:404,ok:false};
+  if(!rr.ok){
+   if(rr.status===401||rr.status===403)throw {gh:'auth'};
+   const w=await ghWho();if(w.auth===false)throw {gh:'auth'};
+   if(!again&&w.login&&w.login.toLowerCase()!==String(GH.owner).toLowerCase()){GH.owner=w.login;store.set(GHK,GH);ghForm();return ghRead(true)}
+   throw {gh:'repo'};
+  }
+  E.ghSha=null;E.remote={P:{},I:{}};return}
  if(!r.ok)throw {gh:'net'};
  const j=await r.json();E.ghSha=j.sha;
  let d={};try{d=JSON.parse(b64dec(j.content||'')||'{}')}catch(e){throw {gh:'file'}}
@@ -2591,7 +2610,7 @@ addEventListener('online',()=>eFlush());
 function eSyncChip(){
  const el=$('eSync');if(!el)return;
  const n=E.out.length;let t,c;
- if(E.mode==='gh'&&E.ghErr){t=E.ghErr==='auth'?'Το κλειδί GitHub δεν δουλεύει · έλεγξέ το':E.ghErr==='repo'?'Δεν βρέθηκε το repo δεδομένων':'Το data.json δεν διαβάζεται';c='var(--rose)'}
+ if(E.mode==='gh'&&E.ghErr){t=E.ghErr==='auth'?'Το κλειδί GitHub δεν δουλεύει · έλεγξέ το':E.ghErr==='repo'?'Δεν βρέθηκε το '+(GH&&GH.repo||'repo')+' ή το κλειδί δεν έχει πρόσβαση σε αυτό':'Το data.json δεν διαβάζεται';c='var(--rose)'}
  else if(E.mode==='gh'&&E.busy&&!E.stale&&!n){t='Συγχρονισμός με GitHub…';c='var(--mute)'}
  else if(E.mode==='local'){t='Μόνο σε αυτή τη συσκευή · ρύθμισε τον συγχρονισμό';c='var(--amber)'}
  else if(E.mode==='wait'){t='Σύνδεση…';c='var(--mute)'}
@@ -2814,8 +2833,8 @@ function ghForm(){if(!$('ghF'))return;$('ghOwner').value=GH?GH.owner:($('ghOwner
 $('eSync').addEventListener('click',()=>{const d=$('ghSet');d.open=true;d.scrollIntoView({block:'center'})});
 $('ghF').addEventListener('submit',e=>{
  e.preventDefault();
- const owner=$('ghOwner').value.trim(),repo=$('ghRepo').value.trim(),tok=$('ghTok').value.trim()||(GH&&GH.token)||'';
- if(!owner||!repo||!tok){flash('ghMsg','Συμπλήρωσε λογαριασμό, repo και κλειδί.');return}
+ const {owner,repo}=ghClean($('ghOwner').value,$('ghRepo').value),tok=$('ghTok').value.replace(/\s/g,'')||(GH&&GH.token)||'';
+ if(!repo||!tok){flash('ghMsg','Συμπλήρωσε το repo και το κλειδί.');return}
  const fromLocal=E.mode!=='gh';
  GH={owner,repo,token:tok};store.set(GHK,GH);
  if(fromLocal){E.out=[...Object.entries(E.P).map(([id,data])=>({col:'erga',id,data})),...Object.entries(E.I).map(([id,data])=>({col:'items',id,data}))];eOutSave()}
