@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#2a303d">
+<meta name="theme-color" content="#0b1322">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -11,9 +11,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Work Guide">
 <title>Work Guide ΦΒ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@200;300;400;500;600;700&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="bg-1600.jpg" as="image" imagesrcset="bg-1100.jpg 1100w, bg-1600.jpg 1600w, bg-2400.jpg 2400w" imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw">
 <style>
 /* VOICE work tool for a PV engineer: calm, premium, dense where it matters
    IDEA a frosted-glass control console floating over a dusk sky (light) or a night sky (dark), like the reference shots
@@ -44,21 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-<defs>
-<radialGradient id="sunG" cx="0.5" cy="0.5" r="0.5"><stop class="sg0" offset="0"/><stop class="sg1" offset=".25"/><stop class="sg2" offset="1"/></radialGradient>
-<linearGradient id="pvG" x1="0" y1="0" x2="0" y2="1"><stop class="pv1" offset="0"/><stop class="pv2" offset="1"/></linearGradient>
-<linearGradient id="grG" x1="0" y1="0" x2="0" y2="1"><stop class="gr1" offset="0"/><stop class="gr2" offset="1"/></linearGradient>
-<linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop class="gl0" offset="0"/><stop class="gl1" offset=".55"/><stop class="gl0" offset="1"/></linearGradient>
-</defs>
-<circle class="glow" cx="1210" cy="250" r="230" fill="url(#sunG)"/>
-<circle class="sun" cx="1210" cy="250" r="46"/>
-<path d="M-40,510 L-40,399.6 L0,392.0 L40,402.3 L80,388.6 L120,401.9 L160,395.2 L200,394.3 L240,402.7 L280,404.6 L320,406.1 L360,422.5 L400,413.6 L440,422.3 L480,421.0 L520,430.0 L560,437.4 L600,445.1 L640,454.1 L680,458.6 L720,451.0 L760,448.0 L800,462.5 L840,462.3 L880,464.8 L920,459.7 L960,461.8 L1000,462.0 L1040,454.3 L1080,446.3 L1120,443.6 L1160,444.9 L1200,436.7 L1240,429.8 L1280,428.6 L1320,418.4 L1360,424.0 L1400,418.1 L1440,416.1 L1480,405.6 L1520,400.1 L1560,394.5 L1600,406.5 L1640,395.4 L1680,510Z" class="h1"/>
-<path d="M-40,510 L-40,469.0 L-10,474.8 L20,477.8 L50,475.6 L80,475.5 L110,473.6 L140,473.2 L170,476.1 L200,475.2 L230,476.2 L260,473.9 L290,469.5 L320,471.2 L350,471.6 L380,470.2 L410,464.2 L440,467.7 L470,463.7 L500,462.7 L530,458.4 L560,459.7 L590,460.3 L620,451.3 L650,457.0 L680,446.7 L710,446.7 L740,446.4 L770,442.5 L800,440.8 L830,445.9 L860,447.6 L890,438.8 L920,443.4 L950,444.8 L980,443.3 L1010,437.2 L1040,439.8 L1070,438.5 L1100,443.3 L1130,445.7 L1160,446.1 L1190,448.7 L1220,450.6 L1250,452.8 L1280,449.4 L1310,451.6 L1340,452.3 L1370,458.7 L1400,456.6 L1430,464.4 L1460,467.4 L1490,466.1 L1520,466.6 L1550,473.1 L1580,473.4 L1610,474.5 L1640,468.0 L1670,469.9 L1680,510Z" class="h2"/>
-<rect x="0" y="500" width="1600" height="500" fill="url(#grG)"/>
-<g><path class="pvl" d="M-17.4,539.8L-18.7,532.4M55.7,539.8L54.5,532.4M128.8,539.8L127.7,532.4M201.9,539.8L201.0,532.4M275.0,539.8L274.2,532.4M348.1,539.8L347.4,532.4M421.2,539.8L420.6,532.4M494.3,539.8L493.8,532.4M567.4,539.8L567.0,532.4M640.5,539.8L640.3,532.4M713.6,539.8L713.5,532.4M786.7,539.8L786.7,532.4M859.8,539.8L859.9,532.4M932.9,539.8L933.1,532.4M1006.0,539.8L1006.3,532.4M1079.1,539.8L1079.6,532.4M1152.2,539.8L1152.8,532.4M1225.3,539.8L1226.0,532.4M1298.4,539.8L1299.2,532.4M1371.5,539.8L1372.4,532.4M1444.6,539.8L1445.6,532.4M1517.7,539.8L1518.8,532.4M1590.8,539.8L1592.1,532.4"/><path class="pv" d="M-200.0,532.5L1800.0,532.5L1770.5,516.1L-170.5,516.1Z"/><path class="pvg" d="M-200.0,532.5L-170.5,516.1M-181.7,532.5L-152.7,516.1M-163.3,532.5L-134.9,516.1M-145.0,532.5L-117.1,516.1M-126.7,532.5L-99.3,516.1M-108.3,532.5L-81.5,516.1M-90.0,532.5L-63.7,516.1M-71.7,532.5L-45.9,516.1M-53.3,532.5L-28.1,516.1M-35.0,532.5L-10.3,516.1M-16.7,532.5L7.5,516.1M1.7,532.5L25.3,516.1M20.0,532.5L43.0,516.1M38.3,532.5L60.8,516.1M56.7,532.5L78.6,516.1M75.0,532.5L96.4,516.1M93.3,532.5L114.2,516.1M111.7,532.5L132.0,516.1M130.0,532.5L149.8,516.1M148.3,532.5L167.6,516.1M166.7,532.5L185.4,516.1M185.0,532.5L203.2,516.1M203.3,532.5L221.0,516.1M221.7,532.5L238.8,516.1M240.0,532.5L256.5,516.1M258.3,532.5L274.3,516.1M276.7,532.5L292.1,516.1M295.0,532.5L309.9,516.1M313.3,532.5L327.7,516.1M331.7,532.5L345.5,516.1M350.0,532.5L363.3,516.1M368.3,532.5L381.1,516.1M386.7,532.5L398.9,516.1M405.0,532.5L416.7,516.1M423.3,532.5L434.5,516.1M441.7,532.5L452.3,516.1M460.0,532.5L470.0,516.1M478.3,532.5L487.8,516.1M496.7,532.5L505.6,516.1M515.0,532.5L523.4,516.1M533.3,532.5L541.2,516.1M551.7,532.5L559.0,516.1M570.0,532.5L576.8,516.1M588.3,532.5L594.6,516.1M606.7,532.5L612.4,516.1M625.0,532.5L630.2,516.1M643.3,532.5L648.0,516.1M661.7,532.5L665.8,516.1M680.0,532.5L683.5,516.1M698.3,532.5L701.3,516.1M716.7,532.5L719.1,516.1M735.0,532.5L736.9,516.1M753.3,532.5L754.7,516.1M771.7,532.5L772.5,516.1M790.0,532.5L790.3,516.1M808.3,532.5L808.1,516.1M826.7,532.5L825.9,516.1M845.0,532.5L843.7,516.1M863.3,532.5L861.5,516.1M881.7,532.5L879.3,516.1M900.0,532.5L897.0,516.1M918.3,532.5L914.8,516.1M936.7,532.5L932.6,516.1M955.0,532.5L950.4,516.1M973.3,532.5L968.2,516.1M991.7,532.5L986.0,516.1M1010.0,532.5L1003.8,516.1M1028.3,532.5L1021.6,516.1M1046.7,532.5L1039.4,516.1M1065.0,532.5L1057.2,516.1M1083.3,532.5L1075.0,516.1M1101.7,532.5L1092.8,516.1M1120.0,532.5L1110.5,516.1M1138.3,532.5L1128.3,516.1M1156.7,532.5L1146.1,516.1M1175.0,532.5L1163.9,516.1M1193.3,532.5L1181.7,516.1M1211.7,532.5L1199.5,516.1M1230.0,532.5L1217.3,516.1M1248.3,532.5L1235.1,516.1M1266.7,532.5L1252.9,516.1M1285.0,532.5L1270.7,516.1M1303.3,532.5L1288.5,516.1M1321.7,532.5L1306.3,516.1M1340.0,532.5L1324.0,516.1M1358.3,532.5L1341.8,516.1M1376.7,532.5L1359.6,516.1M1395.0,532.5L1377.4,516.1M1413.3,532.5L1395.2,516.1M1431.7,532.5L1413.0,516.1M1450.0,532.5L1430.8,516.1M1468.3,532.5L1448.6,516.1M1486.7,532.5L1466.4,516.1M1505.0,532.5L1484.2,516.1M1523.3,532.5L1502.0,516.1M1541.7,532.5L1519.8,516.1M1560.0,532.5L1537.5,516.1M1578.3,532.5L1555.3,516.1M1596.7,532.5L1573.1,516.1M1615.0,532.5L1590.9,516.1M1633.3,532.5L1608.7,516.1M1651.7,532.5L1626.5,516.1M1670.0,532.5L1644.3,516.1M1688.3,532.5L1662.1,516.1M1706.7,532.5L1679.9,516.1M1725.0,532.5L1697.7,516.1M1743.3,532.5L1715.5,516.1M1761.7,532.5L1733.3,516.1M1780.0,532.5L1751.0,516.1M1798.3,532.5L1768.8,516.1M-185.0,524.2L1785.0,524.2"/><path class="pvh" d="M-170.5,516.1L1770.5,516.1"/><path class="pvl" d="M-35.0,548.3L-36.5,540.0M47.0,548.3L45.7,540.0M129.0,548.3L127.8,540.0M211.0,548.3L210.0,540.0M293.0,548.3L292.1,540.0M375.1,548.3L374.3,540.0M457.1,548.3L456.4,540.0M539.1,548.3L538.6,540.0M621.1,548.3L620.8,540.0M703.1,548.3L702.9,540.0M785.1,548.3L785.1,540.0M867.1,548.3L867.2,540.0M949.1,548.3L949.4,540.0M1031.1,548.3L1031.5,540.0M1113.1,548.3L1113.7,540.0M1195.1,548.3L1195.8,540.0M1277.1,548.3L1278.0,540.0M1359.1,548.3L1360.1,540.0M1441.1,548.3L1442.3,540.0M1523.2,548.3L1524.5,540.0M1605.2,548.3L1606.6,540.0"/><path class="pv" d="M-322.3,540.1L1922.3,540.1L1885.2,521.5L-285.2,521.5Z"/><path class="pvg" d="M-219.4,540.1L-185.7,521.5M-198.8,540.1L-165.8,521.5M-178.3,540.1L-145.9,521.5M-157.7,540.1L-126.1,521.5M-137.1,540.1L-106.2,521.5M-116.5,540.1L-86.3,521.5M-96.0,540.1L-66.4,521.5M-75.4,540.1L-46.5,521.5M-54.8,540.1L-26.6,521.5M-34.2,540.1L-6.7,521.5M-13.7,540.1L13.2,521.5M6.9,540.1L33.1,521.5M27.5,540.1L53.0,521.5M48.1,540.1L72.9,521.5M68.6,540.1L92.8,521.5M89.2,540.1L112.7,521.5M109.8,540.1L132.6,521.5M130.4,540.1L152.5,521.5M150.9,540.1L172.4,521.5M171.5,540.1L192.3,521.5M192.1,540.1L212.2,521.5M212.7,540.1L232.1,521.5M233.2,540.1L252.0,521.5M253.8,540.1L271.9,521.5M274.4,540.1L291.8,521.5M295.0,540.1L311.7,521.5M315.5,540.1L331.5,521.5M336.1,540.1L351.4,521.5M356.7,540.1L371.3,521.5M377.3,540.1L391.2,521.5M397.8,540.1L411.1,521.5M418.4,540.1L431.0,521.5M439.0,540.1L450.9,521.5M459.6,540.1L470.8,521.5M480.1,540.1L490.7,521.5M500.7,540.1L510.6,521.5M521.3,540.1L530.5,521.5M541.9,540.1L550.4,521.5M562.4,540.1L570.3,521.5M583.0,540.1L590.2,521.5M603.6,540.1L610.1,521.5M624.2,540.1L630.0,521.5M644.7,540.1L649.9,521.5M665.3,540.1L669.8,521.5M685.9,540.1L689.7,521.5M706.5,540.1L709.6,521.5M727.1,540.1L729.5,521.5M747.6,540.1L749.4,521.5M768.2,540.1L769.3,521.5M788.8,540.1L789.1,521.5M809.4,540.1L809.0,521.5M829.9,540.1L828.9,521.5M850.5,540.1L848.8,521.5M871.1,540.1L868.7,521.5M891.7,540.1L888.6,521.5M912.2,540.1L908.5,521.5M932.8,540.1L928.4,521.5M953.4,540.1L948.3,521.5M974.0,540.1L968.2,521.5M994.5,540.1L988.1,521.5M1015.1,540.1L1008.0,521.5M1035.7,540.1L1027.9,521.5M1056.3,540.1L1047.8,521.5M1076.8,540.1L1067.7,521.5M1097.4,540.1L1087.6,521.5M1118.0,540.1L1107.5,521.5M1138.6,540.1L1127.4,521.5M1159.1,540.1L1147.3,521.5M1179.7,540.1L1167.2,521.5M1200.3,540.1L1187.1,521.5M1220.9,540.1L1207.0,521.5M1241.4,540.1L1226.9,521.5M1262.0,540.1L1246.7,521.5M1282.6,540.1L1266.6,521.5M1303.2,540.1L1286.5,521.5M1323.7,540.1L1306.4,521.5M1344.3,540.1L1326.3,521.5M1364.9,540.1L1346.2,521.5M1385.5,540.1L1366.1,521.5M1406.0,540.1L1386.0,521.5M1426.6,540.1L1405.9,521.5M1447.2,540.1L1425.8,521.5M1467.8,540.1L1445.7,521.5M1488.3,540.1L1465.6,521.5M1508.9,540.1L1485.5,521.5M1529.5,540.1L1505.4,521.5M1550.1,540.1L1525.3,521.5M1570.6,540.1L1545.2,521.5M1591.2,540.1L1565.1,521.5M1611.8,540.1L1585.0,521.5M1632.4,540.1L1604.9,521.5M1652.9,540.1L1624.8,521.5M1673.5,540.1L1644.7,521.5M1694.1,540.1L1664.6,521.5M1714.7,540.1L1684.5,521.5M1735.3,540.1L1704.3,521.5M1755.8,540.1L1724.2,521.5M1776.4,540.1L1744.1,521.5M1797.0,540.1L1764.0,521.5M1817.6,540.1L1783.9,521.5M-303.4,530.7L1903.4,530.7"/><path class="pvh" d="M-285.2,521.5L1885.2,521.5"/><path class="pvl" d="M35.9,559.1L34.4,549.8M129.3,559.1L127.9,549.8M222.7,559.1L221.5,549.8M316.1,559.1L315.1,549.8M409.5,559.1L408.7,549.8M502.9,559.1L502.2,549.8M596.2,559.1L595.8,549.8M689.6,559.1L689.4,549.8M783.0,559.1L783.0,549.8M876.4,559.1L876.6,549.8M969.8,559.1L970.1,549.8M1063.2,559.1L1063.7,549.8M1156.6,559.1L1157.3,549.8M1250.0,559.1L1250.9,549.8M1343.3,559.1L1344.5,549.8M1436.7,559.1L1438.0,549.8M1530.1,559.1L1531.6,549.8M1623.5,559.1L1625.2,549.8"/><path class="pv" d="M-478.7,549.9L2078.7,549.9L2030.8,528.5L-430.8,528.5Z"/><path class="pvg" d="M-220.8,549.9L-182.6,528.5M-197.4,549.9L-160.0,528.5M-173.9,549.9L-137.4,528.5M-150.5,549.9L-114.9,528.5M-127.0,549.9L-92.3,528.5M-103.6,549.9L-69.7,528.5M-80.2,549.9L-47.2,528.5M-56.7,549.9L-24.6,528.5M-33.3,549.9L-2.1,528.5M-9.8,549.9L20.5,528.5M13.6,549.9L43.1,528.5M37.0,549.9L65.6,528.5M60.5,549.9L88.2,528.5M83.9,549.9L110.8,528.5M107.4,549.9L133.3,528.5M130.8,549.9L155.9,528.5M154.3,549.9L178.5,528.5M177.7,549.9L201.0,528.5M201.1,549.9L223.6,528.5M224.6,549.9L246.2,528.5M248.0,549.9L268.7,528.5M271.5,549.9L291.3,528.5M294.9,549.9L313.8,528.5M318.4,549.9L336.4,528.5M341.8,549.9L359.0,528.5M365.2,549.9L381.5,528.5M388.7,549.9L404.1,528.5M412.1,549.9L426.7,528.5M435.6,549.9L449.2,528.5M459.0,549.9L471.8,528.5M482.5,549.9L494.4,528.5M505.9,549.9L516.9,528.5M529.3,549.9L539.5,528.5M552.8,549.9L562.1,528.5M576.2,549.9L584.6,528.5M599.7,549.9L607.2,528.5M623.1,549.9L629.7,528.5M646.6,549.9L652.3,528.5M670.0,549.9L674.9,528.5M693.4,549.9L697.4,528.5M716.9,549.9L720.0,528.5M740.3,549.9L742.6,528.5M763.8,549.9L765.1,528.5M787.2,549.9L787.7,528.5M810.7,549.9L810.3,528.5M834.1,549.9L832.8,528.5M857.5,549.9L855.4,528.5M881.0,549.9L877.9,528.5M904.4,549.9L900.5,528.5M927.9,549.9L923.1,528.5M951.3,549.9L945.6,528.5M974.8,549.9L968.2,528.5M998.2,549.9L990.8,528.5M1021.6,549.9L1013.3,528.5M1045.1,549.9L1035.9,528.5M1068.5,549.9L1058.5,528.5M1092.0,549.9L1081.0,528.5M1115.4,549.9L1103.6,528.5M1138.9,549.9L1126.2,528.5M1162.3,549.9L1148.7,528.5M1185.7,549.9L1171.3,528.5M1209.2,549.9L1193.8,528.5M1232.6,549.9L1216.4,528.5M1256.1,549.9L1239.0,528.5M1279.5,549.9L1261.5,528.5M1303.0,549.9L1284.1,528.5M1326.4,549.9L1306.7,528.5M1349.8,549.9L1329.2,528.5M1373.3,549.9L1351.8,528.5M1396.7,549.9L1374.4,528.5M1420.2,549.9L1396.9,528.5M1443.6,549.9L1419.5,528.5M1467.0,549.9L1442.1,528.5M1490.5,549.9L1464.6,528.5M1513.9,549.9L1487.2,528.5M1537.4,549.9L1509.7,528.5M1560.8,549.9L1532.3,528.5M1584.3,549.9L1554.9,528.5M1607.7,549.9L1577.4,528.5M1631.1,549.9L1600.0,528.5M1654.6,549.9L1622.6,528.5M1678.0,549.9L1645.1,528.5M1701.5,549.9L1667.7,528.5M1724.9,549.9L1690.3,528.5M1748.4,549.9L1712.8,528.5M1771.8,549.9L1735.4,528.5M1795.2,549.9L1757.9,528.5M1818.7,549.9L1780.5,528.5M-454.3,539.0L2054.3,539.0"/><path class="pvh" d="M-430.8,528.5L2030.8,528.5"/><path class="pvl" d="M21.2,573.5L19.4,562.6M129.7,573.5L128.1,562.6M238.1,573.5L236.8,562.6M346.5,573.5L345.5,562.6M455.0,573.5L454.2,562.6M563.4,573.5L562.9,562.6M671.8,573.5L671.5,562.6M780.3,573.5L780.2,562.6M888.7,573.5L888.9,562.6M997.2,573.5L997.6,562.6M1105.6,573.5L1106.3,562.6M1214.0,573.5L1215.0,562.6M1322.5,573.5L1323.7,562.6M1430.9,573.5L1432.4,562.6M1539.3,573.5L1541.1,562.6M1647.8,573.5L1649.8,562.6"/><path class="pv" d="M-685.7,562.9L2285.7,562.9L2221.4,537.5L-621.4,537.5Z"/><path class="pvg" d="M-222.7,562.9L-178.4,537.5M-195.4,562.9L-152.3,537.5M-168.2,562.9L-126.3,537.5M-141.0,562.9L-100.2,537.5M-113.7,562.9L-74.2,537.5M-86.5,562.9L-48.1,537.5M-59.2,562.9L-22.1,537.5M-32.0,562.9L4.0,537.5M-4.8,562.9L30.1,537.5M22.5,562.9L56.1,537.5M49.7,562.9L82.2,537.5M77.0,562.9L108.2,537.5M104.2,562.9L134.3,537.5M131.4,562.9L160.4,537.5M158.7,562.9L186.4,537.5M185.9,562.9L212.5,537.5M213.1,562.9L238.5,537.5M240.4,562.9L264.6,537.5M267.6,562.9L290.7,537.5M294.9,562.9L316.7,537.5M322.1,562.9L342.8,537.5M349.3,562.9L368.8,537.5M376.6,562.9L394.9,537.5M403.8,562.9L421.0,537.5M431.0,562.9L447.0,537.5M458.3,562.9L473.1,537.5M485.5,562.9L499.1,537.5M512.8,562.9L525.2,537.5M540.0,562.9L551.3,537.5M567.2,562.9L577.3,537.5M594.5,562.9L603.4,537.5M621.7,562.9L629.4,537.5M649.0,562.9L655.5,537.5M676.2,562.9L681.5,537.5M703.4,562.9L707.6,537.5M730.7,562.9L733.7,537.5M757.9,562.9L759.7,537.5M785.1,562.9L785.8,537.5M812.4,562.9L811.8,537.5M839.6,562.9L837.9,537.5M866.9,562.9L864.0,537.5M894.1,562.9L890.0,537.5M921.3,562.9L916.1,537.5M948.6,562.9L942.1,537.5M975.8,562.9L968.2,537.5M1003.0,562.9L994.3,537.5M1030.3,562.9L1020.3,537.5M1057.5,562.9L1046.4,537.5M1084.8,562.9L1072.4,537.5M1112.0,562.9L1098.5,537.5M1139.2,562.9L1124.6,537.5M1166.5,562.9L1150.6,537.5M1193.7,562.9L1176.7,537.5M1221.0,562.9L1202.7,537.5M1248.2,562.9L1228.8,537.5M1275.4,562.9L1254.9,537.5M1302.7,562.9L1280.9,537.5M1329.9,562.9L1307.0,537.5M1357.1,562.9L1333.0,537.5M1384.4,562.9L1359.1,537.5M1411.6,562.9L1385.1,537.5M1438.9,562.9L1411.2,537.5M1466.1,562.9L1437.3,537.5M1493.3,562.9L1463.3,537.5M1520.6,562.9L1489.4,537.5M1547.8,562.9L1515.4,537.5M1575.0,562.9L1541.5,537.5M1602.3,562.9L1567.6,537.5M1629.5,562.9L1593.6,537.5M1656.8,562.9L1619.7,537.5M1684.0,562.9L1645.7,537.5M1711.2,562.9L1671.8,537.5M1738.5,562.9L1697.9,537.5M1765.7,562.9L1723.9,537.5M1793.0,562.9L1750.0,537.5M1820.2,562.9L1776.0,537.5M-652.9,549.9L2252.9,549.9"/><path class="pvh" d="M-621.4,537.5L2221.4,537.5"/><path class="pvl" d="M0.9,593.4L-1.4,580.5M130.2,593.4L128.3,580.5M259.4,593.4L257.9,580.5M388.7,593.4L387.5,580.5M518.0,593.4L517.2,580.5M647.2,593.4L646.8,580.5M776.5,593.4L776.4,580.5M905.8,593.4L906.1,580.5M1035.0,593.4L1035.7,580.5M1164.3,593.4L1165.3,580.5M1293.6,593.4L1295.0,580.5M1422.8,593.4L1424.6,580.5M1552.1,593.4L1554.2,580.5"/><path class="pv" d="M-972.7,580.8L2572.7,580.8L2481.9,549.9L-881.9,549.9Z"/><path class="pvg" d="M-225.2,580.8L-172.7,549.9M-192.7,580.8L-141.9,549.9M-160.2,580.8L-111.1,549.9M-127.7,580.8L-80.2,549.9M-95.2,580.8L-49.4,549.9M-62.7,580.8L-18.5,549.9M-30.2,580.8L12.3,549.9M2.3,580.8L43.1,549.9M34.8,580.8L74.0,549.9M67.3,580.8L104.8,549.9M99.8,580.8L135.6,549.9M132.3,580.8L166.5,549.9M164.8,580.8L197.3,549.9M197.3,580.8L228.1,549.9M229.8,580.8L259.0,549.9M262.3,580.8L289.8,549.9M294.8,580.8L320.6,549.9M327.3,580.8L351.5,549.9M359.8,580.8L382.3,549.9M392.3,580.8L413.2,549.9M424.8,580.8L444.0,549.9M457.3,580.8L474.8,549.9M489.8,580.8L505.7,549.9M522.3,580.8L536.5,549.9M554.8,580.8L567.3,549.9M587.3,580.8L598.2,549.9M619.8,580.8L629.0,549.9M652.3,580.8L659.8,549.9M684.8,580.8L690.7,549.9M717.3,580.8L721.5,549.9M749.8,580.8L752.3,549.9M782.3,580.8L783.2,549.9M814.8,580.8L814.0,549.9M847.3,580.8L844.9,549.9M879.8,580.8L875.7,549.9M912.3,580.8L906.5,549.9M944.8,580.8L937.4,549.9M977.3,580.8L968.2,549.9M1009.8,580.8L999.0,549.9M1042.3,580.8L1029.9,549.9M1074.8,580.8L1060.7,549.9M1107.3,580.8L1091.5,549.9M1139.8,580.8L1122.4,549.9M1172.3,580.8L1153.2,549.9M1204.8,580.8L1184.0,549.9M1237.3,580.8L1214.9,549.9M1269.8,580.8L1245.7,549.9M1302.3,580.8L1276.5,549.9M1334.8,580.8L1307.4,549.9M1367.3,580.8L1338.2,549.9M1399.8,580.8L1369.1,549.9M1432.3,580.8L1399.9,549.9M1464.8,580.8L1430.7,549.9M1497.3,580.8L1461.6,549.9M1529.8,580.8L1492.4,549.9M1562.3,580.8L1523.2,549.9M1594.8,580.8L1554.1,549.9M1627.3,580.8L1584.9,549.9M1659.8,580.8L1615.7,549.9M1692.3,580.8L1646.6,549.9M1724.8,580.8L1677.4,549.9M1757.3,580.8L1708.2,549.9M1789.8,580.8L1739.1,549.9M1822.3,580.8L1769.9,549.9M-926.1,564.9L2526.1,564.9"/><path class="pvh" d="M-881.9,549.9L2481.9,549.9"/><path class="pvl" d="M-29.1,622.7L-32.0,606.8M130.9,622.7L128.6,606.8M290.9,622.7L289.1,606.8M450.9,622.7L449.7,606.8M610.9,622.7L610.2,606.8M770.9,622.7L770.8,606.8M930.9,622.7L931.4,606.8M1090.9,622.7L1091.9,606.8M1250.9,622.7L1252.5,606.8M1410.9,622.7L1413.1,606.8M1570.9,622.7L1573.6,606.8"/><path class="pv" d="M-1397.2,607.3L2997.2,607.3L2859.4,567.8L-1259.4,567.8Z"/><path class="pvg" d="M-229.0,607.3L-164.5,567.8M-188.7,607.3L-126.7,567.8M-148.5,607.3L-89.0,567.8M-108.2,607.3L-51.2,567.8M-67.9,607.3L-13.5,567.8M-27.6,607.3L24.3,567.8M12.7,607.3L62.0,567.8M53.0,607.3L99.8,567.8M93.2,607.3L137.6,567.8M133.5,607.3L175.3,567.8M173.8,607.3L213.1,567.8M214.1,607.3L250.8,567.8M254.4,607.3L288.6,567.8M294.6,607.3L326.3,567.8M334.9,607.3L364.1,567.8M375.2,607.3L401.8,567.8M415.5,607.3L439.6,567.8M455.8,607.3L477.4,567.8M496.1,607.3L515.1,567.8M536.3,607.3L552.9,567.8M576.6,607.3L590.6,567.8M616.9,607.3L628.4,567.8M657.2,607.3L666.1,567.8M697.5,607.3L703.9,567.8M737.7,607.3L741.7,567.8M778.0,607.3L779.4,567.8M818.3,607.3L817.2,567.8M858.6,607.3L854.9,567.8M898.9,607.3L892.7,567.8M939.2,607.3L930.4,567.8M979.4,607.3L968.2,567.8M1019.7,607.3L1005.9,567.8M1060.0,607.3L1043.7,567.8M1100.3,607.3L1081.5,567.8M1140.6,607.3L1119.2,567.8M1180.8,607.3L1157.0,567.8M1221.1,607.3L1194.7,567.8M1261.4,607.3L1232.5,567.8M1301.7,607.3L1270.2,567.8M1342.0,607.3L1308.0,567.8M1382.3,607.3L1345.7,567.8M1422.5,607.3L1383.5,567.8M1462.8,607.3L1421.3,567.8M1503.1,607.3L1459.0,567.8M1543.4,607.3L1496.8,567.8M1583.7,607.3L1534.5,567.8M1623.9,607.3L1572.3,567.8M1664.2,607.3L1610.0,567.8M1704.5,607.3L1647.8,567.8M1744.8,607.3L1685.5,567.8M1785.1,607.3L1723.3,567.8M1825.4,607.3L1761.1,567.8M1865.6,607.3L1798.8,567.8M-1326.1,586.9L2926.1,586.9"/><path class="pvh" d="M-1259.4,567.8L2859.4,567.8"/><path class="pvl" d="M132.1,670.4L129.0,649.7M342.0,670.4L339.9,649.7M551.9,670.4L550.8,649.7M761.8,670.4L761.7,649.7M971.7,670.4L972.5,649.7M1181.7,670.4L1183.4,649.7M1391.6,670.4L1394.3,649.7M1601.5,670.4L1605.2,649.7"/><path class="pv" d="M-2088.9,650.6L3688.9,650.6L3455.3,596.1L-1855.3,596.1Z"/><path class="pvg" d="M-235.2,650.6L-151.5,596.1M-182.2,650.6L-102.8,596.1M-129.3,650.6L-54.1,596.1M-76.3,650.6L-5.4,596.1M-23.3,650.6L43.2,596.1M29.6,650.6L91.9,596.1M82.6,650.6L140.6,596.1M135.6,650.6L189.3,596.1M188.5,650.6L238.0,596.1M241.5,650.6L286.6,596.1M294.4,650.6L335.3,596.1M347.4,650.6L384.0,596.1M400.4,650.6L432.7,596.1M453.3,650.6L481.4,596.1M506.3,650.6L530.0,596.1M559.3,650.6L578.7,596.1M612.2,650.6L627.4,596.1M665.2,650.6L676.1,596.1M718.1,650.6L724.8,596.1M771.1,650.6L773.4,596.1M824.1,650.6L822.1,596.1M877.0,650.6L870.8,596.1M930.0,650.6L919.5,596.1M983.0,650.6L968.2,596.1M1035.9,650.6L1016.9,596.1M1088.9,650.6L1065.5,596.1M1141.9,650.6L1114.2,596.1M1194.8,650.6L1162.9,596.1M1247.8,650.6L1211.6,596.1M1300.7,650.6L1260.3,596.1M1353.7,650.6L1308.9,596.1M1406.7,650.6L1357.6,596.1M1459.6,650.6L1406.3,596.1M1512.6,650.6L1455.0,596.1M1565.6,650.6L1503.7,596.1M1618.5,650.6L1552.3,596.1M1671.5,650.6L1601.0,596.1M1724.4,650.6L1649.7,596.1M1777.4,650.6L1698.4,596.1M1830.4,650.6L1747.1,596.1M1883.3,650.6L1795.7,596.1M-1967.2,622.2L3567.2,622.2"/><path class="pvh" d="M-1855.3,596.1L3455.3,596.1"/><path class="pvl" d="M134.4,761.2L129.9,731.7M439.5,761.2L437.0,731.7M744.5,761.2L744.2,731.7M1049.6,761.2L1051.3,731.7M1354.7,761.2L1358.4,731.7"/><path class="pv" d="M-3416.2,733.5L5016.2,733.5L4536.5,647.5L-2936.5,647.5Z"/><path class="pvg" d="M-324.3,733.5L-196.4,647.5M-247.0,733.5L-127.9,647.5M-169.7,733.5L-59.4,647.5M-92.4,733.5L9.1,647.5M-15.1,733.5L77.6,647.5M62.2,733.5L146.1,647.5M139.5,733.5L214.6,647.5M216.8,733.5L283.1,647.5M294.1,733.5L351.6,647.5M371.4,733.5L420.1,647.5M448.6,733.5L488.6,647.5M525.9,733.5L557.1,647.5M603.2,733.5L625.6,647.5M680.5,733.5L694.1,647.5M757.8,733.5L762.6,647.5M835.1,733.5L831.1,647.5M912.4,733.5L899.6,647.5M989.7,733.5L968.1,647.5M1067.0,733.5L1036.6,647.5M1144.3,733.5L1105.1,647.5M1221.6,733.5L1173.7,647.5M1298.9,733.5L1242.2,647.5M1376.2,733.5L1310.7,647.5M1453.5,733.5L1379.2,647.5M1530.8,733.5L1447.7,647.5M1608.1,733.5L1516.2,647.5M1685.4,733.5L1584.7,647.5M1762.7,733.5L1653.2,647.5M1840.0,733.5L1721.7,647.5M1917.3,733.5L1790.2,647.5M-3161.9,687.9L4761.9,687.9"/><path class="pvh" d="M-2936.5,647.5L4536.5,647.5"/><path class="pvl" d="M140.5,1002.7L132.3,951.5M698.5,1002.7L697.3,951.5M1256.6,1002.7L1262.2,951.5"/><path class="pv" d="M-7000.0,957.5L8600.0,957.5L7103.0,769.4L-5503.0,769.4Z"/><path class="pvg" d="M-422.0,957.5L-187.5,769.4M-279.0,957.5L-71.9,769.4M-136.0,957.5L43.6,769.4M7.0,957.5L159.2,769.4M150.0,957.5L274.7,769.4M293.0,957.5L390.3,769.4M436.0,957.5L505.9,769.4M579.0,957.5L621.4,769.4M722.0,957.5L737.0,769.4M865.0,957.5L852.5,769.4M1008.0,957.5L968.1,769.4M1151.0,957.5L1083.6,769.4M1294.0,957.5L1199.2,769.4M1437.0,957.5L1314.7,769.4M1580.0,957.5L1430.3,769.4M1723.0,957.5L1545.9,769.4M1866.0,957.5L1661.4,769.4M2009.0,957.5L1777.0,769.4M-6172.1,853.5L7772.1,853.5"/><path class="pvh" d="M-5503.0,769.4L7103.0,769.4"/></g>
-<rect x="0" y="500" width="1600" height="500" class="gl" fill="url(#glint)"/>
-</svg></div>
+<div class="sky" aria-hidden="true"><img src="bg-1600.jpg" srcset="bg-1100.jpg 1100w, bg-1600.jpg 1600w, bg-2400.jpg 2400w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" decoding="async" fetchpriority="high"></div>
 
 <style>
 .sky{position:fixed;inset:0;z-index:-1;background:var(--sky);overflow:hidden}
@@ -289,6 +275,7 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
   <div class="hti">
     <p class="eyebrow">Τα νέα της ημέρας, οι εκκρεμότητες και οι παραγγελίες</p>
     <h1 class="h1" id="hT">Πίνακας εργασίας</h1>
+    <ol class="hstats" aria-label="Με μια ματιά"><li><a href="#home" data-go="alerts"><span class="k">01</span><b id="hsNew">0</b><span class="l">Νέες ειδοποιήσεις</span></a></li><li><a href="#home" data-go="hTodoC"><span class="k">02</span><b id="hsTodo">0</b><span class="l">Εκκρεμότητες</span></a></li><li><a href="#home" data-go="hOrdC"><span class="k">03</span><b id="hsOrd">0</b><span class="l">Για παραγγελία</span></a></li></ol>
     <form class="search" id="hSearch" role="search"><input id="hq" type="search" placeholder="Αναζήτηση στις σημειώσεις" aria-label="Αναζήτηση στις σημειώσεις"><button class="btn cr" type="submit">Βρες</button></form>
   </div>
   <div class="hgrid">
@@ -763,8 +750,179 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 .foot p{display:inline-block;margin:0;padding:8px 14px;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .foot p{margin:0;max-width:90ch}
 </style>
-<footer class="wrap foot"><p>Πρωτότυπο v0.2 · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
+<footer class="wrap foot"><p>Έκδοση v0.3 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
 
+<style id="v3">
+/* ===== v0.3 · καθαρή εμφάνιση πάνω στη φωτογραφία, κίνηση τύπου iPhone ===== */
+@font-face{font-family:Manrope;font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/manrope-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:Manrope;font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{color-scheme:dark;
+ --ink:#f4efe6;--mute:rgba(244,239,230,.64);--soft:rgba(244,239,230,.78);
+ --glass:rgba(12,19,32,.48);--in:rgba(255,255,255,.055);--edge:rgba(255,255,255,.13);--line:rgba(255,255,255,.09);
+ --cream:#f4efe6;--creamk:#0f1726;--sun:#f3b566;
+ --mint:#8fe3bf;--rose:#ff9aad;--amber:#ffcf7a;--arc:#f4efe6;--law:#a9bcff;--hot:#ef4a5f;
+ --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.42,.64,1);--sheet:cubic-bezier(.32,.72,0,1);
+ --font:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:#0b1322;font-family:var(--font);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4{font-family:var(--font)}
+::selection{background:rgba(243,181,102,.35)}
+
+/* φόντο */
+.sky{background:#0b1322}
+.sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:skyIn 1.8s var(--ease) backwards}
+.sky::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,11,21,.5) 0%,rgba(6,11,21,.06) 32%,rgba(6,11,21,0) 52%,rgba(2,4,9,.5) 100%)}
+.sky::after{content:"";position:absolute;inset:0;z-index:1;opacity:1;background:radial-gradient(130% 95% at 50% 38%,transparent 52%,rgba(0,0,0,.5) 100%);-webkit-mask:none;mask:none}
+@media (max-aspect-ratio:1/1){.sky img{object-position:var(--bgx,34%) 50%}}
+@keyframes skyIn{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
+
+/* γυαλί */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(165%);backdrop-filter:blur(26px) saturate(165%);border:1px solid var(--edge);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 48px -28px rgba(0,0,0,.75)}
+
+/* μπάρα */
+.top{border-radius:22px;padding:7px 8px 7px 16px;transition:background-color .45s var(--ease),box-shadow .45s var(--ease);animation:drop .9s var(--ease) backwards}
+.top.scrolled{background:rgba(9,15,27,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 44px -18px rgba(0,0,0,.8)}
+.brand{gap:12px}
+.brand span{font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.brand svg{width:28px;height:28px;color:var(--sun)}
+.nav{gap:2px}
+.nav a{font-size:14px;font-weight:600;letter-spacing:.01em;padding:9px 16px}
+.nav a:hover{background:rgba(255,255,255,.06)}
+.date{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:transparent;border:1px solid var(--line)}
+.bellbtn{background:rgba(255,255,255,.06);transition:transform .45s var(--spring),background-color .3s}
+.badge{background:var(--hot);box-shadow:0 0 0 2px rgba(12,19,32,.9);animation:badge .6s var(--spring) backwards}
+@keyframes badge{from{transform:scale(0)}}
+.tabbar{animation:barIn .9s var(--ease) .1s backwards}
+.tabbar a{font-size:10.5px;font-weight:600;letter-spacing:.02em}
+.tabbar .ind{border-radius:20px}
+@keyframes barIn{from{opacity:0;transform:translate3d(0,40px,0)}}
+
+/* συρόμενη ένδειξη ενεργού (nav, tab bar, υπο-μενού, επιλογείς) */
+.nav.has-ind,.subnav.has-ind,.seg.has-ind,.ktabs.has-ind{position:relative}
+.has-ind>:not(.ind){position:relative;z-index:1}
+.ind{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--cream);pointer-events:none;opacity:0;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);transition:transform .58s var(--sheet),width .58s var(--sheet),height .58s var(--sheet),opacity .25s ease}
+.has-ind>[aria-current=page],.has-ind>[aria-checked=true],.has-ind>[aria-selected=true]{background:transparent!important;border-color:transparent!important;color:var(--creamk)!important}
+.has-ind>a,.has-ind>button{transition:color .35s var(--ease),transform .45s var(--spring),background-color .3s}
+
+/* τυπογραφία τύπου αφίσας */
+.view{counter-reset:sec;padding-block:clamp(26px,4vw,52px)}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin:0 0 16px;line-height:1.7;max-width:56ch}
+.view .h1{font-weight:800;text-transform:uppercase;letter-spacing:-.028em;line-height:.93;font-size:clamp(40px,7.2vw,90px);text-wrap:balance;position:relative;padding-bottom:22px;margin-bottom:6px}
+.view .h1::after{content:".";color:var(--sun)}
+.view .h1::before{content:"";position:absolute;left:0;bottom:0;width:min(150px,36%);height:1px;background:linear-gradient(90deg,rgba(244,239,230,.75),rgba(244,239,230,0));transform-origin:0 50%}
+.view .dhead .h1{text-transform:none;font-weight:700;letter-spacing:-.022em;line-height:1.02;font-size:clamp(28px,4.4vw,46px);padding-bottom:0;margin-bottom:0}
+.view .dhead .h1::after,.view .dhead .h1::before{content:none}
+.lead{color:var(--mute)}
+.card>header h3,.ph>h2,.fh>h2,#qT{counter-increment:sec;font-size:12px!important;font-weight:700;letter-spacing:.18em;text-transform:uppercase;line-height:1.55;display:flex;align-items:baseline;gap:12px;flex:1;color:var(--soft)}
+.card>header h3::before,.ph>h2::before,.fh>h2::before,#qT::before{content:counter(sec,decimal-leading-zero) "\2002\2014";color:var(--sun);letter-spacing:.04em;font-weight:600;flex:none}
+.card>header .gi{display:none}
+.card>header .prog,.ph>.prog,.fh>.prog{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ink);background:rgba(255,255,255,.08);border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.card>header .prog:empty,.ph>.prog:empty,.fh>.prog:empty{display:none}
+.card,.panel{padding:22px;scroll-margin-top:92px}
+.card>header{min-height:28px}
+
+/* αρχική: με μια ματιά */
+.home2{gap:26px}
+.hstats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px}
+.hstats a{display:flex;flex-direction:column;gap:8px;text-decoration:none;padding:2px 0;border-radius:14px}
+.hstats .k{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink);display:flex;flex-direction:column;gap:9px}
+.hstats .k::after{content:"";width:20px;height:1px;background:rgba(244,239,230,.6)}
+.hstats b{font-size:clamp(34px,5vw,52px);font-weight:300;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hstats .l{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);line-height:1.5;overflow-wrap:anywhere}
+.search{max-width:560px;margin-top:26px}
+.search input,.ntools input,.kdec input{background:rgba(255,255,255,.06);border:1px solid var(--edge);transition:border-color .3s,background-color .3s}
+.search input:focus,.ntools input:focus,.kdec input:focus{border-color:rgba(243,181,102,.6);background:rgba(255,255,255,.09);outline:none}
+
+.hti .eyebrow,.hti .h1,.hstats,.view>.eyebrow,.view>.h1,.ehead{text-shadow:0 2px 22px rgba(3,6,12,.55)}
+@media(max-width:520px){.hstats{gap:10px}.hstats .l{letter-spacing:.09em;font-size:10px}.eyebrow{letter-spacing:.2em}}
+
+/* κουμπιά */
+.btn{font-weight:600;font-size:15px;letter-spacing:.005em;background:rgba(255,255,255,.07);border-color:var(--edge)}
+.btn.cr{background:var(--cream);color:var(--creamk);border-color:var(--cream);box-shadow:0 10px 24px -14px rgba(243,181,102,.9)}
+.btn:disabled{opacity:.45;cursor:default}
+.ibtn{background:rgba(255,255,255,.07)}
+.lnk{color:var(--soft);font-weight:600}
+.back{background:rgba(255,255,255,.07)}
+.subnav{gap:4px}
+.subnav a{font-weight:600;font-size:14px;background:rgba(255,255,255,.05)}
+.seg{background:rgba(255,255,255,.06)}
+.tag{background:rgba(255,255,255,.05)}
+.tag[aria-pressed=true],.ktab[aria-selected=true],.opt[aria-pressed=true]{background:var(--cream);color:var(--creamk)}
+
+/* πεδία */
+.fld{background:rgba(255,255,255,.05);transition:border-color .3s,background-color .3s}
+.fld:focus-within{border-color:rgba(243,181,102,.55);background:rgba(255,255,255,.08)}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:none}
+.fld span{font-size:12px;font-weight:600;letter-spacing:.02em}
+
+/* λίστες */
+.it,.hnew li,.al{background:rgba(255,255,255,.045)}
+.it .tx{font-weight:500}
+.pc{transition:transform .5s var(--spring),box-shadow .4s var(--ease),background-color .3s}
+.pc h3{font-weight:700;font-size:18px;letter-spacing:-.015em}
+.hgrp h4{font-weight:700}
+.chip{font-weight:600}
+.pbar i{background:linear-gradient(90deg,var(--sun),var(--cream));transition:width .6s var(--sheet)}
+.counts b,.fig b{font-weight:300}
+.kbox>summary h2,.note summary h2{font-weight:650;letter-spacing:-.015em}
+.pm:empty::before{content:"";width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat}
+.note summary .pm,.kbox>summary .pm,.chev{transition:transform .5s var(--spring)}
+
+/* στρογγυλά κουτάκια με κίνηση */
+.it input[type=checkbox],.todo input[type=checkbox],.cl input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:0;flex:none;border-radius:50%;border:1.6px solid rgba(244,239,230,.5);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background-color .3s var(--ease),border-color .3s var(--ease),transform .45s var(--spring)}
+.it input[type=checkbox]::after,.todo input[type=checkbox]::after,.cl input[type=checkbox]::after{content:"";width:10px;height:5px;border-left:2px solid var(--creamk);border-bottom:2px solid var(--creamk);transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .45s var(--spring)}
+.it input[type=checkbox]:checked,.todo input[type=checkbox]:checked,.cl input[type=checkbox]:checked{background:var(--sun);border-color:var(--sun)}
+.it input[type=checkbox]:checked::after,.todo input[type=checkbox]:checked::after,.cl input[type=checkbox]:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.it input[type=checkbox]:active,.todo input[type=checkbox]:active,.cl input[type=checkbox]:active{transform:scale(.84)}
+.it input[type=checkbox]{margin-top:0}
+
+/* πάτημα: μικρή συμπίεση και ελατήριο στην επαναφορά */
+:is(.btn,.ibtn,.tag,.ktab,.lnk,.back,.rb,.bellbtn,button.sync,.kex button,.subnav a,.nav a,.tabbar a,.seg button,.kjump a,.hstats a,.chev){-webkit-tap-highlight-color:transparent;transition:transform .5s var(--spring),background-color .3s,color .3s,border-color .3s,opacity .3s,box-shadow .3s}
+:is(.btn,.ibtn,.tag,.ktab,.lnk,.back,.rb,.bellbtn,button.sync,.kex button,.subnav a,.nav a,.tabbar a,.seg button,.kjump a,.hstats a):active:not(:disabled){transform:scale(.94);transition:transform .12s ease-out}
+:is(.pc,.opt,.row,.abtn,.krec button,summary){-webkit-tap-highlight-color:transparent}
+:is(.pc,.opt,.row,.abtn,.krec button):active{transform:scale(.982);transition:transform .14s ease-out}
+.opt,.row,.abtn,.krec button{transition:transform .5s var(--spring),background-color .3s,border-color .3s}
+@media (hover:hover){
+ .pc:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 50px -26px rgba(0,0,0,.85)}
+ .btn:hover{background:rgba(255,255,255,.12)}
+ .btn.cr:hover{background:#fff;border-color:#fff}
+ .hstats a:hover b{color:var(--sun)}
+}
+
+/* εμφάνιση ενοτήτων: ανεβαίνουν με καθυστέρηση η μία μετά την άλλη */
+@keyframes rise{from{opacity:0;transform:translate3d(0,24px,0) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pushIn{from{opacity:0;transform:translate3d(40px,0,0)}to{opacity:1;transform:none}}
+@keyframes backIn{from{opacity:0;transform:translate3d(-40px,0,0)}to{opacity:1;transform:none}}
+@keyframes ruleIn{from{transform:scaleX(0)}to{transform:none}}
+@keyframes drop{from{opacity:0;transform:translate3d(0,-12px,0) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:translate3d(0,-10px,0) scale(.96)}100%{opacity:1;transform:none}}
+.rise{animation:rise .75s var(--ease) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+.rise.m-push{animation-name:pushIn;animation-duration:.6s;animation-timing-function:var(--sheet)}
+.rise.m-back{animation-name:backIn;animation-duration:.6s;animation-timing-function:var(--sheet)}
+.view .h1.rise::before{animation:ruleIn 1.1s var(--ease) backwards;animation-delay:calc(var(--i,0) * 60ms + 320ms)}
+.pop{animation:pop .6s var(--spring) backwards;animation-delay:calc(var(--i,0) * 50ms)}
+#aPanel:not([hidden]),.pform:not([hidden]),textarea.cp:not([hidden]),#cMini{animation:drop .55s var(--ease) backwards;transform-origin:50% 0}
+
+/* ολοκλήρωση ή διαγραφή: η γραμμή φεύγει και κλείνει το κενό */
+.it.out{overflow:hidden;opacity:0;transform:translate3d(18px,0,0) scale(.98);max-height:0!important;padding-top:0!important;padding-bottom:0!important;border-color:transparent!important;transition:opacity .3s ease .16s,transform .45s var(--ease) .16s,max-height .45s var(--sheet) .22s,padding .45s var(--sheet) .22s,border-color .2s .16s}
+.it.out .tx{text-decoration:line-through;opacity:.6}
+
+/* άλλα <details>: βελάκι που γυρίζει */
+.ghset>summary,.pdone>summary,#dTodoDoneW>summary,.krows>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.ghset>summary{font-size:15px;font-weight:650}
+.ghset>summary::-webkit-details-marker,.pdone>summary::-webkit-details-marker,#dTodoDoneW>summary::-webkit-details-marker,.krows>summary::-webkit-details-marker{display:none}
+.ghset>summary::after,.pdone>summary::after,#dTodoDoneW>summary::after,.krows>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 8px 4px 0;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform .5s var(--spring)}
+:is(.ghset,.pdone,#dTodoDoneW,.krows)[open]:not(.closing)>summary::after{transform:translateY(4px) rotate(-135deg)}
+.note.closing summary .pm,.kbox.closing>summary .pm{transform:none}
+.sync{font-size:13px;text-align:start;background:rgba(12,19,32,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:var(--edge)}
+.ph>h2,.fh>h2{flex:1 1 220px}
+.view>p,.view>.bar{text-shadow:0 1px 14px rgba(3,6,12,.6)}
+@media(max-width:520px){.dmeta{gap:8px}.dmeta .btn{font-size:14px;padding:7px 14px;min-height:40px}}
+
+/* υποσέλιδο */
+.foot p{background:rgba(12,19,32,.5)}
+</style>
 <script>
 {
 const WZ=(()=>{
@@ -2565,6 +2723,7 @@ function renderHome(){
  $('hOrdN').textContent=need.length?String(need.length):'';
  $('hOrd').innerHTML=need.length?`<ul class="ilist">${need.map(liOrder).join('')}</ul>`:'<p class="empty" style="margin-top:12px">Τίποτα για παραγγελία.</p>';
  $('hOrdCopy').disabled=!need.length;
+ hStats([...aNewIds()].length,open.length,need.length);
 }
 
 /* ---------- έργα: ενέργειες ---------- */
@@ -2665,6 +2824,145 @@ $('ghF').addEventListener('submit',e=>{
 $('ghOff').addEventListener('click',()=>{GH=null;try{localStorage.removeItem(GHK)}catch(e){}E.mode='local';E.out=[];eOutSave();ghForm();eSyncChip();flash('ghMsg','Το κλειδί σβήστηκε από αυτή τη συσκευή. Τα δεδομένα μένουν στο GitHub.')});
 ghForm();
 
+/* ---------- κίνηση v0.3 ---------- */
+function mRM(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+var mGRID='.home2,.hti,.hgrid,.egrid,.edgrid,.split,.dgrid,.dgrid2,.eprojs,.pcards,.nlist,#eListV,#eDetV,#qHomeL,#qHomeD';
+var mLastEnter=0,mWasDet=false,mReady=false;
+function mTargets(root,out,d){
+ for(const c of root.children){
+  if(out.length>=28)break;
+  if(c.hidden||c.classList.contains('ind')||/^(STYLE|SCRIPT|TEMPLATE)$/.test(c.tagName))continue;
+  if(d<5&&c.matches(mGRID))mTargets(c,out,d+1);else out.push(c);
+ }
+ return out;
+}
+function mEnter(root,kind){
+ if(!root||mRM())return;
+ mLastEnter=performance.now();
+ clearTimeout(root._mt);
+ const els=mTargets(root,[],0);
+ for(const el of els)el.classList.remove('rise','m-push','m-back');
+ void root.offsetWidth;
+ els.forEach((el,i)=>{el.style.setProperty('--i',Math.min(i,9));el.classList.add('rise');if(kind)el.classList.add(kind)});
+ root._mt=setTimeout(()=>{for(const el of els)el.classList.remove('rise','m-push','m-back')},1700);
+}
+// εμφάνιση ενότητας όταν αλλάζει η σελίδα, το έργο ή η επιστροφή στη λίστα
+var mViewObs=new MutationObserver(ms=>{
+ for(const m of ms){
+  const t=m.target;if(t.hidden)continue;
+  if(t.id==='eDetV'){mWasDet=true;mEnter(t,'m-push')}
+  else if(t.id==='eListV'){mEnter(t,mWasDet?'m-back':'');mWasDet=false}
+  else if(t.classList.contains('view')){if(t.id!=='v-erga')mWasDet=false;mEnter(t)}
+ }
+});
+// νέα γραμμή που μόλις προστέθηκε: μικρό «πέσιμο» στη θέση της
+var mSeen=new Set();
+var mPopObs=new MutationObserver(ms=>{
+ const fresh=[];
+ for(const m of ms)for(const n of m.addedNodes){
+  if(n.nodeType!==1)continue;
+  const list=n.matches('[data-id],a.pc')?[n]:[...n.querySelectorAll('[data-id],a.pc')];
+  for(const el of list){const k=el.dataset.id||el.getAttribute('href');if(k&&!mSeen.has(k)){mSeen.add(k);fresh.push(el)}}
+ }
+ if(!mReady||mRM()||performance.now()-mLastEnter<900)return;
+ fresh.slice(0,8).forEach((el,i)=>{el.style.setProperty('--i',i);el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),1000+i*50)});
+});
+// συρόμενη ένδειξη κάτω από το ενεργό κουμπί
+function mPill(c,sel){
+ if(!c)return;
+ const ind=document.createElement('i');ind.className='ind';ind.setAttribute('aria-hidden','true');
+ c.prepend(ind);c.classList.add('has-ind');
+ const place=jump=>{
+  const a=c.querySelector(sel);
+  if(!a||!c.getClientRects().length||!a.getClientRects().length){ind.style.opacity='0';return}
+  const r=a.getBoundingClientRect(),b=c.getBoundingClientRect();
+  if(jump||ind.style.opacity!=='1')ind.style.transition='none';
+  ind.style.width=r.width+'px';ind.style.height=r.height+'px';
+  ind.style.transform=`translate3d(${r.left-b.left-c.clientLeft+c.scrollLeft}px,${r.top-b.top-c.clientTop+c.scrollTop}px,0)`;
+  ind.style.opacity='1';
+  if(ind.style.transition==='none'){void ind.offsetWidth;ind.style.transition=''}
+ };
+ new MutationObserver(()=>place(false)).observe(c,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-checked','aria-selected','hidden']});
+ if(window.ResizeObserver){const ro=new ResizeObserver(()=>place(true));ro.observe(c);for(const k of c.children)if(k!==ind)ro.observe(k)}
+ addEventListener('resize',()=>place(true));
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>place(true));
+ place(true);
+}
+// άνοιγμα και κλείσιμο <details> με ομαλό ύψος
+function mToggle(d){
+ const s=d.querySelector(':scope>summary');if(!s)return;
+ const from=d.getBoundingClientRect().height;
+ const opening=d._a?!d._opening:!d.open;
+ if(d._a){d._a.onfinish=null;d._a.cancel();d._a=null}
+ d.open=true;const openH=d.getBoundingClientRect().height;
+ d.open=false;const closedH=d.getBoundingClientRect().height;
+ d.open=true;
+ const to=opening?openH:closedH;
+ d._opening=opening;d.style.overflow='hidden';d.classList.toggle('closing',!opening);
+ const a=d.animate({height:[from+'px',to+'px']},{duration:Math.round(Math.min(600,300+Math.abs(to-from)*.25)),easing:'cubic-bezier(.32,.72,0,1)'});
+ d._a=a;
+ if(opening)for(const k of d.children)if(k!==s)k.animate({opacity:[0,1],transform:['translate3d(0,-8px,0)','none']},{duration:460,delay:70,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+ a.onfinish=()=>{d._a=null;d.style.overflow='';d.classList.remove('closing');if(!opening)d.open=false};
+}
+document.addEventListener('click',e=>{
+ const s=e.target.closest('summary');if(!s||mRM()||!Element.prototype.animate)return;
+ const d=s.parentElement;if(!d||d.tagName!=='DETAILS')return;
+ const ia=e.target.closest('a,button,input,select,textarea,label');if(ia&&s.contains(ia))return;
+ e.preventDefault();mToggle(d);
+});
+// ολοκλήρωση, διαγραφή, αλλαγή κατάστασης: η γραμμή φεύγει ομαλά πριν ξαναζωγραφιστεί η λίστα
+function mOut(li,done){
+ if(!li||mRM()){done();return}
+ li.style.maxHeight=li.offsetHeight+'px';void li.offsetWidth;li.classList.add('out');
+ setTimeout(done,560);
+}
+document.addEventListener('change',e=>{
+ const c=e.target;if(!c.matches||!c.matches('input[data-done]'))return;
+ if(c._go){c._go=false;return}
+ if(!c.checked||mRM())return;
+ e.stopImmediatePropagation();
+ const id=c.dataset.done;
+ mOut(c.closest('li'),()=>{
+  if(c.isConnected){c._go=true;c.dispatchEvent(new Event('change',{bubbles:true}))}
+  else{const v=E.I[id];if(v&&v.st!=='done')ePut('items',id,{...v,st:'done',closed:new Date().toISOString()})}
+ });
+},true);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-del][data-arm],[data-ost]');if(!b||mRM())return;
+ if(b._go){b._go=false;return}
+ const li=b.closest('li.it');if(!li)return;
+ e.stopImmediatePropagation();e.preventDefault();
+ mOut(li,()=>{if(b.isConnected){b._go=true;b.click()}});
+},true);
+// αριθμοί που μετράνε ως την τιμή τους
+function mCount(el,to){
+ const from=el.dataset.v!=null?+el.dataset.v:0;el.dataset.v=to;
+ if(mRM()||from===to){el.textContent=to;return}
+ const t0=performance.now(),dur=900;
+ const f=t=>{const p=Math.min(1,(t-t0)/dur),k=1-Math.pow(1-p,4);el.textContent=Math.round(from+(to-from)*k);if(p<1)requestAnimationFrame(f)};
+ requestAnimationFrame(f);
+}
+function hStats(a,b,c){[['hsNew',a],['hsTodo',b],['hsOrd',c]].forEach(([id,n])=>{const el=$(id);if(el)mCount(el,n)})}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
+ if(a.dataset.go==='alerts'){$('hAllA').click();return}
+ const t=$(a.dataset.go);if(t)t.scrollIntoView({block:'start',behavior:mRM()?'auto':'smooth'});
+});
+function mInit(){
+ for(const el of document.querySelectorAll('.view,#eListV,#eDetV'))mViewObs.observe(el,{attributes:true,attributeFilter:['hidden']});
+ mPopObs.observe(document.querySelector('main'),{childList:true,subtree:true});
+ for(const el of document.querySelectorAll('main [data-id],main a.pc'))mSeen.add(el.dataset.id||el.getAttribute('href'));
+ mPill(document.querySelector('.nav'),'[aria-current=page]');
+ mPill(document.querySelector('.tabbar'),'[aria-current=page]');
+ mPill($('studyNav'),'[aria-current=page]');
+ mPill($('qKind'),'[aria-checked=true]');
+ mPill(document.querySelector('.ktabs'),'[aria-selected=true]');
+ const top=document.querySelector('.top');let raf=0;
+ addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;top.classList.toggle('scrolled',scrollY>8)})},{passive:true});
+ mEnter(document.querySelector('.view:not([hidden])'));
+ setTimeout(()=>{mReady=true},1500);
+}
+
 /* ---------- router ---------- */
 const VIEWS=['home','erga','fakelos','calc','cables','notes','docs'];
 const GROUP={fakelos:'meleti',calc:'meleti',cables:'meleti'};
@@ -2715,7 +3013,7 @@ cBuildForm();cRender();
 buildDocs();renderStudies();renderLib();
 eSetKind('todo');eInit();
 if(window.fetch)fetch('equipment.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&(Array.isArray(d.studies)||Array.isArray(d.library))){EQ.data=d;renderStudies();renderLib()}}).catch(()=>{});
-route();
+route();mInit();
 }
 </script>
 </body>

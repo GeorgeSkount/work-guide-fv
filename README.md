@@ -9,5 +9,7 @@
 - `alerts.json`: οι ειδοποιήσεις
 - `equipment.json`: η βιβλιοθήκη εξοπλισμού
 - `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: για εγκατάσταση στην αρχική οθόνη
+- `bg-1100.jpg`, `bg-1600.jpg`, `bg-2400.jpg`: φωτογραφία φόντου (Benjamin Peck, Unsplash) σε τρία μεγέθη
+- `fonts/`: η γραμματοσειρά Manrope (SIL Open Font License), για να δουλεύει και χωρίς σύνδεση στο Google Fonts
 
 Μην ανεβάζεις εδώ έγγραφα πελατών.
