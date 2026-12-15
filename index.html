@@ -150,7 +150,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </nav>
 
 <main>
-<nav class="wrap subnav" id="studyNav" aria-label="Εργαλεία μελέτης" hidden><a href="#fakelos" data-sub="fakelos">Οδηγός φακέλου</a><a href="#calc" data-sub="calc">Υπολογιστής</a><a href="#cables" data-sub="cables">Καλώδια</a></nav>
+<nav class="wrap subnav" id="studyNav" aria-label="Εργαλεία μελέτης" hidden><a href="#fakelos" data-sub="fakelos">Οδηγός φακέλου</a><a href="#calc" data-sub="calc">Υπολογιστής</a><a href="#cables" data-sub="cables">Καλώδια</a><a href="#prot" data-sub="prot">Προστασίες</a></nav>
 <style>
 .view{padding-block:clamp(22px,3vw,40px)}
 .eyebrow{font-size:15px;color:var(--mute);margin:0 0 8px}
@@ -730,6 +730,42 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 .howto{margin:12px 0 0;padding-left:20px;color:var(--mute)}
 .howto li{margin:6px 0}
 </style>
+<section class="view wrap" id="v-prot" hidden aria-labelledby="prT">
+ <p class="eyebrow">Διάβασε τη συσκευή που κρατάς: τι είναι, πού μπαίνει και γιατί</p>
+ <h1 class="h1" id="prT">Προστασίες</h1>
+ <section class="glass panel prfind" aria-labelledby="prFindT">
+  <div class="ph"><h2 id="prFindT">Τι γράφει πάνω της;</h2></div>
+  <div class="kdec"><input id="prQ" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" placeholder="π.χ. S203-C16 · F204 A-40/0,03 · OVR T2 40-275" aria-label="Κωδικός ή ενδείξεις της συσκευής"></div>
+  <div class="kex" id="prEx"></div>
+  <div id="prOut" aria-live="polite"></div>
+ </section>
+ <nav class="kjump" aria-label="Ενότητες σελίδας"><a href="#" data-prjump="prMapBox">Πού μπαίνει στο ΦΒ</a><a href="#" data-prjump="prCatBox">Κατηγορίες</a><a href="#" data-prjump="prLeg">Η ετικέτα</a><a href="#" data-prjump="prFaq">Συχνές απορίες</a><a href="#" data-prjump="prSrc">Πηγές</a></nav>
+
+ <details class="glass kbox" id="prMapBox" open>
+  <summary><h2>Πού μπαίνει κάθε προστασία σε ένα ΦΒ</h2><span class="pm" aria-hidden="true"></span></summary>
+  <div class="kin"><div class="prflow" id="prFlow"></div><p class="kcol">Πάτα ένα κουτί για να δεις την κατηγορία. Το σχήμα δείχνει τη σειρά, όχι το τι είναι υποχρεωτικό σε κάθε έργο: αυτό το ορίζουν η μελέτη και τα εγχειρίδια.</p></div>
+ </details>
+
+ <details class="glass kbox" id="prCatBox" open>
+  <summary><h2>Κατηγορίες και σειρές ABB</h2><small id="prCatSub"></small><span class="pm" aria-hidden="true"></span></summary>
+  <div class="kin"><div class="ktabs" id="prTabs" role="tablist" aria-label="Πλευρά εγκατάστασης"></div><div class="prcat" id="prCat"></div></div>
+ </details>
+
+ <details class="glass kbox" id="prLeg">
+  <summary><h2>Πώς διαβάζεις την ετικέτα</h2><span class="pm" aria-hidden="true"></span></summary>
+  <div class="kin"><div class="kgrid" id="prLegGrid"></div></div>
+ </details>
+
+ <details class="glass kbox" id="prFaq">
+  <summary><h2>Συχνές απορίες</h2><span class="pm" aria-hidden="true"></span></summary>
+  <div class="kin"><ul class="krule" id="prFaqList"></ul></div>
+ </details>
+
+ <details class="glass kbox" id="prSrc">
+  <summary><h2>Πηγές και επαλήθευση</h2><span class="pm" aria-hidden="true"></span></summary>
+  <div class="kin" id="prSrcBody"></div>
+ </details>
+</section>
 <section class="view wrap" id="v-docs" hidden aria-labelledby="dT">
  <p class="eyebrow">Τι πρέπει να αποδείξει κάθε έγγραφο και πού το βρήκαμε</p>
  <h1 class="h1" id="dT">Εξοπλισμός και έγγραφα</h1>
@@ -752,7 +788,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 .foot p{display:inline-block;margin:0;padding:8px 14px;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .foot p{margin:0;max-width:90ch}
 </style>
-<footer class="wrap foot"><p>Έκδοση v0.3 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
+<footer class="wrap foot"><p>Έκδοση v0.4 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
 
 <style id="v3">
 /* ===== v0.3 · καθαρή εμφάνιση πάνω στη φωτογραφία, κίνηση τύπου iPhone ===== */
@@ -924,6 +960,59 @@ h1,h2,h3,h4{font-family:var(--font)}
 
 /* υποσέλιδο */
 .foot p{background:rgba(12,19,32,.5)}
+</style>
+<style id="prot">
+/* ===== Προστασίες ===== */
+.prfind{margin-top:22px}
+.prfind .kdec input{font-size:17px;min-height:52px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em}
+.prres{margin-top:14px;padding:16px 18px;border-radius:20px;background:var(--in);border:1px solid var(--line)}
+.prres header{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.prres h3{font-size:20px;font-weight:700;letter-spacing:-.01em;flex:1 1 220px}
+.prres>p{margin:10px 0 0}
+.prkv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:14px 0 0;font-size:15px}
+.prkv dt{color:var(--mute);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.prkv dd{margin:0}
+@media(max-width:560px){.prkv{grid-template-columns:1fr;gap:2px}.prkv dt{padding-top:10px}}
+.prcat{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}
+.prc p{margin:4px 0 0}
+.prc h4{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 4px;font-weight:700}
+.prc ul:not(.kspec):not(.prser){margin:4px 0 0;padding-left:18px}
+.prc li{margin:4px 0}
+.prser{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.prser li{padding:10px 12px;border-radius:14px;background:var(--in);margin:0}
+.prser b{font-weight:700}
+.prser span{color:var(--mute);font-size:14px}
+.prerr{margin:14px 0 0!important;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--rose) 12%,transparent);border:1px solid color-mix(in srgb,var(--rose) 30%,transparent);font-size:14.5px}
+.prerr b{color:var(--rose)}
+.prc .ref{font-size:12.5px;color:var(--mute);margin-top:10px!important}
+.prc .ref a{color:var(--soft)}
+.prc.flash{animation:prFlash 1.8s var(--ease)}
+@keyframes prFlash{0%,35%{box-shadow:0 0 0 2px var(--sun),0 24px 48px -28px rgba(0,0,0,.75)}100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 48px -28px rgba(0,0,0,.75)}}
+.chip.dc{color:var(--amber)}
+.prflow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.prlane{flex:1 1 230px;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:14px;border-radius:20px;border:1px dashed var(--edge)}
+.prlane.inv{flex:0 1 200px;justify-content:center}
+.prlane h3{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:4px}
+.prnode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;border-radius:16px;border:1px solid var(--edge);background:var(--in);font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .5s var(--spring),background-color .3s,border-color .3s}
+.prnode:active{transform:scale(.98);transition-duration:.12s}
+@media(hover:hover){.prnode:not(.fix):hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}}
+.prnode b{font-weight:700;font-size:15px}
+.prnode small{color:var(--mute);font-size:13px;line-height:1.35}
+.prnode.dc{border-left:3px solid var(--amber)}
+.prnode.ac{border-left:3px solid var(--law)}
+.prnode.inv{border-left:3px solid var(--sun)}
+.prnode.fix{cursor:default;background:transparent}
+.prarr{align-self:center;color:var(--mute);font-size:15px;line-height:1}
+.prarr.side{display:flex;align-items:center}
+@media(max-width:760px){.prflow{flex-direction:column}.prlane.inv{flex:1 1 auto}.prarr.side{transform:rotate(90deg);align-self:center}}
+
+@media(max-width:760px){#prEx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-right:-22px;padding-right:22px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}#prEx::-webkit-scrollbar{display:none}#prEx button{flex:none}}
+
+/* η πάνω μπάρα μένει καρφωμένη: το sticky πάει στο header που την περιέχει */
+body>header.wrap,header.wrap:has(>.top){position:sticky;top:10px;z-index:20}
+header.wrap>.top{position:relative;top:auto}
+#prLegGrid .kmini dl{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}
+#prLegGrid .kmini dt{overflow-wrap:anywhere}
 </style>
 <script>
 {
@@ -2465,6 +2554,422 @@ function kInit(){
 return kInit;
 })();
 
+/* ---------- προστασίες: αναγνώριση συσκευών, χάρτης, ετικέτες ---------- */
+const prInit=(()=>{
+const PRK='wg.prot.v1';
+const PR={tab:'all'};
+(()=>{const s=store.get(PRK,null);if(s&&['all','ac','dc','mot'].includes(s.tab))PR.tab=s.tab})();
+const prSave=()=>store.set(PRK,{tab:PR.tab});
+const prN=x=>parseFloat(String(x).replace(',','.'));
+const prF=x=>{const v=typeof x==='number'?x:prN(x);return String(Math.round(v*100)/100).replace('.',',')};
+const fold=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
+const LAT={Α:'A',Β:'B',Ε:'E',Ζ:'Z',Η:'H',Ι:'I',Κ:'K',Μ:'M',Ν:'N',Ο:'O',Ρ:'P',Τ:'T',Υ:'Y',Χ:'X'};
+const KBD={Α:'A',Β:'B',Ψ:'C',Δ:'D',Ε:'E',Φ:'F',Γ:'G',Η:'H',Ι:'I',Ξ:'J',Κ:'K',Λ:'L',Μ:'M',Ν:'N',Ο:'O',Π:'P',Ρ:'R',Σ:'S',Τ:'T',Θ:'U',Ω:'V',Χ:'X',Υ:'Y',Ζ:'Z'};
+const kbd=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[Α-Ω]/g,ch=>KBD[ch]||ch);
+const nrm=s=>String(s||'').normalize('NFC').toUpperCase().replace(/[ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ]/g,ch=>LAT[ch]).replace(/[×✕]/g,'X').replace(/[‐-―−]/g,'-').replace(/\s+/g,' ').trim();
+
+/* ---------- πηγές ---------- */
+const PS={
+ s200:['ABB: S200 και S200 M','https://www.abb.com/language-masters/en/areas/electrification/low-voltage/din-rail-devices/miniature-circuit-breakers/s200'],
+ s200cat:['ABB: κατάλογος μικροαυτομάτων System pro M compact (9AKK107991A8329)','https://docs.rs-online.com/e44b/A700000015725985.pdf'],
+ s300p:['ABB: το S300 P αντικαθιστά το S200 P','https://new.abb.com/news/detail/102031/S300P'],
+ sh200:['ABB SH201-B16: Icn 6 kA, κλάση περιορισμού 3','https://www.farnell.com/datasheets/2912273.pdf'],
+ s200m:['ABB S201M-D63: Icn 10 kA','https://docs.rs-online.com/b4b2/A700000014717783.pdf'],
+ beama:['BEAMA: σημάνσεις συσκευών προστασίας (2024)','https://beama.org.uk/static/eb80eb55-7861-4564-a54506a9a1ff1bac/BEAMA-Markings-and-symbols-for-Circuit-Protection-Devices-August-2024.pdf'],
+ elc:['Building: τι σημαίνει η κλάση περιορισμού ενέργειας','https://www.building.co.uk/as-simple-as-123/3043876.article'],
+ f200b:['ABB F200 τύπου B (datasheet)','https://www.farnell.com/datasheets/3708372.pdf'],
+ rcdf:['ABB: διαφορικοί τύπου F (F202, F204, DS201)','https://library.e.abb.com/public/25f7108d2ff2713ec1257dd300603c50/2CSC423012B0201.pdf'],
+ f204a:['ABB F204 A-40/0,03 (datasheet)','https://docs.rs-online.com/7bed/A700000008275826.pdf'],
+ ds201:['ABB: DS201 και DS202C','https://library.e.abb.com/public/57606be65add4edd9a1ddee0ad27d6ba/2CSC422004B0203.pdf'],
+ ds201m:['ABB DS201 M B16 AC30: 10 kA','https://uk.rs-online.com/web/p/rcbos/2016941'],
+ afdd:['ABB: S-ARC1 και DS-ARC1','https://library.e.abb.com/public/2c12db3bd6964dbb9fe5688d4c9c0e3c/AFDD%20S-ARC1%20and%20DS-ARC1%20Brochure.pdf'],
+ afddp:['ABB: προστασία από τόξα (IEC 60364-4-42)','https://new.abb.com/low-voltage/products/system-pro-m/protection-against-arc-faults'],
+ ovrqs:['ABB: OVR QuickSafe','https://new.abb.com/low-voltage/products/system-pro-m/surge-protective-devices-ovr/ovr-quicksafe'],
+ ovrsel:['ABB: οδηγός επιλογής SPD','https://library.e.abb.com/public/6cf94f9b58ad4cb99056f0704ad6ac9e/EL%20Guia%20de%20seleccion%20SPD%20UL%20e%20IEC.pdf'],
+ ovrt2:['ABB OVR T2 40-275s P QS (datasheet, εφεδρική προστασία)','https://www.materielelectrique.com/content/fichiers_produits/ABB/2CTB815704R2300.pdf'],
+ ovrdat:['ABB OVR T2 40-275s P TS QS (datasheet)','https://www.farnell.com/datasheets/2634814.pdf'],
+ ovrpv:['ABB: OVR PV T1-T2 QS για ΦΒ','https://library.e.abb.com/public/8360f830dfd547fcb3f7fe018d235bb7/Photovoltaic%20Protection_BR_EN_A_OVR%20PV%20T1-T2%20QS%20Series_ABB.pdf'],
+ e90:['ABB: σειρά E 90 και E 90 PV','https://library.e.abb.com/public/9bbec8d7d3834499b4b2a9ca52e8c1b0/2CSC444002B0203.pdf'],
+ e90r:['ABB: E 90 (AC-22B / AC-20B, εκδόσεις πόλων)','https://docs.rs-online.com/7fe1/A700000009500465.pdf'],
+ e90pv:['ABB: θήκες E90 PV 1000 και 1500 V DC','https://new.abb.com/low-voltage/products/system-pro-m/protection-and-safety-devices/fuse-holders/e-90/e90-pv-fuse-holder-1500-v-dc'],
+ e92pv:['ABB E 92/32 PV (datasheet)','https://sacchi.it/static/pim/hlr-system/ABB/MD22_BMECAT_20240410/ELM204703.pdf'],
+ e9fpv:['ABB E 9F15 PV (datasheet)','https://sacchi.it/static/pim/hlr-system/ABB/MD22_BMECAT_20240410/ELM213556.PDF'],
+ e9fgg:['ABB E 9F10 GG32 (IEC 60269-2, 400 V AC)','https://shop.in.abb.com/2csm258713r1801/e-9f10-gg32-fuse-link.html'],
+ otdc:['ABB: διακόπτες για ΦΒ έως 1000 V DC (OTDC)','https://library.e.abb.com/public/ab752b8f05eec887c1257a30002e16cc/1SCC301009K0201.pdf'],
+ otdc32:['ABB OTDC32F2 (datasheet)','https://res.cloudinary.com/sonepar-fr/raw/upload/s--JZMHq3wo--/v1/documents/26/50547154_FT.pdf'],
+ otdc16:['ABB OTDC16F2','https://shop.in.abb.com/1sca121454r1001/otdc16f2-dc-switch-disconnector.html'],
+ s800pv:['ABB: S800PV-S για strings','https://new.abb.com/low-voltage/fr-be/produits/system-pro-m/s800pv-s-mc-b'],
+ s800pvm:['ABB: S800PV-M διακόπτης DC','https://new.abb.com/low-voltage/fr-be/produits/system-pro-m/disjoncteurs-haute-performance/s800pv-m-disconnector'],
+ s802pv:['ABB S802PV-SP10: 2 πόλοι, 800 V DC','https://uk.rs-online.com/web/p/mcbs/2255917'],
+ s803pv:['ABB S803PV-SP16: 3 πόλοι, 1200 V DC','https://uk.rs-online.com/web/p/mcbs/2255930'],
+ sd200:['ABB: SD200 διακόπτες φορτίου','https://new.abb.com/low-voltage/products/system-pro-m/command-devices/switch-disconnectors'],
+ ms132:['ABB MS132 (datasheet)','https://library.e.abb.com/public/c76fa09b26aa4afbc1257766004e05c7/2CDC131021D0201.pdf'],
+ ms132x:['ABB MS132-10: 6,3–10 A, Ics 100 kA','https://proax.ca/fr/product/17068/abbms13210'],
+ mms:['ABB: MS116, MS132 και MO132 (εύρη ρύθμισης)','https://luckinslive.com/data/4f49dacb-2d06-4ea6-bf57-b3f9fabfaf58/2ae00369-aef2-4db8-a67f-5898d952b3f9.PDF'],
+ ms132t:['ABB: οδηγός διακοπτών κινητήρα (MS132-T, MO)','https://www.manualslib.com/manual/1589499/Abb-Ms116.html?page=23'],
+ esb:['ABB: ρελέ εγκατάστασης ESB / EN (κωδικοί πηνίου)','https://library.e.abb.com/public/098be6f2da992a63c12573f7002f3906/2CDC103005L0202.pdf'],
+ esbn:['ABB ESB20-20N-06 (AC-1 20 A, AC-3 9 A)','https://docs.rs-online.com/1499/0900766b8173d1b4.pdf'],
+ xt:['ABB: κατάλογος Tmax XT','https://new.abb.com/docs/librariesprovider54/publikationer/katalog-tmax-xt.pdf'],
+ xt2n:['ABB XT2N 160 TMA 80-800 3p F F (datasheet)','https://docs.rs-online.com/0876/A700000015160745.pdf'],
+ xttmd:['ABB XT2N 160 TMD 2,5-25 (σταθερό μαγνητικό)','https://docs.rs-online.com/8adf/A700000015168657.pdf'],
+ xttma:['ABB XT2N 160 TMA 160-1600 (I3 = 800…1600 A)','https://docs.rs-online.com/d3ba/A700000015145840.pdf'],
+ iec712:['IEC 60364-7-712:2017 (κεφάλαιο για ΦΒ)','https://lsp.global/wp-content/uploads/2025/10/IEC-60364-7-712-2017-Part-7-712-Requirements-for-special-installations-or-locations-Solar-photovoltaic-PV-power-supply-systems.pdf'],
+ elotd1:['ΕΛΟΤ 60364:2020, Διορθωτικό Δ1:2022','https://elot.gr/wp-content/uploads/2024/05/elot-60364_2020_d1_2022-el_diorthotiko.pdf']
+};
+
+/* ---------- κατηγορίες ---------- */
+const PRC=[
+ {id:'mcb',side:['ac'],name:'Μικροαυτόματος (MCB)',aka:'αυτόματη ασφάλεια ράγας',
+  does:'Προστατεύει τη γραμμή από υπερφόρτιση με θερμικό στοιχείο (διμεταλλικό: όσο μικρότερη η υπερένταση, τόσο αργεί) και από βραχυκύκλωμα με μαγνητικό στοιχείο (πηνίο: ακαριαία). Δεν βλέπει διαρροή προς τη γη· γι’ αυτό υπάρχει ο διαφορικός.',
+  see:'Καμπύλη και ρεύμα μαζί (C16), την ικανότητα διακοπής Icn σε ορθογώνιο (6000), την κλάση περιορισμού ενέργειας σε τετράγωνο (3), τάση και πρότυπο.',
+  abb:[['S200','γενικής χρήσης, Icn 6 kA· το 1, 2, 3, 4 μετά το S20 είναι οι πόλοι',['S201-C16','S203-B32','S201-C16NA']],['S200 M','Icn 10 kA',['S203M-C25']],['SH200','για κατοικίες, Icn 6 kA, κλάση 3',['SH201-C16']],['S200 P → S300 P','μεγαλύτερη ικανότητα διακοπής· το S300 P είναι η νέα γενιά που αντικαθιστά το S200 P',[]]],
+  pv:'Στη γραμμή AC του αντιστροφέα. Ρεύμα σχεδιασμού είναι το μέγιστο ρεύμα AC του κατασκευαστή (αλλιώς 1,1 φορές το ονομαστικό)· διαλέγεις In τουλάχιστον τόσο και In ≤ Iz του καλωδίου. Το εγχειρίδιο του αντιστροφέα γράφει συνήθως και τη μέγιστη επιτρεπόμενη προστασία.',
+  chk:['Ib ≤ In ≤ Iz· στους μικροαυτόματους το I2 είναι 1,45 · In, άρα αρκεί In ≤ Iz.','Icn (ή Icu) τουλάχιστον όσο το προβλεπόμενο ρεύμα βραχυκυκλώματος Ik στο σημείο.','Καμπύλη που δεν πέφτει στην εκκίνηση του φορτίου και ανοίγει στον χρόνο που ζητά ο βρόχος σφάλματος.','Πόλοι ανάλογα με το σύστημα γείωσης (1P+N, 2P, 3P, 4P). Ο PE δεν διακόπτεται ποτέ.','Για DC μόνο αν το datasheet δίνει ρητά τάση DC για τους συγκεκριμένους πόλους.'],
+  err:'Κοινός AC μικροαυτόματος στα strings: δεν είναι φτιαγμένος να σβήνει τόξο στις τάσεις DC των ΦΒ.',
+  std:['IEC/EN 60898-1','IEC/EN 60947-2'],src:['s200','s200cat','s200m','sh200','s300p','beama'],kw:'mcb μικροαυτοματοσ αυτοματοσ ασφαλεια ραγασ s200 sh200 s300 καμπυλη υπερφορτιση βραχυκυκλωμα'},
+ {id:'rccb',side:['ac'],name:'Διαφορικός (RCCB)',aka:'ρελέ διαρροής',
+  does:'Συγκρίνει τα ρεύματα όλων των ενεργών αγωγών που περνούν από τον τοροειδή (φάσεις και ουδέτερος). Αν λείπει ρεύμα, π.χ. 30 mA που γυρίζουν από τη γη ή μέσα από άνθρωπο, ανοίγει. Δεν προστατεύει από υπερφόρτιση ούτε από βραχυκύκλωμα: θέλει αυτόματο ή ασφάλεια μαζί.',
+  see:'Δύο ρεύματα: In (π.χ. 40 A, πόσο περνά) και IΔn (π.χ. 0,03 A = 30 mA, πότε ανοίγει). Σύμβολο τύπου (AC, A, F, B), κουμπί T για δοκιμή και S σε τετράγωνο αν είναι επιλεκτικός.',
+  abb:[['F200','2 και 4 πόλοι· τύποι AC, A, A AP-R, F, B και επιλεκτικοί S',['F202 A-40/0,03','F204 A-40/0,03','F204 B-40/0,03','F204 A S-40/0,3']]],
+  pv:'Στη γραμμή του αντιστροφέα το IEC 60364-7-712 ζητά διαφορικό τύπου B, εκτός αν ο αντιστροφέας έχει τουλάχιστον απλό διαχωρισμό ή ο κατασκευαστής δηλώνει, κατά IEC 62109-1, ότι δεν χρειάζεται τύπου B. Γράψε στη μελέτη τι λέει το εγχειρίδιο.',
+  chk:['Τύπος (AC, A, F, B) ανάλογα με το φορτίο και το εγχειρίδιο του εξοπλισμού.','IΔn: 30 mA για πρόσθετη προστασία ανθρώπων· μεγαλύτερο (π.χ. 300 mA) για πυρκαγιά ή για ανάντη επιλεκτικότητα.','In τουλάχιστον όσο το ρεύμα που περνά, με την προστασία υπερέντασης που ζητά ο κατασκευαστής.','Επιλεκτικότητα: ανάντη επιλεκτικός (S) με μεγαλύτερο IΔn.','Όλοι οι ενεργοί αγωγοί του κυκλώματος περνούν από τον ίδιο διαφορικό· ο PE ποτέ.'],
+  err:'Ουδέτεροι από διαφορετικούς διαφορικούς ενωμένοι μετά τους διαφορικούς: αναίτιες πτώσεις ή καθόλου προστασία.',
+  std:['IEC/EN 61008-1','IEC/EN 62423 (τύποι F, B)'],src:['f204a','f200b','rcdf','beama','iec712'],kw:'rccb rcd διαφορικοσ ρελε διαρροησ διαρροη f200 f202 f204 30ma τυποσ a b f ac'},
+ {id:'rcbo',side:['ac'],name:'Διαφορικός αυτόματος (RCBO)',aka:'αυτόματος με διαφορικό',
+  does:'Μικροαυτόματος και διαφορικός σε μία συσκευή: υπερφόρτιση, βραχυκύκλωμα και διαρροή για μία γραμμή. Ένα σφάλμα ρίχνει μόνο αυτή τη γραμμή, όχι όλη την ομάδα κάτω από έναν κοινό διαφορικό.',
+  see:'Όλα μαζί: καμπύλη και In (C16), τύπο και IΔn (A, 30 mA), Icn σε ορθογώνιο και κουμπί T.',
+  abb:[['DS201','1P+N σε 2 θέσεις',['DS201 C16 A30','DS201 B16 AC30']],['DS201 M','ικανότητα διακοπής 10 kA',['DS201 M C16 A30']],['DS202C','2 φάσεις σε 2 θέσεις',['DS202C C16 A30']]],
+  pv:'Καλή λύση για τη γραμμή μονοφασικού αντιστροφέα, αν ο τύπος διαρροής (A, F ή B) είναι αυτός που ζητά το εγχειρίδιο.',
+  chk:['Ό,τι ελέγχεις στον μικροαυτόματο: Ib ≤ In ≤ Iz, Icn ≥ Ik, καμπύλη.','Ό,τι ελέγχεις στον διαφορικό: τύπος και IΔn.'],
+  err:'RCBO τύπου AC στη γραμμή αντιστροφέα ή ηλεκτρονικών φορτίων που χρειάζονται τουλάχιστον A.',
+  std:['IEC/EN 61009-1'],src:['ds201','ds201m','rcdf'],kw:'rcbo διαφορικοσ αυτοματοσ ds201 ds202 συνδυασμοσ'},
+ {id:'afdd',side:['ac'],name:'Ανιχνευτής τόξου (AFDD)',aka:'arc fault detection',
+  does:'Αναλύει τη μορφή του ρεύματος και αναγνωρίζει επικίνδυνα τόξα σε σειρά (χαλαρός ακροδέκτης, σπασμένος αγωγός) ή παράλληλα. Τέτοια τόξα μπορεί να ανάψουν φωτιά χωρίς να φτάσουν το ρεύμα του αυτόματου ή διαρροή που βλέπει ο διαφορικός.',
+  see:'Πρότυπο IEC 62606, κουμπί δοκιμής (στο DS-ARC1 δύο: πορτοκαλί για τόξο, λευκό για διαρροή), LED ένδειξης.',
+  abb:[['S-ARC1','AFDD με μικροαυτόματο, 1P+N, 2 θέσεις, 6 kA (S-ARC1 M: 10 kA)',['S-ARC1 C16']],['DS-ARC1','AFDD με διαφορικό αυτόματο, 1P+N, 3 θέσεις',['DS-ARC1 C16 A30']]],
+  pv:'Για μονοφασικά τελικά κυκλώματα AC (πρίζες, φωτισμός)· δεν είναι για την πλευρά DC των ΦΒ.',
+  chk:['Το IEC 60364-4-42 τα συνιστά έντονα, π.χ. σε δωμάτια με κρεβάτια σε κατοικίες και ξενοδοχεία.','Ο διαφορικός βλέπει μόνο τόξα προς τη γη· ο αυτόματος κανένα από τα τόξα σε σειρά.'],
+  err:'Να θεωρείς ότι ο διαφορικός καλύπτει και τα τόξα: τα τόξα σε σειρά και τα παράλληλα δεν έχουν διαρροή.',
+  std:['IEC/EN 62606'],src:['afdd','afddp'],kw:'afdd τοξο τοξα πυρκαγια s-arc1 ds-arc1 arc'},
+ {id:'spd',side:['ac','dc'],name:'Αντικεραυνικό (SPD)',aka:'απαγωγός υπερτάσεων',
+  does:'Μπαίνει παράλληλα, από κάθε αγωγό προς τη γη. Στην κανονική τάση σχεδόν δεν άγει· όταν έρθει κρουστική υπέρταση (κεραυνός, χειρισμοί στο δίκτυο) γίνεται αγώγιμο και τη στέλνει στη γη, κρατώντας την τάση κάτω από το Up. Δεν προστατεύει από μόνιμη υπέρταση και δεν αντικαθιστά αυτόματο ή διαφορικό.',
+  see:'Τύπο (T1, T2, T3), Uc (μέγιστη συνεχής τάση), Up (στάθμη προστασίας), In και Imax (κύμα 8/20 μs) ή Iimp (10/350 μs), παράθυρο ένδειξης κατάστασης.',
+  abb:[['OVR T2','τύπου 2 για πίνακες AC· 1N, 3N, 3L, 4L ανάλογα με το δίκτυο',['OVR T2 1N 40-275 P QS','OVR T2 3N 40-275s P TS QS']],['OVR T1-T2','τύπου 1 και 2, όπου υπάρχει ΣΑΠ ή εναέρια γραμμή',['OVR T1-T2 3N 25-255 P QS']],['OVR PV','για την πλευρά DC των ΦΒ (IEC 61643-31)',['OVR PV T2 40-1000 P QS']]],
+  pv:'AC: τύπου 2 στον πίνακα όπου συνδέεται ο αντιστροφέας (τύπου 1 και 2 αν το κτίριο έχει ΣΑΠ). DC: κατά IEC 60364-7-712, όταν το μήκος των καλωδίων DC ξεπερνά το κρίσιμο Lcrit. Για τα DC η ABB ζητά Ucpv ≥ 1,2 · Uoc STC. Δες στο datasheet αν ο αντιστροφέας έχει ήδη ενσωματωμένα SPD.',
+  chk:['Uc κατάλληλο για το δίκτυο (για 230/400 V η ABB δίνει Uc 275 V από φάση σε PE).','Up μικρότερο από την αντοχή του εξοπλισμού που προστατεύεις.','Διάταξη: 1N και 3N για TT και TN-S, 3L για TN-C.','Εφεδρική προστασία όπως το datasheet (OVR T2 40-275s P QS: ασφάλεια gG ≤ 160 A ή αυτόματος C ≤ 125 A).','Αγωγοί σύνδεσης όσο πιο κοντοί γίνεται, τουλάχιστον 6 mm² χαλκού για τύπου 2 και 16 mm² για τύπου 1.'],
+  err:'Μακριά καλώδια σύνδεσης: η τάση που πέφτει πάνω τους προστίθεται στο Up και η προστασία χάνεται.',
+  std:['IEC/EN 61643-11 (AC)','IEC/EN 61643-31 (DC ΦΒ)'],src:['ovrqs','ovrsel','ovrdat','ovrt2','ovrpv','iec712'],kw:'spd αντικεραυνικο απαγωγοσ υπερτασεων υπερταση κεραυνοσ ovr τυπου 2 t2 t1'},
+ {id:'fuse',side:['ac'],name:'Ασφάλειες τήξεως και ασφαλειοαποζεύκτες',aka:'φυσίγγια gG, aM',
+  does:'Το τηκτό στοιχείο λιώνει σε υπερένταση και διακόπτει το κύκλωμα· το φυσίγγιο αλλάζει, δεν οπλίζει ξανά. Πολλές ασφάλειες περιορίζουν το ρεύμα: κόβουν το βραχυκύκλωμα πριν φτάσει την κορυφή του, με μικρή ενέργεια I²t.',
+  see:'Κατηγορία λειτουργίας (gG γενικής χρήσης, aM μόνο βραχυκύκλωμα κινητήρων), ρεύμα, τάση, μέγεθος (π.χ. 10,3 × 38 mm), ικανότητα διακοπής.',
+  abb:[['E 9F gG','φυσίγγια 10,3 × 38 mm gG, 400 V AC',['E 9F10 GG16']],['E 90','ασφαλειοαποζεύκτες 1P, 1P+N, 2P, 3P για 10,3 × 38 mm έως 32 A· χειρισμός υπό φορτίο έως 400 V (AC-22B)',['E 91/32','E 91N/32','E 93/32']]],
+  pv:'Στο AC μιας μικρής εγκατάστασης συνήθως αρκεί μικροαυτόματος. Ασφάλειες μαζί με αυτόματο βάζεις μόνο για λόγο: εφεδρική προστασία (cascading) ή επιλεκτικότητα με τους πίνακες του κατασκευαστή, ή περιορισμό της ενέργειας βραχυκυκλώματος.',
+  chk:['gG για γραμμές· aM μόνο μαζί με θερμικό κινητήρα.','Η θήκη έχει μέγιστο ρεύμα· το φυσίγγιο το διαλέγεις χωριστά.','Για καλώδιο: I2 της ασφάλειας ≤ 1,45 · Iz (το I2 το δίνει ο κατασκευαστής).'],
+  err:'Μεγαλύτερο φυσίγγιο «για να μην καίγεται»: χάνεται η προστασία του καλωδίου.',
+  std:['IEC 60269-1, -2','IEC 60947-3 (θήκες)'],src:['e90r','e9fgg','e90'],kw:'ασφαλεια ασφαλειεσ τηξεωσ φυσιγγιο gg am e90 e91 e93 ασφαλειοαποζευκτησ ασφαλειοθηκη'},
+ {id:'gpv',side:['dc'],name:'Ασφάλειες string gPV και θήκες E 90 PV',aka:'ασφάλειες ΦΒ',
+  does:'Προστατεύουν τα strings από ανάστροφο ρεύμα: όταν ένα string πάθει βλάβη, τα παράλληλα strings στέλνουν ρεύμα μέσα του. Η gPV είναι φτιαγμένη για DC ΦΒ (IEC 60269-6).',
+  see:'gPV, ρεύμα, 1000 V DC, μέγεθος 10,3 × 38 mm. Στη θήκη: 1000 V DC, DC-20B, 32 A.',
+  abb:[['E 9F PV','φυσίγγια gPV 10,3 × 38 mm, 1000 V DC',['E 9F15 PV']],['E 90 PV','θήκες 1000 V DC, DC-20B, 32 A· με «s» έχουν λυχνία καμένης ασφάλειας',['E 92/32 PV','E 92/32s PV']]],
+  pv:'Χρειάζονται όταν 1,35 · I_MOD_MAX_OCPR < (Ns − 1) · I_SC MAX (ΕΛΟΤ 60364, 712.431.101), όπου Ns τα παράλληλα strings κάτω από την ίδια προστασία. Με ένα ή δύο strings η συνθήκη κατά κανόνα δεν ισχύει· από τρία και πάνω υπολογίζεις. Ρεύμα κατά IEC 62548: 1,5 · Isc < In < 2,4 · Isc και In ≤ I_MOD_MAX_OCPR.',
+  chk:['Τάση DC της ασφάλειας και της θήκης τουλάχιστον όση η μέγιστη Uoc της συστοιχίας.','In ≤ τη μέγιστη ασφάλεια σειράς του πλαισίου (I_MOD_MAX_OCPR, στο datasheet του πλαισίου).','Ο υπολογισμός είναι στα Καλώδια (υπολογιστής string).'],
+  err:'Άνοιγμα θήκης υπό φορτίο: η E 90 PV είναι DC-20B, ανοίγει μόνο χωρίς φορτίο. Πρώτα σβήνεις τον αντιστροφέα ή ανοίγεις τον DC διακόπτη.',
+  std:['IEC 60269-6','IEC 60947-3'],src:['e90pv','e90','e92pv','e9fpv','elotd1','iec712'],kw:'gpv ασφαλεια string ασφαλειεσ φβ e9f e92 pv αναστροφο ρευμα θηκη'},
+ {id:'dcsw',side:['dc'],name:'DC αποζεύκτης (διακόπτης DC)',aka:'διακόπτης φορτίου DC',
+  does:'Απομονώνει την πλευρά DC για εργασίες. Ανοίγει υπό φορτίο μέσα στην κατηγορία που γράφει (DC-21B), αλλά δεν προστατεύει από υπερένταση.',
+  see:'Ue DC και Ie DC-21B για κάθε τάση, αριθμό πόλων και διάγραμμα σύνδεσης των πόλων σε σειρά.',
+  abb:[['OTDC','16–32 A για ΦΒ και μεγαλύτεροι· 2, 3 ή 4 πόλοι· F για βάση ή ράγα, UT για πόρτα',['OTDC32F2','OTDC16F2']],['S800PV-M','διακόπτης DC σε σώμα S800, ανοίγει όλους τους πόλους ανεξάρτητα από την πολικότητα',[]]],
+  pv:'Ανάμεσα σε strings και αντιστροφέα. Αν ο αντιστροφέας έχει ενσωματωμένο DC διακόπτη, έλεγξε στο εγχειρίδιο αν καλύπτει την απομόνωση που ζητά η μελέτη.',
+  chk:['Η ονομαστική ένταση πέφτει όσο ανεβαίνει η τάση: το OTDC32F2 δίνει 32 A στα 660 V DC και 20 A στα 1000 V DC.','Ue τουλάχιστον όση η μέγιστη τάση ανοικτού κυκλώματος (στη χαμηλότερη θερμοκρασία).','Σύνδεση των πόλων σε σειρά ακριβώς όπως το διάγραμμα του κατασκευαστή.'],
+  err:'Διακόπτης AC στη θέση του DC: στο DC το ρεύμα δεν περνά από το μηδέν, οπότε το τόξο δεν σβήνει μόνο του όπως στο AC.',
+  std:['IEC 60947-3'],src:['otdc','otdc32','otdc16','s800pvm'],kw:'dc αποζευκτησ διακοπτησ dc otdc s800pv-m απομονωση dc-21b'},
+ {id:'dcmcb',side:['dc'],name:'DC αυτόματος για ΦΒ (S800PV-S)',aka:'αυτόματος string',
+  does:'Μικροαυτόματος για DC ΦΒ: προστατεύει string ή ομάδα strings από ανάστροφο ρεύμα και υπερένταση, κάνει και απομόνωση, και οπλίζει ξανά μετά από πτώση.',
+  see:'Τάση DC (π.χ. 800 ή 1200 V DC), ρεύμα, Icu κατά IEC 60947-2, σήμανση πολικότητας.',
+  abb:[['S800PV-S','έως 125 A και 1200 V DC, Icu 5 kA',['S802PV-SP16','S803PV-SP25']]],
+  pv:'Εναλλακτική των ασφαλειών gPV σε πίνακες strings.',
+  chk:['Η τάση DC αντιστοιχεί σε αριθμό πόλων σε σειρά: 2 πόλοι για 800 V DC, 3 πόλοι για 1200 V DC.','Πολικότητα και σύνδεση όπως το διάγραμμα.'],
+  err:'S200 με σήμανση DC σε strings: η τάση DC που αντέχει είναι πολύ μικρότερη από την τάση των ΦΒ.',
+  std:['IEC/EN 60947-2'],src:['s800pv','s802pv','s803pv'],kw:'dc αυτοματοσ s800pv s802pv s803pv string'},
+ {id:'swac',side:['ac'],name:'Αποζεύκτης AC (διακόπτης φορτίου)',aka:'γενικός διακόπτης',
+  does:'Ανοίγει και κλείνει κύκλωμα υπό φορτίο και το απομονώνει. Δεν έχει στοιχείο προστασίας.',
+  see:'Ρεύμα, πόλους, κατηγορία χρήσης και σύμβολο αποζεύκτη.',
+  abb:[['SD200','1 έως 4 πόλοι, 16–63 A, IEC 60947-3',[]]],
+  pv:'Γενικός διακόπτης πίνακα ή διακόπτης απομόνωσης AC κοντά στον αντιστροφέα, όταν τον ζητά η μελέτη.',
+  chk:['Θέλει προστασία υπερέντασης ανάντη ή κατάντη, όπως ορίζει ο κατασκευαστής.','Ρεύμα τουλάχιστον όσο της γραμμής και πόλοι ανάλογα με το σύστημα γείωσης.'],
+  err:'Να θεωρείς τον γενικό διακόπτη προστασία: δεν πέφτει ποτέ μόνος του.',
+  std:['IEC/EN 60947-3'],src:['sd200'],kw:'αποζευκτησ διακοπτησ φορτιου γενικοσ διακοπτησ sd200 απομονωση'},
+ {id:'mpcb',side:['mot'],name:'Διακόπτης προστασίας κινητήρα (MPCB)',aka:'θερμομαγνητικός κινητήρα',
+  does:'Προστατεύει κινητήρα: θερμικό με ρύθμιση στο ρεύμα της πινακίδας, μαγνητικό για βραχυκύκλωμα, ευαισθησία σε απώλεια φάσης· κάνει και χειρισμό και απομόνωση.',
+  see:'Περιστροφικό ρυθμιστή ρεύματος με το εύρος (π.χ. 6,3–10 A), θέσεις ON/OFF/TRIP, trip class 10.',
+  abb:[['MS116','βασική σειρά',['MS116-10']],['MS132','σειρά υψηλής απόδοσης (Ics έως 100 kA στα 400 V)',['MS132-10']],['MO132','μόνο μαγνητικό, μαζί με θερμικό ρελέ',[]]],
+  pv:'Σε αντλίες και αντλιοστάσια που τροφοδοτούνται και από ΦΒ. Στη γραμμή του αντιστροφέα δεν μπαίνει.',
+  chk:['Το ρεύμα της πινακίδας του κινητήρα να είναι μέσα στο εύρος ρύθμισης.','Ics στο σημείο ≥ Ik, αλλιώς ασφάλειες ανάντη κατά τον πίνακα του κατασκευαστή.'],
+  err:'MS132-T (για μετασχηματιστές, μαγνητικό στα 20 × In) σε κινητήρα.',
+  std:['IEC/EN 60947-2','IEC/EN 60947-4-1'],src:['ms132','ms132x','mms','ms132t'],kw:'mpcb κινητηρασ κινητηρα θερμικο ms116 ms132 mo132 αντλια'},
+ {id:'cont',side:['mot'],name:'Ρελέ ισχύος (contactor)',aka:'ρελέ εγκατάστασης',
+  does:'Ανοίγει και κλείνει φορτίο όταν δίνεις τάση στο πηνίο. Δεν προστατεύει τίποτα· θέλει αυτόματο ή ασφάλεια.',
+  see:'Ρεύμα AC-1 (ωμικά φορτία) και AC-3 (κινητήρες), επαφές NO και NC, τάση πηνίου.',
+  abb:[['ESB / EN','ρελέ εγκατάστασης για πίνακες· ESB..N με αθόρυβο πηνίο AC/DC',['ESB20-20N-06']]],
+  pv:'Για έλεγχο φορτίων από σήμα του αντιστροφέα ή του μετρητή, π.χ. θερμοσίφωνας με την περίσσεια των ΦΒ.',
+  chk:['Διαλέγεις από την κατηγορία του φορτίου: το ESB20-20N-06 δίνει 20 A σε AC-1 αλλά 9 A σε AC-3 (μονοφασικό).','Τάση πηνίου ίδια με το σήμα ελέγχου.'],
+  err:'Επιλογή μόνο από τα «20 A» για αντλία ή κομπρεσέρ.',
+  std:['IEC 60947-4-1','IEC 61095'],src:['esb','esbn'],kw:'contactor ρελε ισχυοσ ρελε εγκαταστασησ esb en πηνιο ac-1 ac-3'},
+ {id:'mccb',side:['ac'],name:'Αυτόματος ισχύος (MCCB) και αέρος (ACB)',aka:'κλειστού τύπου',
+  does:'Ίδια δουλειά με τον μικροαυτόματο σε μεγάλα ρεύματα, με ρυθμίσεις: θερμικό (L), βραχυχρόνιο (S), ακαριαίο (I) και σφάλματος γης (G) στις ηλεκτρονικές μονάδες.',
+  see:'Μέγεθος πλαισίου (Iu), γράμμα κλάσης ικανότητας διακοπής, μονάδα προστασίας (TMD, TMA, Ekip) και ρυθμίσεις.',
+  abb:[['Tmax XT','αυτόματοι κλειστού τύπου, XT1 έως XT7',['XT2N 160 TMA 80-800 3p F F','XT2N 160 TMD 2,5-25 3p F F']],['Emax 2','αυτόματοι αέρος για γενικούς μεγάλων πινάκων',[]]],
+  pv:'Γενικός διακόπτης ή έξοδος αντιστροφέων σε εμπορικές και βιομηχανικές εγκαταστάσεις.',
+  chk:['Icu και Ics στην τάση του δικτύου ≥ Ik.','Ρύθμιση θερμικού στο ρεύμα σχεδιασμού, μαγνητικού για τον χρόνο διακοπής.','Επιλεκτικότητα με τους κατάντη από τους πίνακες του κατασκευαστή.'],
+  err:'Να κοιτάς μόνο το 160 (μέγεθος πλαισίου) και όχι το In της μονάδας προστασίας.',
+  std:['IEC/EN 60947-2'],src:['xt','xt2n','xttmd','xttma'],kw:'mccb acb tmax xt emax αυτοματοσ ισχυοσ κλειστου τυπου'}
+];
+const PRCI=Object.fromEntries(PRC.map(c=>[c.id,c]));
+for(const c of PRC)c.hay=fold([c.name,c.aka,c.kw,c.abb.map(a=>a[0]).join(' ')].join(' '));
+const TABS=[['all','Όλα'],['ac','AC'],['dc','DC ΦΒ'],['mot','Κινητήρες και χειρισμός']];
+
+/* ---------- αναγνώριση κωδικών ---------- */
+const POLES={1:'1 πόλος',2:'2 πόλοι',3:'3 πόλοι',4:'4 πόλοι'};
+const CUR={B:[3,5,'φορτία χωρίς μεγάλο ρεύμα εκκίνησης, μακριές γραμμές'],C:[5,10,'γενική χρήση, μέτριο ρεύμα εκκίνησης'],D:[10,20,'μεγάλο ρεύμα εκκίνησης (μετασχηματιστές, κινητήρες)'],K:[10,14,'κινητήρες και μετασχηματιστές (IEC 60947-2)'],Z:[2,3,'ηλεκτρονικά και ημιαγωγοί (IEC 60947-2)']};
+const curPart=(c,In)=>{const r=CUR[c];return[c,`καμπύλη ${c}: μαγνητικό στα ${r[0]}–${r[1]} × In${In?` (${prF(r[0]*In)}–${prF(r[1]*In)} A)`:''} · ${r[2]}`]};
+const RT={AC:'τύπος AC: μόνο ημιτονοειδές ρεύμα διαρροής',A:'τύπος A: AC και παλμικό DC',F:'τύπος F: όπως ο A και σύνθετες συχνότητες (μονοφασικοί μετατροπείς)',B:'τύπος B: και ομαλό DC (π.χ. τριφασικοί μετατροπείς)'};
+const mA=v=>{const x=prN(v);return x<1?Math.round(x*1000):x};
+const SPDCFG={'1N':'μονοφασικό, φάση και ουδέτερος (TT, TN-S)','3N':'τριφασικό με ουδέτερο (TT, TN-S)','3L':'τριφασικό χωρίς ουδέτερο (TN-C)','4L':'4 αγωγοί με στοιχείο σε καθέναν (TN-S)','N':'στοιχείο ουδετέρου προς PE'};
+const OTF2={16:[16,10],25:[25,16],32:[32,20]};
+const MSR={0.16:0.1,0.25:0.16,0.4:0.25,0.63:0.4,1:0.63,1.6:1,2.5:1.6,4:2.5,6.3:4,10:6.3,12:8,16:10,20:16,25:20,32:25};
+const COIL={'01':'24 V','03':'48 V','04':'110–120 V','06':'230–240 V','07':'400–415 V'};
+const XTREL={TMD:'θερμομαγνητική: θερμικό ρυθμιζόμενο, μαγνητικό σταθερό',TMA:'θερμομαγνητική: θερμικό και μαγνητικό ρυθμιζόμενα',MF:'μόνο μαγνητικό, σταθερό (θέλει χωριστή προστασία υπερφόρτισης)',MA:'μόνο μαγνητικό, ρυθμιζόμενο (θέλει χωριστή προστασία υπερφόρτισης)'};
+const DEV=[
+ {k:'s2',re:/^(SH|S)20([1-4])(M|P)?-?([BCDKZ])(\d+(?:[.,]\d+)?)(NA)?$/,f:m=>{
+  const fam=m[1]==='SH'?'SH200':'S200'+(m[3]?' '+m[3]:''),In=prN(m[5]),p=[[m[1]+'20'+m[2]+(m[3]||''),'σειρά '+fam],[m[2],POLES[m[2]]+(m[6]?' και ουδέτερος':'')]];
+  if(m[3])p.push([m[3],m[3]==='M'?'έκδοση M: Icn 10 kA':'έκδοση P: μεγαλύτερη ικανότητα διακοπής (νέα γενιά: S300 P)']);
+  p.push(curPart(m[4],In),[prF(In)+' A','ονομαστικό ρεύμα In']);
+  if(m[6])p.push(['NA','ουδέτερος που ανοίγει μαζί, χωρίς προστασία υπερέντασης']);
+  const icn=m[3]==='M'?'Icn 10 kA.':m[3]==='P'?'Ικανότητα διακοπής: δες το datasheet.':'Icn 6 kA (6000 στο ορθογώνιο).';
+  return{cat:'mcb',t:`Μικροαυτόματος ${fam} · ${m[2]}P${m[6]?'+N':''} · ${m[4]}${prF(In)}`,parts:p,x:icn+' Προστατεύει τη γραμμή από υπερφόρτιση και βραχυκύκλωμα, όχι από διαρροή.'}}},
+ {k:'s2',re:/^S30([1-4])P-?([BCDKZ])(\d+(?:[.,]\d+)?)(NA)?$/,f:m=>{const In=prN(m[3]);
+  return{cat:'mcb',t:`Μικροαυτόματος S300 P · ${m[1]}P${m[4]?'+N':''} · ${m[2]}${prF(In)}`,parts:[['S30'+m[1]+'P','σειρά S300 P: νέα γενιά που αντικαθιστά το S200 P'],[m[1],POLES[m[1]]],curPart(m[2],In),[prF(In)+' A','ονομαστικό ρεύμα In']],x:'Υψηλή ικανότητα διακοπής· την τιμή τη δίνει το datasheet του κωδικού.'}}},
+ {k:'s2',re:/^S80([2-4])PV-?(S|M)([A-Z])?(\d+)$/,f:m=>{const v={2:'800 V DC',3:'1200 V DC'}[m[1]],s=m[2]==='S';
+  return{cat:s?'dcmcb':'dcsw',t:`${s?'DC αυτόματος':'DC διακόπτης'} S800PV-${m[2]} · ${m[1]}P · ${m[4]} A`,parts:[['S80'+m[1]+'PV','σειρά S800PV για ΦΒ'],[m[1],POLES[m[1]]+(v?`: ${v}`:'')],[m[2],s?'S: αυτόματος προστασίας string':'M: διακόπτης απομόνωσης, χωρίς προστασία'],[m[4]+' A','ονομαστικό ρεύμα']],x:s?'Προστασία string έως 125 A και 1200 V DC, Icu 5 kA (IEC 60947-2).':'Ανοίγει όλους τους πόλους, ανεξάρτητα από την πολικότητα.'}}},
+ {k:'s2',re:/^F20([24])(AC|A|F|B\+?)?(S)?(AP-?R)?-?(\d+)\/(\d+(?:[.,]\d+)?)(AP-?R)?(U)?$/,f:m=>{
+  const apr=m[4]||m[7],ty=m[2]?m[2].replace('+',''):(apr?'A':''),d=mA(m[6]),p=[['F20'+m[1],'σειρά F200, διαφορικός (RCCB)'],[m[1],m[1]==='2'?'2 πόλοι: φάση και ουδέτερος':'4 πόλοι: 3 φάσεις και ουδέτερος']];
+  if(ty)p.push([ty,RT[ty]]);
+  if(m[3])p.push(['S','επιλεκτικός: με χρονική καθυστέρηση, μπαίνει ανάντη']);
+  if(apr)p.push(['AP-R','αυξημένη αντοχή σε αναίτιες πτώσεις']);
+  p.push([m[5]+' A','In: πόσο ρεύμα περνά (όχι το ρεύμα διαρροής)'],[m[6]+(prN(m[6])<1?' A':' mA'),`IΔn = ${d} mA: ${d<=30?'πρόσθετη προστασία ανθρώπων':'πυρκαγιά ή ανάντη επιλεκτικότητα'}`]);
+  return{cat:'rccb',t:`Διαφορικός F20${m[1]}${ty?' · τύπος '+ty:''}${m[3]?' S':''} · ${m[5]} A / ${d} mA`,parts:p,x:'Βλέπει μόνο διαρροή. Θέλει μαζί αυτόματο ή ασφάλεια για υπερφόρτιση και βραχυκύκλωμα.'}}},
+ {k:'s2',re:/^(DSN|DSE|DSH|DS)20([1-4])(C)?(LH|L|M|H)?([BCDK])(\d+)(AC|APR|A|F|B)(\d+)$/,f:m=>{
+  const base=m[1]+'20'+m[2]+(m[3]||''),ty=m[7]==='APR'?'A':m[7],d=+m[8],In=+m[6];
+  const p=[[base,base==='DS201'?'σειρά DS201: διαφορικός αυτόματος 1P+N σε 2 θέσεις':base==='DS202C'?'DS202C: 2 φάσεις σε 2 θέσεις':'διαφορικός αυτόματος (RCBO) της ABB']];
+  if(m[4])p.push([m[4],m[4]==='M'?'έκδοση M: ικανότητα διακοπής 10 kA':'παραλλαγή της σειράς: δες το datasheet']);
+  p.push(curPart(m[5],In),[In+' A','ονομαστικό ρεύμα In'],[m[7]+m[8],`${RT[ty]}${m[7]==='APR'?' (AP-R: αυξημένη αντοχή σε αναίτιες πτώσεις)':''} · IΔn = ${d} mA`]);
+  return{cat:'rcbo',t:`Διαφορικός αυτόματος ${base}${m[4]?' '+m[4]:''} · ${m[5]}${In} · τύπος ${ty} · ${d} mA`,parts:p,x:'Υπερφόρτιση, βραχυκύκλωμα και διαρροή για μία γραμμή.'}}},
+ {k:'s2',re:/^(DS-?ARC1|S-?ARC1)(M)?([BC])(\d+)(?:(AC|A|F)(\d+))?$/,f:m=>{const ds=m[1].startsWith('DS'),In=+m[4];
+  const p=[[ds?'DS-ARC1':'S-ARC1',ds?'AFDD με διαφορικό αυτόματο, 1P+N, 3 θέσεις':'AFDD με μικροαυτόματο, 1P+N, 2 θέσεις']];
+  if(m[2])p.push(['M','ικανότητα διακοπής 10 kA (χωρίς M: 6 kA)']);
+  p.push(curPart(m[3],In),[In+' A','ονομαστικό ρεύμα In']);
+  if(m[5])p.push([m[5]+m[6],RT[m[5]]+' · IΔn = '+m[6]+' mA']);
+  return{cat:'afdd',t:`Ανιχνευτής τόξου ${ds?'DS-ARC1':'S-ARC1'}${m[2]?' M':''} · ${m[3]}${In}${m[5]?' · '+m[5]+' '+m[6]+' mA':''}`,parts:p,x:'Κόβει επικίνδυνα τόξα σε σειρά ή παράλληλα, που ο αυτόματος και ο διαφορικός δεν βλέπουν.'}}},
+ {k:'s',re:/^OVR ?(PV ?)?(?:(T1 ?[+-] ?T?2|T2 ?- ?T3|T1|T2|T3) ?)?(1N|3N|3L|4L|N)? ?(\d+(?:[.,]\d+)?) ?[- ] ?(\d+) ?(S)? ?(P|C)? ?(TS)? ?(QS)?$/,f:m=>{
+  const pv=!!m[1],ty=(m[2]||'').replace(/ /g,'').replace(/T1[+-]T?2/,'T1-T2'),T1=/T1/.test(ty);
+  const p=[['OVR'+(pv?' PV':''),pv?'SPD της ABB για την πλευρά DC των ΦΒ':'SPD (απαγωγός υπερτάσεων) της ABB']];
+  if(ty)p.push([ty,{T1:'τύπου 1: κεραυνικό ρεύμα 10/350 μs',T2:'τύπου 2: επαγόμενες υπερτάσεις, κύμα 8/20 μs',T3:'τύπου 3: κοντά στο φορτίο','T1-T2':'τύπου 1 και 2 μαζί','T2-T3':'τύπου 2 και 3 μαζί'}[ty]]);
+  if(m[3])p.push([m[3],SPDCFG[m[3]]]);
+  p.push([m[4],T1?`Iimp = ${m[4]} kA (10/350 μs) ανά πόλο`:`Imax = ${m[4]} kA (8/20 μs)`]);
+  p.push([m[5],pv?`για συστήματα έως ${m[5]} V DC (το Ucpv στο datasheet)`:`Uc = ${m[5]} V: μέγιστη συνεχής τάση`]);
+  if(m[6])p.push(['s','εφεδρικό βαρίστορ: συνεχίζει να προστατεύει και ειδοποιεί ότι πρέπει να αλλάξει']);
+  if(m[7])p.push([m[7],m[7]==='P'?'αποσπώμενο φυσίγγιο (pluggable)':'ανταλλακτικό φυσίγγιο, όχι πλήρης συσκευή']);
+  if(m[8])p.push(['TS','βοηθητική επαφή για απομακρυσμένη ένδειξη']);
+  if(m[9])p.push(['QS','γενιά QuickSafe']);
+  return{cat:'spd',t:`SPD${ty?' '+ty:''}${pv?' για DC ΦΒ':''}${m[3]?' · '+m[3]:''} · ${m[4]} kA · ${m[5]} V`,parts:p,x:pv?'Μπαίνει στην πλευρά DC. Η ABB ζητά Ucpv ≥ 1,2 · Uoc STC της συστοιχίας.':'Μπαίνει παράλληλα, από τους αγωγούς προς τη γη, με την εφεδρική προστασία που γράφει το datasheet.'}}},
+ {k:'s2',re:/^E9F(\d+)PV$/,f:m=>({cat:'gpv',t:`Ασφάλεια gPV ${m[1]} A · 10,3 × 38 mm · 1000 V DC`,parts:[['E 9F','φυσίγγιο ABB 10,3 × 38 mm'],[m[1],`In = ${m[1]} A`],['PV','gPV για DC ΦΒ, 1000 V DC (IEC 60269-6)']],x:'Για strings. Η τιμή In ≤ τη μέγιστη ασφάλεια σειράς του πλαισίου.'})},
+ {k:'s2',re:/^E9F(10)?(GG|AM)(\d+)$/,f:m=>{const In=m[3].startsWith('0')&&m[3].length>1?'0,'+m[3].slice(1):m[3];
+  return{cat:'fuse',t:`Ασφάλεια ${m[2]==='GG'?'gG':'aM'} ${In} A${m[1]?' · 10,3 × 38 mm':''}`,parts:[['E 9F'+(m[1]||''),m[1]?'φυσίγγιο ABB 10,3 × 38 mm':'φυσίγγιο ABB'],[m[2]==='GG'?'gG':'aM',m[2]==='GG'?'gG: πλήρους περιοχής, γενική χρήση':'aM: μόνο βραχυκύκλωμα, για κινητήρες (θέλει θερμικό)'],[In,`In = ${In} A`]],x:m[2]==='GG'?'400 V AC (IEC 60269-2).':'Μόνο μαζί με προστασία υπερφόρτισης του κινητήρα.'}}},
+ {k:'s2',re:/^E9([1-4])(HN|N)?\/(\d+)(S)?(PV)?(S)?$/,f:m=>{const pv=!!m[5],sig=m[4]||m[6],pol=m[1]+(m[2]?'P+N':'P');
+  const nn=m[2]==='HN'?'hN':m[2]||'';const p=[['E 9'+m[1]+nn,`ασφαλειοαποζεύκτης ${pol}${m[2]==='HN'?' σε μία θέση':''} για φυσίγγια 10,3 × 38 mm`],['/'+m[3],`μέγιστο ρεύμα θήκης ${m[3]} A (το φυσίγγιο το διαλέγεις χωριστά)`]];
+  if(sig)p.push(['s','λυχνία καμένης ασφάλειας']);
+  p.push(pv?['PV','για DC ΦΒ: 1000 V DC, DC-20B (ανοίγει μόνο χωρίς φορτίο)']:['AC','χειρισμός υπό φορτίο έως 400 V (AC-22B), απομόνωση έως 690 V (AC-20B)']);
+  return{cat:pv?'gpv':'fuse',t:`${pv?'Θήκη gPV':'Ασφαλειοαποζεύκτης'} E 9${m[1]}${nn}/${m[3]}${sig?'s':''}${pv?' PV':''} · ${pol}`,parts:p,x:pv?'Πρώτα σβήνεις τον αντιστροφέα ή ανοίγεις τον DC διακόπτη, μετά ανοίγεις τη θήκη.':'Για φυσίγγια gG ή aM 10,3 × 38 mm.'}}},
+ {k:'s2',re:/^OTDC(16|25|32)(F|UT)([2-4])$/,f:m=>{const r=m[2]==='F'&&m[3]==='2'?OTF2[m[1]]:null;
+  return{cat:'dcsw',t:`DC αποζεύκτης OTDC${m[1]}${m[2]}${m[3]} · ${m[3]} πόλοι`,parts:[['OTDC','διακόπτης-αποζεύκτης DC της ABB'],[m[1],`μέγεθος ${m[1]} A`],[m[2],m[2]==='F'?'για βάση ή ράγα· χειριστήριο και άξονας χωριστά':'μπροστινός χειρισμός, για πόρτα'],[m[3],POLES[m[3]]]],x:r?`Στα 660 V DC δίνει ${r[0]} A, στα 1000 V DC ${r[1]} A (DC-21B, ένα κύκλωμα).`:'Η ένταση εξαρτάται από την τάση και τη σύνδεση των πόλων: δες τον πίνακα του κατασκευαστή.'}}},
+ {k:'s2',re:/^SD20([1-4])\/?(\d+)$/,f:m=>({cat:'swac',t:`Αποζεύκτης SD20${m[1]} · ${m[1]}P · ${m[2]} A`,parts:[['SD20'+m[1],'σειρά SD200, διακόπτης φορτίου (IEC 60947-3)'],[m[1],POLES[m[1]]],[m[2],`ρεύμα ${m[2]} A`]],x:'Δεν προστατεύει· θέλει αυτόματο ή ασφάλεια. Έλεγξε τον κωδικό στον κατάλογο.'})},
+ {k:'s2',re:/^(MS116|MS132|MS165|MO132|MO165)-?(\d+(?:[.,]\d+)?)(T)?$/,f:m=>{const top=prN(m[2]),lo=MSR[top],mo=m[1].startsWith('MO');
+  const p=[[m[1],mo?'διακόπτης κινητήρα μόνο με μαγνητικό (θέλει θερμικό ρελέ)':m[1]==='MS116'?'διακόπτης προστασίας κινητήρα, βασική σειρά':'διακόπτης προστασίας κινητήρα, σειρά υψηλής απόδοσης'],[prF(top),!mo&&lo!=null?`ρύθμιση θερμικού ${prF(lo)}–${prF(top)} A`:`ρεύμα έως ${prF(top)} A`]];
+  if(m[3])p.push(['T','για μετασχηματιστές: μαγνητικό στα 20 × In, όχι για κινητήρες']);
+  return{cat:'mpcb',t:`${mo?'Διακόπτης κινητήρα (μόνο μαγνητικό)':'Διακόπτης προστασίας κινητήρα'} ${m[1]}-${prF(top)}${m[3]?'T':''}${!mo&&lo!=null?` · ${prF(lo)}–${prF(top)} A`:''}`,parts:p,x:mo?'Θέλει χωριστή προστασία υπερφόρτισης.':'Ρυθμίζεις το θερμικό στο ρεύμα της πινακίδας του κινητήρα.'}}},
+ {k:'s2',re:/^(ESB|EN)(\d+)-(\d)(\d)(N)?(?:-(\d\d))?$/,f:m=>{
+  const p=[[m[1],'ρελέ εγκατάστασης ABB (σειρά '+m[1]+')'],[m[2],`${m[2]} A σε AC-1 (ωμικά φορτία)`],[m[3]+m[4],`${m[3]} NO (κλείνουν με τάση στο πηνίο) και ${m[4]} NC`]];
+  if(m[5])p.push(['N','νέα σειρά, αθόρυβο πηνίο AC/DC']);
+  if(m[6])p.push([m[6],'πηνίο '+(COIL[m[6]]||'— κωδικός τάσης: δες το datasheet')]);
+  return{cat:'cont',t:`Ρελέ ${m[1]}${m[2]}-${m[3]}${m[4]}${m[5]||''}${m[6]?'-'+m[6]:''}`,parts:p,x:'Δεν προστατεύει. Για κινητήρες διαλέγεις από το AC-3 (το ESB20-20N-06 δίνει 9 A σε AC-3).'}}},
+ {k:'s',re:/^XT([1-7]) ?([BCNSHLV]) ?(\d+)(?: ?(TMD|TMA|MF|MA|EKIP[ A-Z0-9-]*?))?(?: ?(\d+(?:[.,]\d+)?)(?: ?- ?(\d+))?)?(?: ?([34]) ?P)?(?: ?([FPW]))?(?: ?([A-Z]+))?$/,f:m=>{
+  const rel=m[4]&&m[4].startsWith('EKIP')?'EKIP':m[4],p=[['XT'+m[1],`Tmax XT${m[1]}: μέγεθος πλαισίου`],[m[2],`κλάση ικανότητας διακοπής ${m[2]}${m[1]==='2'&&m[2]==='N'?' (XT2N: Icu 36 kA στα 415 V AC)':' (τιμή ανά τάση στον κατάλογο)'}`],[m[3],`Iu = ${m[3]} A: μέγιστο ρεύμα του πλαισίου`]];
+  if(rel)p.push([m[4].trim(),rel==='EKIP'?'ηλεκτρονική μονάδα: λειτουργίες L, S, I, G ανάλογα με τον τύπο':XTREL[rel]]);
+  if(m[5])p.push([m[5],`In = ${m[5]} A της μονάδας${rel==='TMD'||rel==='TMA'?' (θερμικό ρυθμιζόμενο κάτω από αυτό)':''}`]);
+  if(m[6])p.push([m[6],rel==='TMA'?`μαγνητικό έως ${m[6]} A (ρυθμιζόμενο)`:`μαγνητικό ${m[6]} A`]);
+  if(m[7])p.push([m[7]+'p',POLES[m[7]]]);
+  if(m[8])p.push([m[8],{F:'σταθερή έκδοση (fixed)',P:'βυσματωτή (plug-in)',W:'συρόμενη (withdrawable)'}[m[8]]]);
+  if(m[9])p.push([m[9],m[9]==='F'?'μπροστινοί ακροδέκτες':'τύπος ακροδεκτών (δες κατάλογο)']);
+  return{cat:'mccb',t:`Αυτόματος ισχύος Tmax XT${m[1]}${m[2]} ${m[3]}${m[4]?' '+m[4].trim():''}${m[5]?' '+m[5]+' A':''}`,parts:p,x:'Ρυθμίσεις και ικανότητες διακοπής ανά τάση: στον κατάλογο Tmax XT.'}}}
+];
+
+/* ---------- μεμονωμένες ενδείξεις ---------- */
+const STD={60898:'μικροαυτόματοι για κατοικίες και παρόμοια (Icn)',61008:'διαφορικοί χωρίς προστασία υπερέντασης (RCCB)',61009:'διαφορικοί αυτόματοι (RCBO)',62423:'διαφορικοί τύπου F και B',62606:'ανιχνευτές τόξου (AFDD)',62109:'ασφάλεια αντιστροφέων ΦΒ',60364:'κανόνες ηλεκτρικών εγκαταστάσεων'};
+const std=(n,p)=>{if(n==='60947')return p==='-2'?'αυτόματοι διακόπτες (Icu, Ics)':p==='-3'?'διακόπτες, αποζεύκτες, ασφαλειοαποζεύκτες':p&&p.startsWith('-4')?'ρελέ ισχύος και εκκινητές κινητήρων':'διακόπτες χαμηλής τάσης';if(n==='61643')return p==='-31'?'SPD για DC ΦΒ':p==='-11'?'SPD για δίκτυα AC':'SPD';if(n==='60269')return p==='-6'?'ασφάλειες gPV για ΦΒ':p==='-2'?'ασφάλειες βιομηχανικής χρήσης (gG, aM)':'ασφάλειες τήξεως';return STD[n]};
+const UCAT={20:'σύνδεση και απόζευξη χωρίς φορτίο',21:'ωμικά φορτία (στο DC: τα ΦΒ)',22:'μικτά ωμικά και επαγωγικά',23:'κινητήρες ή πολύ επαγωγικά'};
+const TOK=[
+ [/^([BCDKZ])(\d+(?:[.,]\d+)?)A?$/,m=>[m[0],`καμπύλη ${m[1]}, In = ${prF(m[2])} A (μικροαυτόματος ή RCBO) · μαγνητικό στα ${CUR[m[1]][0]}–${CUR[m[1]][1]} × In`,'mcb']],
+ [/^(1500|3000|4500|6000|10000|15000|20000|25000)A?$/,m=>[m[1],`Icn = ${m[1]} A: ικανότητα διακοπής κατά IEC 60898-1 (το νούμερο στο ορθογώνιο)`,'mcb']],
+ [/^(\d+)\/(0[.,]\d+|\d+MA)$/,m=>[m[0],`In = ${m[1]} A και IΔn = ${mA(m[2].replace('MA',''))} mA (διαφορικός)`,'rccb']],
+ [/^(\d+(?:[.,]\d+)?)MA$/,m=>[prF(m[1])+' mA',`IΔn = ${prF(m[1])} mA: πότε ανοίγει ο διαφορικός`,'rccb']],
+ [/^0[.,]\d+A?$/,m=>[m[0].replace('.',',').replace('A',' A'),`IΔn = ${mA(m[0].replace('A',''))} mA: πότε ανοίγει ο διαφορικός`,'rccb']],
+ [/^TYPE(AC|A|F|B)$/,m=>['Type '+m[1],RT[m[1]],'rccb']],
+ [/^AP-?R$/,m=>['AP-R','διαφορικός με αυξημένη αντοχή σε αναίτιες πτώσεις','rccb']],
+ [/^GPV$/,m=>['gPV','ασφάλεια πλήρους περιοχής για DC ΦΒ (IEC 60269-6)','gpv']],
+ [/^G[GL]$/,m=>['gG','ασφάλεια gG: πλήρους περιοχής, γενική χρήση','fuse']],
+ [/^AM$/,m=>['aM','ασφάλεια μερικής περιοχής: μόνο βραχυκύκλωμα κινητήρων','fuse']],
+ [/^(10[.,]3|10|14|22)X(38|51|58)(MM)?$/,m=>[m[0],'μέγεθος φυσιγγίου (δεν λέει από μόνο του αν κάνει για AC ή DC)','fuse']],
+ [/^(AC|DC)-(2[0-3])([AB])$/,m=>[m[0],`κατηγορία χρήσης διακόπτη (IEC 60947-3): ${UCAT[m[2]]}, ${m[3]==='A'?'συχνός':'σπάνιος'} χειρισμός`,m[1]==='DC'?'dcsw':'swac']],
+ [/^AC-(1|3|3E|7A|7B)$/,m=>[m[0],{1:'ρελέ: ωμικά φορτία','3':'ρελέ: κινητήρες βραχυκυκλωμένου δρομέα','3E':'ρελέ: κινητήρες υψηλής απόδοσης','7A':'ρελέ οικιακής χρήσης: ωμικά φορτία','7B':'ρελέ οικιακής χρήσης: κινητήρες'}[m[1]],'cont']],
+ [/^T([123])$/,m=>[m[0],`SPD τύπου ${m[1]}`,'spd']],
+ [/^UC=(\d+)V?$/,m=>[`Uc ${m[1]} V`,'μέγιστη συνεχής τάση του SPD','spd']],
+ [/^UCPV=(\d+)V?$/,m=>[`Ucpv ${m[1]} V`,'μέγιστη συνεχής τάση DC του SPD για ΦΒ (ABB: ≥ 1,2 · Uoc STC)','spd']],
+ [/^UP=([\d.,]+)(KV|V)?$/,m=>[`Up ${m[1]} ${m[2]==='V'?'V':'kV'}`,'στάθμη προστασίας: η τάση που αφήνει να περάσει το SPD','spd']],
+ [/^IMAX=([\d.,]+)K?A?$/,m=>[`Imax ${m[1]} kA`,'μέγιστο ρεύμα εκφόρτισης (8/20 μs)','spd']],
+ [/^IIMP=([\d.,]+)K?A?$/,m=>[`Iimp ${m[1]} kA`,'κεραυνικό ρεύμα (10/350 μs): SPD τύπου 1','spd']],
+ [/^IN=([\d.,]+)KA$/,m=>[`In ${m[1]} kA`,'ονομαστικό ρεύμα εκφόρτισης SPD (8/20 μs)','spd']],
+ [/^IN=([\d.,]+)A?$/,m=>[`In ${m[1]} A`,'ονομαστικό ρεύμα της συσκευής',null]],
+ [/^ICN=([\d.,]+)(K?A)?$/,m=>[`Icn ${m[1]}${m[2]?' '+m[2].toLowerCase().replace('ka','kA'):''}`,'ικανότητα διακοπής κατά IEC 60898-1','mcb']],
+ [/^ICU=([\d.,]+)(K?A)?$/,m=>[`Icu ${m[1]}${m[2]?' '+m[2].toLowerCase().replace('ka','kA'):''}`,'οριακή ικανότητα διακοπής κατά IEC 60947-2','mccb']],
+ [/^ICS=([\d.,]+)(K?A|%)?$/,m=>[`Ics ${m[1]}${m[2]||''}`,'ικανότητα διακοπής λειτουργίας (μετά τη δοκιμή η συσκευή συνεχίζει)','mccb']],
+ [/^(\d+(?:[.,]\d+)?)A$/,m=>[m[1].replace('.',',')+' A','ρεύμα: συνήθως το ονομαστικό In της συσκευής',null]],
+ [/^(\d+(?:[.,]\d+)?)KA$/,m=>[m[0].replace('KA',' kA'),'ικανότητα διακοπής (σε αυτόματο) ή ρεύμα εκφόρτισης (σε SPD): δες τι γράφει δίπλα',null]],
+ [/^(\d+)V(DC|=)$/,m=>[m[1]+' V DC','τάση DC: πρέπει να είναι ≥ της τάσης του συστήματος (για ΦΒ τη μέγιστη Uoc)','dcsw']],
+ [/^(\d+(?:\/\d+)?)V(AC|~)?$/,m=>[m[1]+' V'+(m[2]?' AC':''),'ονομαστική τάση',null]],
+ [/^(IEC|EN)?(60898|60947|61008|61009|62423|62606|61643|60269|60364|62109)(-\d+)?(-\d+)?$/,m=>[m[0],std(m[2],m[3]||'')||'πρότυπο',null]],
+ [/^([1-4])P(\+N)?$/,m=>[m[0],POLES[m[1]]+(m[2]?' και ουδέτερος':''),null]],
+ [/^NA$/,m=>['NA','ABB: πόλος ουδετέρου που ανοίγει χωρίς προστασία (1P+N, 3P+N)','mcb']],
+ [/^PV$/,m=>['PV','για φωτοβολταϊκά (DC)',null]]
+];
+const PHR=[[/\bTYPE ?(AC|A|F|B)\b/g,'TYPE$1'],[/\bTYP ?(AC|A|F|B)\b/g,'TYPE$1'],[/\b(UCPV|UC|UP|IMAX|IIMP|ICN|ICU|ICS|IN)\s*[:=]?\s*(?=\d)/g,'$1='],[/(\d)\s*(KV|KA|MA|V)\b/g,'$1$2'],[/(\d)V\s*(DC|AC|~|=)/g,'$1V$2'],[/(\d)\s*X\s*(\d)/g,'$1X$2'],[/\b(AC|DC)-?\s?(2[0-3])\s?([AB])\b/g,'$1-$2$3'],[/\bAC-?\s?(1|3E?|7A|7B)\b/g,'AC-$1'],[/\b(IEC|EN)\s+(?=\d)/g,'$1'],[/I[ΔD]N\s*[:=]?\s*/g,'']];
+function prTokens(s){
+ let t=s;for(const [re,r] of PHR)t=t.replace(re,r);
+ const toks=t.split(/[\s;·|]+|,(?!\d)/).filter(Boolean),out=[],unk=[];
+ for(const k of toks){let hit=null;for(const [re,f] of TOK){const m=k.match(re);if(m){hit=f(m);break}}if(hit)out.push(hit);else unk.push(k)}
+ return{out,unk};
+}
+function prDecode(raw){
+ const tryDev=v=>{const s=nrm(v),s2=s.replace(/ /g,'');for(const d of DEV){const m=(d.k==='s2'?s2:s).match(d.re);if(m)return d.f(m)}return null};
+ let dev=tryDev(raw);if(dev)return{dev};
+ if(/[Α-Ωα-ωά-ώ]/.test(raw)){dev=tryDev(kbd(raw));if(dev){dev.kb=true;return{dev}}}
+ return prTokens(nrm(raw));
+}
+
+/* ---------- εμφάνιση ---------- */
+const parts=ps=>`<div class="kparts">${ps.map(([a,b])=>`<div class="kpart"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`;
+const goLink=id=>`<button type="button" class="lnk" data-prgo="${id}">${esc(PRCI[id].name)}: δες την κατηγορία →</button>`;
+function catHits(q){const w=fold(q).split(/\s+/).filter(x=>x.length>2);if(!w.length)return[];return PRC.filter(c=>w.some(x=>c.hay.includes(x)))}
+function prRender(){
+ const q=$('prQ').value.trim(),out=$('prOut');
+ if(!q){out.innerHTML='<p class="mut" style="margin:12px 0 0">Γράψε τον κωδικό όπως είναι τυπωμένος ή τις ενδείξεις μία μία (π.χ. C16 6000 30mA). Δέχεται και ελληνικά κεφαλαία.</p>';return}
+ const r=prDecode(q);let h='';
+ if(r.dev){const d=r.dev,c=PRCI[d.cat];
+  h=`<article class="prres"><header><span class="chip">${esc(c.name)}</span><h3>${esc(d.t)}</h3></header>${d.kb?'<p class="mut" style="margin:6px 0 0">Γράφτηκε με ελληνικό πληκτρολόγιο· το διάβασα ως λατινικά.</p>':''}${parts(d.parts)}<p>${esc(d.x)}</p><dl class="prkv"><dt>Τι κάνει</dt><dd>${esc(c.does)}</dd><dt>Στο ΦΒ</dt><dd>${esc(c.pv)}</dd><dt>Πρόσεξε</dt><dd>${esc(c.err)}</dd></dl><p style="margin:10px 0 0">${goLink(c.id)}</p></article>`;
+ }else{
+  const cats=[...new Set(r.out.map(x=>x[2]).filter(Boolean))];
+  if(r.out.length)h+=`<article class="prres"><header><h3>Ενδείξεις που αναγνωρίζω</h3></header>${parts(r.out.map(x=>[x[0],x[1]]))}${r.unk.filter(t=>!/[Α-ΩΆ-Ώ]/.test(t)).length?`<p class="mut" style="margin:10px 0 0">Δεν αναγνωρίζω: ${esc(r.unk.filter(t=>!/[Α-ΩΆ-Ώ]/.test(t)).join(' '))}</p>`:''}${cats.length?`<p style="margin:10px 0 0">${cats.map(goLink).join(' ')}</p>`:''}</article>`;
+  const hits=catHits(q).filter(c=>!cats.includes(c.id));
+  if(hits.length)h+=`<p style="margin:12px 0 0">Σχετικές κατηγορίες: ${hits.map(c=>`<button type="button" class="tag" data-prgo="${c.id}">${esc(c.name)}</button>`).join(' ')}</p>`;
+  if(!h)h=`<p class="kwarn" style="margin:12px 0 0">Δεν αναγνωρίζω «${esc(q)}». Δοκίμασε τον κωδικό όπως είναι τυπωμένος (π.χ. S203-C16, F204 A-40/0,03) ή τις ενδείξεις μία μία (C16, 6000, 30mA, Type A).</p>`;
+ }
+ out.innerHTML=h;
+}
+const EXQ=['S203-C16','SH201-B10','F204 A-40/0,03','DS201 C16 A30','OVR T2 3N 40-275s P TS QS','OVR PV T2 40-1000 P QS','E 9F15 PV','E 92/32 PV','OTDC32F2','S802PV-SP16','XT2N 160 TMA 80-800 3p F F','MS132-10','ESB20-20N-06','C16 6000 30mA Type A'];
+const exBtns=a=>a.length?`<div class="kex">${a.map(x=>`<button type="button" data-prx="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:'';
+function prCat(){
+ const cs=PRC.filter(c=>PR.tab==='all'||c.side.includes(PR.tab));
+ $('prCatSub').textContent=`${TABS.find(t=>t[0]===PR.tab)[1]} · ${cs.length} κατηγορίες`;
+ document.querySelectorAll('#prTabs .ktab').forEach(b=>b.setAttribute('aria-selected',b.dataset.prtab===PR.tab));
+ const side={ac:'AC',dc:'DC ΦΒ',mot:'κινητήρες'};
+ $('prCat').innerHTML=cs.map(c=>`<article class="glass kc prc" id="prc-${c.id}"><header><h3>${esc(c.name)}</h3>${c.side.map(s=>`<span class="chip ${s==='dc'?'dc':''}">${esc(side[s])}</span>`).join('')}</header><p class="kd">${esc(c.aka)}</p>
+  <h4>Τι κάνει</h4><p>${esc(c.does)}</p>
+  <h4>Τι γράφει πάνω</h4><p>${esc(c.see)}</p>
+  <h4>Σειρές ABB</h4><ul class="prser">${c.abb.map(([n,d,ex])=>`<li><b>${esc(n)}</b> <span>${esc(d)}</span>${exBtns(ex)}</li>`).join('')}</ul>
+  <h4>Στο ΦΒ</h4><p>${esc(c.pv)}</p>
+  <h4>Τι ελέγχεις</h4><ul>${c.chk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <p class="prerr"><b>Συχνό λάθος.</b> ${esc(c.err)}</p>
+  <ul class="kspec">${c.std.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <p class="ref">Πηγές: ${c.src.map(k=>`<a href="${esc(PS[k][1])}" target="_blank" rel="noopener">${esc(PS[k][0])}</a>`).join(' · ')}</p></article>`).join('');
+}
+const FLOW=[
+ ['dc','Πλευρά DC',[['Πλαίσια και strings',null,''],['Ασφάλειες gPV ή αυτόματος S800PV-S','gpv','μόνο αν το απαιτεί ο υπολογισμός (συνήθως από 3 strings)'],['SPD DC (OVR PV)','spd','όταν L ≥ Lcrit ή αν δεν τα έχει ο αντιστροφέας'],['DC αποζεύκτης','dcsw','αν δεν αρκεί ο ενσωματωμένος']]],
+ ['inv','Αντιστροφέας',[['Αντιστροφέας',null,'έχει συνήθως DC διακόπτη και παρακολούθηση διαρροής· δες το εγχειρίδιο']]],
+ ['ac','Πλευρά AC',[['Αυτόματος ή RCBO της γραμμής','mcb','In από το μέγιστο ρεύμα AC του αντιστροφέα'],['Διαφορικός','rccb','τύπος B, ή A αν το δηλώνει ο κατασκευαστής'],['SPD AC τύπου 2','spd','στον πίνακα· τύπου 1+2 αν υπάρχει ΣΑΠ'],['Γενικός διακόπτης πίνακα','swac',''],['Μετρητής ΔΕΔΔΗΕ',null,'']]]
+];
+function prFlow(){
+ $('prFlow').innerHTML=FLOW.map(([k,t,ns])=>`<div class="prlane ${k}"><h3>${esc(t)}</h3>${ns.map(([n,c,s],i)=>`${i?'<span class="prarr" aria-hidden="true">↓</span>':''}${c?`<button type="button" class="prnode ${k}" data-prgo="${c}"><b>${esc(n)}</b>${s?`<small>${esc(s)}</small>`:''}</button>`:`<div class="prnode fix ${k}"><b>${esc(n)}</b>${s?`<small>${esc(s)}</small>`:''}</div>`}`).join('')}</div>`).join('<span class="prarr side" aria-hidden="true">→</span>');
+}
+function prLegend(){
+ const mini=(h,rows,p)=>`<div class="kmini"><h3>${esc(h)}</h3><dl>${rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${p?`<p>${esc(p)}</p>`:''}</div>`;
+ $('prLegGrid').innerHTML=[
+  mini('Μικροαυτόματος: η μπροστινή ετικέτα',[['C16','καμπύλη C, In = 16 A'],['6000 σε ορθογώνιο','Icn = 6000 A κατά IEC 60898-1'],['3 σε τετράγωνο','κλάση περιορισμού ενέργειας 3: η μικρότερη ενέργεια διέλευσης'],['230/400 V~','τάσεις AC'],['Icu … kA','ικανότητα κατά IEC 60947-2, συνήθως στο πλάι']]),
+  mini('Καμπύλες: πού δουλεύει το μαγνητικό',[['B','3–5 × In'],['C','5–10 × In'],['D','10–20 × In'],['K','10–14 × In'],['Z','2–3 × In']],'B, C, D κατά IEC 60898-1. K και Z η ABB τα δίνει κατά IEC 60947-2· παλαιότερα έγγραφα της ABB γράφουν 8–14 × In για το K, οπότε κοίτα το datasheet του κωδικού.'),
+  mini('Διαφορικός: τι γράφει',[['40 A','In: πόσο ρεύμα περνά'],['0,03 A = 30 mA','IΔn: πότε ανοίγει'],['AC, A, F, B','τι μορφή διαρροής βλέπει'],['T','κουμπί δοκιμής'],['S σε τετράγωνο','επιλεκτικός, με καθυστέρηση']]),
+  mini('Τύποι διαφορικού',[['AC','μόνο ημιτονοειδές'],['A','και παλμικό DC'],['F','και σύνθετες συχνότητες (μονοφασικοί μετατροπείς)'],['B','και ομαλό DC']],'Κατά την ABB, ο τύπος F καλύπτει ό,τι και ο A AP-R και επιπλέον τις συχνότητες των μονοφασικών μετατροπέων.'),
+  mini('Ικανότητες διακοπής',[['Ik','προβλεπόμενο ρεύμα βραχυκυκλώματος στο σημείο'],['Icn','IEC 60898-1, σε A, στο ορθογώνιο'],['Icu','IEC 60947-2, οριακή'],['Ics','IEC 60947-2, λειτουργίας (συχνά % του Icu)']],'Η συσκευή πρέπει να διακόπτει το Ik στο σημείο της. Icn και Icu είναι διαφορετικές δοκιμές: δεν τις συγκρίνεις σαν να ήταν ίδιες.'),
+  mini('SPD: τι γράφει',[['T1, T2, T3','τύπος (δοκιμή κλάσης I, II, III)'],['Uc','μέγιστη συνεχής τάση'],['Up','στάθμη προστασίας'],['In','ονομαστικό ρεύμα εκφόρτισης (8/20 μs)'],['Imax','μέγιστο ρεύμα εκφόρτισης (8/20 μs)'],['Iimp','κεραυνικό ρεύμα (10/350 μs)'],['Ucpv','τάση DC για ΦΒ']],'Το παράθυρο ένδειξης δείχνει αν το φυσίγγιο είναι εντάξει· αν αλλάξει, το αλλάζεις.'),
+  mini('Ασφάλειες: κατηγορίες',[['gG','πλήρους περιοχής, γενική χρήση'],['aM','μερικής περιοχής, βραχυκύκλωμα κινητήρων'],['gPV','πλήρους περιοχής, DC ΦΒ (IEC 60269-6)'],['10,3 × 38','μέγεθος φυσιγγίου']],'Το μέγεθος δεν λέει από μόνο του αν η ασφάλεια κάνει για AC ή DC: κοίτα τάση και κατηγορία.'),
+  mini('Κατηγορίες χρήσης (IEC 60947-3)',[['AC/DC-20','χωρίς φορτίο'],['AC/DC-21','ωμικά φορτία (DC-21: ΦΒ)'],['AC/DC-22','μικτά ωμικά και επαγωγικά'],['AC/DC-23','κινητήρες'],['…A / …B','συχνός / σπάνιος χειρισμός'],['AC-1, AC-3','ρελέ: ωμικά / κινητήρες (IEC 60947-4-1)']]),
+  mini('Πόλοι',[['1P','μία φάση'],['1P+N','φάση και ουδέτερος (στην ABB: NA)'],['2P','δύο αγωγοί'],['3P','τρεις φάσεις, όχι ουδέτερος'],['3P+N, 4P','τρεις φάσεις και ουδέτερος'],['PE','δεν περνά ποτέ από διακόπτη']])
+ ].join('');
+}
+const FAQ=[
+ ['Γιατί ο διαφορικός δεν πέφτει σε βραχυκύκλωμα φάσης με ουδέτερο;','Το ρεύμα πάει από τη φάση και γυρίζει από τον ουδέτερο, που περνά από τον ίδιο τοροειδή· τα ρεύματα ισορροπούν και δεν υπάρχει διαφορά. Το βραχυκύκλωμα το κόβει ο αυτόματος ή η ασφάλεια. Σε σφάλμα φάσης με PE το ρεύμα γυρίζει από τη γη, οπότε ο διαφορικός το βλέπει.'],
+ ['Γιατί να βάλω και ασφάλεια και αυτόματο;','Σε μια απλή γραμμή AC δεν χρειάζονται και τα δύο. Τα βάζεις μαζί για συγκεκριμένο λόγο: εφεδρική προστασία (cascading) ή επιλεκτικότητα με τους πίνακες του κατασκευαστή, περιορισμό της ενέργειας βραχυκυκλώματος, ή ειδική χρήση όπως οι gPV στα strings.'],
+ ['Μπορώ να βάλω AC αυτόματο στο DC;','Μόνο αν το datasheet δίνει ρητή τάση DC για τους πόλους που θα χρησιμοποιήσεις. Στα strings ΦΒ βάζεις συσκευές για ΦΒ: gPV με θήκη E 90 PV, ή S800PV-S.'],
+ ['3P ή 4P;','Το 4P ανοίγει και τον ουδέτερο. Τι χρειάζεσαι εξαρτάται από το σύστημα γείωσης και τη μελέτη. Ο PE δεν διακόπτεται ποτέ.'],
+ ['30 mA ή 300 mA;','30 mA για πρόσθετη προστασία ανθρώπων στα τελικά κυκλώματα. 300 mA για προστασία από πυρκαγιά ή ανάντη, επιλεκτικός (S), ώστε να πέφτει πρώτα ο κατάντη.'],
+ ['Icn ή Icu;','Icn είναι η τιμή του IEC 60898-1 (στο ορθογώνιο). Icu και Ics είναι του IEC 60947-2. Είναι διαφορετικές δοκιμές· συγκρίνεις την τιμή του προτύπου της συσκευής με το Ik στο σημείο.'],
+ ['Τι σημαίνει το «s» στο SPD;','Εφεδρικό βαρίστορ: όταν το κύριο φτάσει στο τέλος του, η συσκευή συνεχίζει να προστατεύει και ειδοποιεί ότι πρέπει να αλλάξει το φυσίγγιο.']
+];
+function prFaq(){$('prFaqList').innerHTML=FAQ.map(([q,a])=>`<li><h4>${esc(q)}</h4><p>${esc(a)}</p></li>`).join('')}
+function prSrc(){
+ $('prSrcBody').innerHTML=`<p>Οι κωδικοί και οι τιμές βγαίνουν από καταλόγους και datasheets της ABB που άνοιξα. Οι κανόνες για ΦΒ είναι οι ίδιοι με τα Καλώδια (IEC 60364-7-712 και διορθωτικό ΕΛΟΤ 60364).</p>
+ <h3 class="kh3">Τι δεν επαληθεύτηκε</h3><ul class="ksrc">
+ <li>Η μορφή των κωδικών του S300 P και του SD200: η αναγνώριση ακολουθεί τη λογική του S200.</li>
+ <li>Τι σημαίνουν τα γράμματα μετά το S στο S800PV-S (π.χ. SP16) και η τάση της έκδοσης 4 πόλων.</li>
+ <li>Οι παραλλαγές L και H του DS201.</li>
+ <li>Οι τιμές των OTDC με 3 και 4 πόλους ανά τάση.</li>
+ <li>Τα εύρη ρύθμισης των MS132 πέρα από 0,1–0,25 A, 4–6,3 A και 6,3–10 A: τα υπόλοιπα είναι τα συνήθη της ABB και γράφονται πάνω στη συσκευή.</li>
+ <li>Οι κωδικοί τάσης πηνίου του ESB..N πέρα από το 06 (230 V): ακολουθούν τον παλιό κατάλογο ESB.</li></ul>
+ <h3 class="kh3">Όλες οι πηγές</h3><ul class="ksrc">${Object.values(PS).map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}</ul>`;
+}
+function prGo(id){
+ const c=PRCI[id];if(!c)return;
+ if(!(PR.tab==='all'||c.side.includes(PR.tab))){PR.tab='all';prSave();prCat()}
+ const box=$('prCatBox');box.open=true;
+ const el=$('prc-'+id);if(!el)return;
+ el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+ el.scrollIntoView({block:'start',behavior:'smooth'});
+}
+let prT=0;
+function prInit(){
+ $('prTabs').innerHTML=TABS.map(([k,t])=>`<button class="ktab" type="button" role="tab" data-prtab="${k}">${esc(t)}</button>`).join('');
+ $('prEx').innerHTML=EXQ.map(x=>`<button type="button" data-prx="${esc(x)}">${esc(x)}</button>`).join('');
+ prFlow();prCat();prLegend();prFaq();prSrc();prRender();
+ $('prQ').addEventListener('input',()=>{clearTimeout(prT);prT=setTimeout(prRender,120)});
+ const v=$('v-prot');
+ v.addEventListener('click',e=>{
+  const x=e.target.closest('[data-prx]');if(x){$('prQ').value=x.dataset.prx;prRender();if(!x.closest('#prEx'))$('prQ').scrollIntoView({block:'center',behavior:'smooth'});return}
+  const g=e.target.closest('[data-prgo]');if(g){e.preventDefault();prGo(g.dataset.prgo);return}
+  const t=e.target.closest('[data-prtab]');if(t){PR.tab=t.dataset.prtab;prSave();prCat();return}
+  const j=e.target.closest('[data-prjump]');if(j){e.preventDefault();const d=$(j.dataset.prjump);d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})}
+ });
+}
+prInit.decode=prDecode;
+return prInit;
+})();
+
 /* ---------- έργα: αποθήκευση ---------- */
 /* Δύο συλλογές: erga/{id} (έργα) και items/{id} (εκκρεμότητες, παραγγελίες, σημειώσεις).
    Μέσα στο claude.ai συγχρονίζονται με τη βάση του artifact (db). Αλλού μένουν στη συσκευή.
@@ -2993,6 +3498,7 @@ function mInit(){
  mPill($('studyNav'),'[aria-current=page]');
  mPill($('qKind'),'[aria-checked=true]');
  mPill(document.querySelector('.ktabs'),'[aria-selected=true]');
+ mPill($('prTabs'),'[aria-selected=true]');
  const top=document.querySelector('.top');let raf=0;
  addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;top.classList.toggle('scrolled',scrollY>8)})},{passive:true});
  mEnter(document.querySelector('.view:not([hidden])'));
@@ -3000,8 +3506,8 @@ function mInit(){
 }
 
 /* ---------- router ---------- */
-const VIEWS=['home','erga','fakelos','calc','cables','notes','docs'];
-const GROUP={fakelos:'meleti',calc:'meleti',cables:'meleti'};
+const VIEWS=['home','erga','fakelos','calc','cables','prot','notes','docs'];
+const GROUP={fakelos:'meleti',calc:'meleti',cables:'meleti',prot:'meleti'};
 function route(){
  let h=location.hash.slice(1),note=null;
  if(h.startsWith('n-')){note=h.slice(2);h='notes'}
@@ -3043,7 +3549,7 @@ addEventListener('hashchange',route);
 /* ---------- start ---------- */
 $('today').textContent=new Date().toLocaleDateString('el-GR',{weekday:'short',day:'numeric',month:'short'});
 buildNotes();filterNotes();
-kInit();
+kInit();prInit();
 wRender(false);
 cBuildForm();cRender();
 buildDocs();renderStudies();renderLib();
