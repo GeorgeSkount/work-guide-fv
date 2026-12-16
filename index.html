@@ -92,7 +92,7 @@ button,input,select,textarea{font:inherit;color:inherit}
    <span>Work Guide ΦΒ</span>
   </a>
   <nav class="nav" aria-label="Ενότητες">
-   <a href="#home" data-nav="home">Πίνακας</a><a href="#erga" data-nav="erga">Έργα</a><a href="#fakelos" data-nav="meleti">Μελέτη</a><a href="#notes" data-nav="notes">Σημειώσεις</a><a href="#docs" data-nav="docs">Εξοπλισμός</a>
+   <a href="#home" data-nav="home">Πίνακας</a><a href="#erga" data-nav="erga">Έργα</a><a href="#map" data-nav="map">Χάρτης</a><a href="#fakelos" data-nav="meleti">Μελέτη</a><a href="#notes" data-nav="notes">Σημειώσεις</a><a href="#docs" data-nav="docs">Εξοπλισμός</a>
   </nav>
   <span class="date" id="today"></span>
   <button class="bellbtn" id="aBell" type="button" aria-label="Ειδοποιήσεις" aria-controls="aPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg><i class="badge" id="aBadge" hidden></i></button>
@@ -144,6 +144,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <nav class="tabbar glass" aria-label="Ενότητες">
  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-5H9v5H5a1 1 0 01-1-1z"/></svg>Πίνακας</a>
  <a href="#erga" data-nav="erga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 15a8 8 0 0116 0"/><path d="M10 7.5V5h4v2.5"/><path d="M3 15h18v2.5H3z"/><path d="M8 20h8"/></svg>Έργα</a>
+ <a href="#map" data-nav="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Χάρτης</a>
  <a href="#fakelos" data-nav="meleti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 12h1M11.5 12h1M14.5 12h1M8.5 16h1M11.5 16h1M14.5 16h1"/></svg>Μελέτη</a>
  <a href="#notes" data-nav="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h9a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h9M9 8h5"/></svg>Σημειώσεις</a>
  <a href="#docs" data-nav="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Εξοπλισμός</a>
@@ -349,7 +350,9 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
      <label class="fld"><span>Τοποθεσία</span><input id="pnPlace" maxlength="120" placeholder="π.χ. Τρίπολη"></label>
      <label class="fld"><span>Επόμενη επίσκεψη</span><input id="pnNext" type="date"></label>
      <label class="fld wide"><span>Σύντομη περιγραφή</span><input id="pnDesc" maxlength="240" placeholder="π.χ. Στέγη, net-billing, μπαταρία 10 kWh"></label>
+     <label class="fld wide"><span>Ετικέτα στον χάρτη (προαιρετικά)</span><input id="pnLabel" maxlength="60" placeholder="αν μείνει κενή, γράφει το όνομα"></label>
     </div>
+    <div class="pnloc"><button class="btn" type="button" id="pnLocB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Θέση στον χάρτη</span></button><span class="chip" id="pnLocC" hidden></span><button class="ibtn" type="button" id="pnLocX" hidden>Αφαίρεση θέσης</button></div>
     <div class="bar"><button class="btn cr" type="submit">Αποθήκευση</button><button class="btn" type="button" id="pnCancel">Άκυρο</button></div>
    </form>
    <div class="pcards" id="pList"></div>
@@ -360,11 +363,13 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
  <div id="eDetV" hidden>
   <a class="back" href="#erga">← Όλα τα έργα</a>
   <header class="glass dhead" id="dHead"></header>
+  <section class="glass dloc" id="dLoc" hidden aria-label="Θέση έργου"><div class="dlmap" id="dLocMap" hidden title="Άνοιγμα στον Χάρτη"></div><div class="dlinfo" id="dLocInfo"></div></section>
   <form class="glass panel pform" id="dEdit" hidden>
    <div class="fields">
     <label class="fld wide"><span>Όνομα έργου</span><input id="deName" required maxlength="120"></label>
     <label class="fld"><span>Τοποθεσία</span><input id="dePlace" maxlength="120"></label>
     <label class="fld wide"><span>Σύντομη περιγραφή</span><input id="deDesc" maxlength="240"></label>
+    <label class="fld wide"><span>Ετικέτα στον χάρτη (προαιρετικά)</span><input id="deLabel" maxlength="60" placeholder="αν μείνει κενή, γράφει το όνομα"></label>
    </div>
    <div class="bar"><button class="btn cr" type="submit">Αποθήκευση</button><button class="btn" type="button" id="deCancel">Άκυρο</button></div>
   </form>
@@ -766,6 +771,70 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
   <div class="kin" id="prSrcBody"></div>
  </details>
 </section>
+<section class="view wrap" id="v-map" hidden aria-labelledby="mT">
+ <div class="mhead">
+  <div><p class="eyebrow">Όλα τα έργα πάνω στον χάρτη · πάτα ένα pin για πλοήγηση</p><h1 class="h1" id="mT">Χάρτης</h1></div>
+  <div class="msearch">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+   <input id="mQ" type="search" placeholder="Αναζήτηση έργου, τοποθεσίας…" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mRes" aria-label="Αναζήτηση έργου">
+   <ul class="mres glass" id="mRes" role="listbox" hidden></ul>
+  </div>
+ </div>
+ <div class="mgrid">
+  <div class="mbox glass">
+   <div class="mmap" id="mMap" role="application" aria-label="Χάρτης με τα έργα"></div>
+   <div class="seg mfil" id="mFil" role="radiogroup" aria-label="Ποια έργα φαίνονται">
+   <button type="button" role="radio" aria-checked="true" data-f="active">Σε εξέλιξη</button><button type="button" role="radio" aria-checked="false" data-f="done">Ολοκληρωμένα</button><button type="button" role="radio" aria-checked="false" data-f="all">Όλα</button>
+   </div>
+   <div class="mctl">
+    <button class="mbtn" type="button" id="mLayer" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Δορυφόρος</span></button>
+    <button class="mbtn" type="button" id="mMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg><span>Η θέση μου</span></button>
+    <button class="mbtn" type="button" id="mFit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Όλα τα pins</span></button>
+   </div>
+   <div class="mcard glass" id="mCard" hidden></div>
+   <div class="mwait" id="mWait"><span class="spin" aria-hidden="true"></span><span id="mWaitT">Φορτώνει ο χάρτης…</span></div>
+  </div>
+  <aside class="mside">
+   <div class="mpaste glass">
+    <button class="btn cr" type="button" id="mPaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/></svg>Επικόλληση τοποθεσίας</button>
+    <p>Link από Google ή Apple Maps ή συντεταγμένες: νέο έργο εκεί ή θέση σε υπάρχον.</p>
+    <ul class="mleg" aria-label="Τι σημαίνουν τα χρώματα">
+     <li><i class="mdot s-soon"></i>Επίσκεψη σήμερα ή αύριο</li>
+     <li><i class="mdot s-open"></i>Με ανοιχτές εκκρεμότητες</li>
+     <li><i class="mdot s-ok"></i>Χωρίς εκκρεμότητες</li>
+     <li><i class="mdot s-done"></i>Ολοκληρωμένο</li>
+   </ul>
+   </div>
+   <section class="glass panel" id="mNearW" hidden aria-labelledby="mNearT">
+    <div class="ph"><h2 id="mNearT">Κοντινά έργα</h2><span class="prog" id="mNearA"></span></div>
+    <ol class="mlist" id="mNear"></ol>
+   </section>
+   <section class="glass panel" id="mNoW" hidden aria-labelledby="mNoT">
+    <div class="ph"><h2 id="mNoT">Χωρίς θέση</h2><span class="prog" id="mNoN"></span></div>
+    <ul class="mlist" id="mNo"></ul>
+   </section>
+  </aside>
+ </div>
+ <p class="msg" id="mMsg" aria-live="polite"></p>
+ <details class="glass panel mhelp" id="mHelp">
+  <summary>Πώς στέλνω τοποθεσία από το Google Maps (iPhone)</summary>
+  <div class="mhb">
+   <p>Μια εφαρμογή web δεν μπαίνει στο μενού «Κοινοποίηση» του iPhone, οπότε τη δουλειά την κάνει μια Συντόμευση. Τα links του Google Maps είναι σύντομα (maps.app.goo.gl) και η Συντόμευση τα «αναπτύσσει» για να φανούν οι συντεταγμένες.</p>
+   <ol>
+    <li>Άνοιξε <b>Συντομεύσεις</b> → <b>+</b> και δώσε όνομα <b>Στο Work Guide</b>.</li>
+    <li>Πάτα <b>ⓘ</b> (Λεπτομέρειες) → άναψε <b>Εμφάνιση στο φύλλο κοινοποίησης</b>. Στη γραμμή «Λήψη … από Φύλλο κοινοποίησης» άφησε μόνο <b>URL</b> και <b>Κείμενο</b>.</li>
+    <li>Πρόσθεσε <b>Λήψη URL από είσοδο</b> (Get URLs from Input), με είσοδο την «Είσοδο συντόμευσης».</li>
+    <li>Πρόσθεσε <b>Ανάπτυξη URL</b> (Expand URL). Παίρνει μόνη της το προηγούμενο αποτέλεσμα.</li>
+    <li>Πρόσθεσε <b>Αντιγραφή στο πρόχειρο</b> (Copy to Clipboard). Πρέπει να γράφει το αποτέλεσμα της Ανάπτυξης URL.</li>
+    <li>Πρόσθεσε <b>Κωδικοποίηση URL</b> (URL Encode). Αν γράφει «Πρόχειρο», πάτα το και διάλεξε πάλι το αποτέλεσμα της Ανάπτυξης URL.</li>
+    <li>Πρόσθεσε <b>Κείμενο</b> (Text), γράψε <code id="mHelpU">https://georgeskount.github.io/work-guide-fv/#map-add?u=</code> και αμέσως μετά, χωρίς κενό, βάλε τη μεταβλητή της Κωδικοποίησης URL.</li>
+    <li>Πρόσθεσε <b>Άνοιγμα URL</b> (Open URLs) με το Κείμενο.</li>
+   </ol>
+   <p>Χρήση: Google Maps → μέρος ή καρφίτσα → <b>Κοινοποίηση</b> → <b>Στο Work Guide</b>. Ανοίγει το Safari με τη φόρμα «Νέο έργο εδώ / Θέση σε υπάρχον έργο». Το Safari κρατάει χωριστά δεδομένα από το εικονίδιο της αρχικής οθόνης, οπότε βάλε εκεί μία φορά το κλειδί GitHub (Έργα → Συγχρονισμός). Αλλιώς άνοιξε το app από την αρχική οθόνη και πάτα <b>Επικόλληση τοποθεσίας</b>: το link είναι ήδη στο πρόχειρο.</p>
+  </div>
+ </details>
+</section>
+
 <section class="view wrap" id="v-docs" hidden aria-labelledby="dT">
  <p class="eyebrow">Τι πρέπει να αποδείξει κάθε έγγραφο και πού το βρήκαμε</p>
  <h1 class="h1" id="dT">Εξοπλισμός και έγγραφα</h1>
@@ -788,7 +857,28 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 .foot p{display:inline-block;margin:0;padding:8px 14px;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .foot p{margin:0;max-width:90ch}
 </style>
-<footer class="wrap foot"><p>Έκδοση v0.4 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
+<dialog class="ldlg" id="locDlg" aria-labelledby="lT">
+ <form class="lsheet" id="lForm" novalidate>
+  <span class="lgrab" aria-hidden="true"></span>
+  <header class="lhead"><div><p class="eyebrow" id="lEy">Θέση έργου</p><h2 id="lT">Θέση</h2></div><button type="button" class="lx" id="lX" aria-label="Κλείσιμο">×</button></header>
+  <div id="lAdd" hidden>
+   <div class="seg" id="lMode" role="radiogroup" aria-label="Πού πάει η θέση"><button type="button" role="radio" aria-checked="true" data-m="new">Νέο έργο εδώ</button><button type="button" role="radio" aria-checked="false" data-m="old">Θέση σε υπάρχον έργο</button></div>
+   <div class="fields lfields" id="lNewF"><label class="fld wide"><span>Όνομα έργου</span><input id="lName" maxlength="120" autocomplete="off" placeholder="π.χ. Παπαδόπουλος, ΦΒ 10 kWp"></label><label class="fld wide"><span>Τοποθεσία</span><input id="lPlace" maxlength="120" autocomplete="off" placeholder="π.χ. Βυτίνα"></label></div>
+   <div class="fields lfields" id="lOldF" hidden><label class="fld wide"><span>Έργο</span><select id="lErg"></select></label></div>
+  </div>
+  <p class="lwarn" id="lWarn" hidden></p>
+  <div class="lbtns"><button type="button" class="btn" id="lGps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5"/></svg>Είμαι εδώ</button><button type="button" class="btn" id="lPaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/></svg>Επικόλληση</button></div>
+  <label class="fld wide lin"><span>Link ή συντεταγμένες</span><textarea id="lIn" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="π.χ. 37.5123, 22.3734 ή link Google / Apple Maps"></textarea></label>
+  <div class="lst" id="lSt" aria-live="polite"></div>
+  <div class="lres" id="lRes" hidden></div>
+  <div class="lmapw"><div class="lmap" id="lMap" aria-label="Πάτα για να βάλεις το pin"></div><button type="button" class="mbtn lsat" id="lSat" aria-pressed="true"><span>Δορυφόρος</span></button><p class="lhint" id="lHint">Πάτα στον χάρτη ή σύρε το pin στο σημείο</p></div>
+  <label class="fld wide"><span>Ετικέτα στον χάρτη (προαιρετικά)</span><input id="lLab" maxlength="60" autocomplete="off" placeholder="αν μείνει κενή, γράφει το όνομα του έργου"></label>
+  <div class="lsug" id="lSug" hidden><span>Πρόταση από το link:</span><button type="button" class="tag" id="lSugB"></button></div>
+  <div class="bar lbar"><button type="submit" class="btn cr" id="lSave">Αποθήκευση</button><button type="button" class="btn" id="lCancel">Άκυρο</button><button type="button" class="ibtn" id="lDel" hidden>Αφαίρεση θέσης</button></div>
+ </form>
+</dialog>
+<div class="mtoast glass" id="mToast" role="status" hidden><span id="mToastT"></span><a class="btn cr" id="mToastA" href="#" target="_blank" rel="noopener" hidden></a><button type="button" class="lx" id="mToastX" aria-label="Κλείσιμο">×</button></div>
+<footer class="wrap foot"><p>Έκδοση v0.5 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
 
 <style id="v3">
 /* ===== v0.3 · καθαρή εμφάνιση πάνω στη φωτογραφία, κίνηση τύπου iPhone ===== */
@@ -1013,6 +1103,230 @@ body>header.wrap,header.wrap:has(>.top){position:sticky;top:10px;z-index:20}
 header.wrap>.top{position:relative;top:auto}
 #prLegGrid .kmini dl{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}
 #prLegGrid .kmini dt{overflow-wrap:anywhere}
+</style>
+<style id="map">
+/* ===== v0.5 · Χάρτης έργων ===== */
+@media(max-width:820px){.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}.tabbar a{font-size:9.6px;letter-spacing:0}.tabbar svg{width:21px;height:21px}}
+@media(max-width:380px){.tabbar a{font-size:8.8px!important}}
+@media(min-width:821px) and (max-width:1100px){.top .date{display:none}.nav{flex-wrap:nowrap}.nav a{padding:9px 12px;white-space:nowrap}}
+.mhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+#v-map .h1{font-size:clamp(36px,4.8vw,66px)}
+.msearch{position:relative;flex:0 1 440px;margin-bottom:30px}
+.msearch>svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.msearch input{width:100%;min-height:46px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:16px;font-weight:500;padding:0 18px 0 44px;transition:border-color .3s,background-color .3s}
+.msearch input:focus{outline:none;border-color:rgba(243,181,102,.55);background:rgba(255,255,255,.09)}
+.msearch input::placeholder{color:var(--mute)}
+.mres{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;list-style:none;margin:0;padding:6px;border-radius:22px;max-height:min(360px,60vh);overflow:auto;background:rgba(12,19,32,.88);box-shadow:0 24px 50px -20px rgba(0,0,0,.8);animation:mDrop .35s var(--sheet) backwards}
+@keyframes mDrop{from{opacity:0;transform:translate3d(0,-6px,0) scale(.98)}}
+.mres li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;cursor:pointer}
+.mres li[aria-selected=true],.mres li:hover{background:rgba(255,255,255,.08)}
+.mres b{display:block;font-weight:600}
+.mres small{display:block;color:var(--mute);font-size:13px}
+.mres .none{cursor:default;color:var(--mute)}
+.mres .mdot{margin-top:2px}
+.mbox>.mfil{position:absolute!important;top:16px;left:16px;z-index:5;margin:0;padding:3px;gap:2px;background:rgba(12,19,32,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 24px -14px rgba(0,0,0,.9)}
+.mfil button{flex:none;min-height:36px;padding:0 13px;font-size:13px;font-weight:600;color:#f4efe6}
+.mdot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.s-soon{--pc:#f3b566}.s-open{--pc:#ff8fa5}.s-ok{--pc:#7fdcb5}.s-done{--pc:#a4acba}.s-none{--pc:transparent}.s-pick{--pc:#f4efe6}
+.mdot{background:var(--pc)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;margin-top:16px;align-items:start}
+@media(max-width:980px){.mgrid{grid-template-columns:1fr}}
+.mbox{position:relative;border-radius:30px;padding:6px;overflow:hidden}
+.mmap{height:clamp(380px,62vh,760px);border-radius:24px;overflow:hidden;background:#1a2232;z-index:0}
+.mctl{position:absolute;top:16px;right:16px;z-index:5;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(12,19,32,.72);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);color:#f4efe6;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -14px rgba(0,0,0,.9);transition:transform .45s var(--spring),background-color .3s,color .3s}
+.mbtn svg{width:18px;height:18px;flex:none}
+.mbtn[aria-pressed=true]{background:var(--cream);color:var(--creamk);border-color:var(--cream)}
+.mbtn:active{transform:scale(.94);transition:transform .12s ease-out}
+.mbtn.busy svg{animation:mspin 1s linear infinite}
+@keyframes mspin{to{transform:rotate(360deg)}}
+@media(max-width:820px){
+ #v-map .eyebrow{display:none}
+ #v-map .h1{font-size:36px;padding-bottom:12px}
+ .mhead{display:block}
+ .msearch{margin:14px 0 0}
+ .mgrid{margin-top:12px}
+ .mctl{top:10px;right:10px}
+ .mbox>.mfil{top:10px;left:10px}
+ .mfil button{padding:0 11px;font-size:12.5px;min-height:34px}
+ .mctl .mbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .mctl .mbtn{width:44px;height:44px;padding:0;justify-content:center}
+}
+.mwait{position:absolute;inset:6px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(12,19,32,.55);color:var(--soft);font-size:14px;font-weight:600;z-index:6;transition:opacity .4s var(--ease)}
+.mwait.gone{opacity:0;pointer-events:none}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--sun);animation:mspin .9s linear infinite}
+.mwait.err .spin{display:none}
+.mwait.err{flex-direction:column;text-align:center;padding:24px}
+
+/* pins */
+.mpin{background:none;border:0}
+.mpin .pp{position:absolute;left:50%;bottom:0;width:26px;height:26px;margin-left:-13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);transform-origin:50% 50%;background:var(--pc);border:2.5px solid #0e1626;box-shadow:0 6px 14px -4px rgba(0,0,0,.7);transition:transform .45s var(--spring)}
+.mpin .pp::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#0e1626}
+.mpin{transition:filter .3s}
+.mpin.sel .pp{transform:rotate(-45deg) scale(1.28)}
+.mpin.sel{z-index:1000!important;filter:drop-shadow(0 0 10px rgba(243,181,102,.65))}
+.mpin.new .pp{animation:pinDrop .7s var(--spring) backwards}
+@keyframes pinDrop{from{transform:translate3d(0,-26px,0) rotate(-45deg) scale(.6);opacity:0}}
+.leaflet-tooltip.mlab{background:rgba(12,19,32,.84);color:#f4efe6;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font:600 12.5px/1.35 var(--font);letter-spacing:-.005em;box-shadow:0 8px 18px -10px rgba(0,0,0,.9);white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s ease}
+.leaflet-tooltip.mlab::before{display:none}
+.leaflet-tooltip.mlab.lhide,.nolab .leaflet-tooltip.mlab{opacity:0!important;pointer-events:none}
+.leaflet-tooltip.mlab.lsel{background:var(--cream);color:var(--creamk);border-color:var(--cream)}
+.mme{background:none;border:0}
+.mme i{position:absolute;inset:3px;border-radius:50%;background:#3d8bff;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.mme::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:rgba(61,139,255,.35);animation:mePulse 2s ease-out infinite}
+@keyframes mePulse{from{transform:scale(.4);opacity:1}to{transform:scale(1.5);opacity:0}}
+
+/* leaflet σε στυλ app */
+.mmap,.lmap,.dlmap{font-family:var(--font)}
+.mmap .leaflet-tile-pane,.dlmap .leaflet-tile-pane{filter:saturate(.82) brightness(.93)}
+.mmap.sat .leaflet-tile-pane,.lmap .leaflet-tile-pane,.dlmap.sat .leaflet-tile-pane{filter:none}
+.leaflet-container{background:#1a2232}
+.leaflet-control-zoom{border:0!important;border-radius:18px!important;overflow:hidden;box-shadow:0 10px 24px -14px rgba(0,0,0,.9)!important}
+.leaflet-control-zoom a{width:42px!important;height:42px!important;line-height:40px!important;background:rgba(12,19,32,.74)!important;color:#f4efe6!important;border-color:rgba(255,255,255,.1)!important;font:400 22px/40px var(--font)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.leaflet-control-attribution{background:rgba(12,19,32,.6)!important;color:rgba(244,239,230,.7)!important;font-size:10px!important;border-radius:10px 0 0 0;padding:1px 8px!important}
+.leaflet-control-attribution a{color:rgba(244,239,230,.85)!important}
+@media(max-width:820px){.mmap .leaflet-control-zoom{display:none}}
+
+/* κάρτα pin */
+.mcard{position:absolute;left:16px;right:16px;bottom:16px;z-index:7;max-width:460px;padding:16px 16px 14px;border-radius:24px;background:rgba(12,19,32,.86);box-shadow:0 26px 60px -22px rgba(0,0,0,.9);animation:cardUp .55s var(--sheet) backwards}
+.mcard.bye{animation:cardDown .3s var(--ease) forwards}
+@keyframes cardUp{from{transform:translate3d(0,40px,0) scale(.97);opacity:0}}
+@keyframes cardDown{to{transform:translate3d(0,30px,0);opacity:0}}
+.mcard .ce{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin:0 34px 6px 0}
+.mcard h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.15;padding-right:30px}
+.mcard .cp2{margin:4px 0 0;color:var(--mute);font-size:14px}
+.mcard .cm{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mcard ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.mcard ul li{font-size:14px;line-height:1.35;padding-left:14px;position:relative}
+.mcard ul li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.mcard .more{color:var(--mute);font-size:13px}
+.mcard ul li.more::before{display:none}
+.mcard .cb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mcard .cb .btn{min-height:42px;padding:6px 14px;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.mcard .lx{position:absolute;top:10px;right:10px}
+.mcard .shb span{margin-left:0}
+@media(max-width:640px){
+ .mcard{left:8px;right:8px;bottom:8px;padding:12px 12px 10px;border-radius:20px}
+ .mcard .ce{margin-bottom:4px;font-size:10.5px}
+ .mcard h3{font-size:17px}
+ .mcard .cp2{font-size:13px;margin-top:2px}
+ .mcard .cm{margin-top:8px}.mcard .chip{font-size:12px}
+ .mcard ul{margin-top:8px;gap:2px}
+ .mcard ul li{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mcard .cb{margin-top:10px;gap:6px;flex-wrap:nowrap}
+ .mcard .cb .btn{min-height:40px;padding:4px 12px;font-size:13.5px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+ .mcard .cb .gonav{flex:1 1 auto}
+ .mcard .shb{width:42px;padding:0!important;flex:none}
+ .mcard .shb svg{margin:0}
+ .mcard .shb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .mcard .lx{top:8px;right:8px;width:30px;height:30px}
+}
+.lx{width:34px;height:34px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:var(--ink);font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none;padding:0 0 2px}
+.btn svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
+.btn.gonav{display:inline-flex;align-items:center;justify-content:center}
+.mcard .btn,.dlinfo .btn,.mlist .btn,.pcw>.pnav,.lst .btn,.mtoast .btn{text-decoration:none}
+
+/* δεξιά στήλη */
+.mside{display:flex;flex-direction:column;gap:14px}
+.mpaste{padding:16px;border-radius:24px}
+.mpaste .btn{width:100%;display:flex;align-items:center;justify-content:center}
+.mpaste p{margin:10px 2px 0;color:var(--mute);font-size:13.5px;line-height:1.45}
+.mleg{list-style:none;margin:14px 0 0;padding:14px 2px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:8px 12px;font-size:13px;color:var(--soft)}
+.mleg li{display:flex;align-items:center;gap:8px}
+@media(max-width:980px){.mside{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}.mleg{grid-template-columns:1fr 1fr}}
+.mlist{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.mlist li{display:flex;align-items:center;gap:10px;padding:8px 4px 8px 8px;border-radius:16px;transition:background-color .25s}
+.mlist li:hover{background:rgba(255,255,255,.05)}
+.mlist .mn{flex:1;min-width:0;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;text-decoration:none}
+.mlist .mn b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlist .mn small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlist .km{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;color:var(--sun);white-space:nowrap}
+.mlist .btn{min-height:38px;padding:4px 12px;font-size:13px;flex:none}
+@media(max-width:640px){.mlist .gonav{width:42px;padding:0}.mlist .gonav svg{margin:0}.mlist .gonav span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.mhelp{margin-top:16px}
+.mhelp summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:10px}
+.mhelp summary::-webkit-details-marker{display:none}
+.mhelp summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:auto;transition:transform .4s var(--sheet)}
+.mhelp[open]:not(.closing) summary::after{transform:rotate(225deg)}
+.mhb{color:var(--soft);font-size:14.5px;line-height:1.55;max-width:74ch}
+.mhb ol{padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.mhb code{font-size:12.5px;background:rgba(255,255,255,.08);border-radius:8px;padding:1px 6px;overflow-wrap:anywhere}
+
+/* σελίδα έργου: θέση */
+.dloc{margin-top:14px;padding:6px;border-radius:28px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px;align-items:stretch}
+.dloc.nopos{grid-template-columns:1fr;padding:16px 18px}
+.dlmap{min-height:200px;border-radius:22px;overflow:hidden;background:#1a2232;cursor:pointer;position:relative}
+.dlinfo{padding:12px 12px 12px 14px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.dlinfo .k{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.dlinfo .v{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.dlinfo .c{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.dlinfo .cb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dlinfo .cb .btn{min-height:42px;padding:6px 14px;font-size:14px}
+.dloc.nopos .dlinfo{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0}
+@media(max-width:700px){.dloc{grid-template-columns:1fr}.dlmap{min-height:170px}}
+.pcw{position:relative;display:grid}
+.pcw>.pc{height:100%}
+.pcw.hasnav>.pc h3{padding-right:112px}
+.pcw>.pnav{position:absolute;top:12px;right:12px;min-height:38px;padding:4px 12px 4px 10px;font-size:13px;z-index:1}
+.pcw>.pnav svg{width:16px;height:16px;margin-right:5px}
+.pnloc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pnloc .chip{font-variant-numeric:tabular-nums}
+
+/* φύλλο θέσης */
+.ldlg{padding:0;border:0;background:transparent;color:var(--ink);max-width:none;max-height:none;width:100%;height:100%;margin:0;inset:0;overflow:hidden}
+.ldlg::backdrop{background:rgba(4,8,16,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeIn .35s ease backwards}
+.ldlg.closing::backdrop{animation:fadeOut .3s ease forwards}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+.lsheet{position:absolute;left:50%;top:50%;width:min(560px,calc(100% - 32px));max-height:calc(100% - 40px);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translate(-50%,-50%);border-radius:30px;padding:20px;background:rgba(14,21,35,.9);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);border:1px solid var(--edge);box-shadow:0 40px 90px -30px rgba(0,0,0,.9);display:flex;flex-direction:column;gap:12px;animation:dlgIn .5s var(--sheet) backwards}
+.ldlg.closing .lsheet{animation:dlgOut .28s var(--ease) forwards}
+@keyframes dlgIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}}
+@keyframes dlgOut{to{opacity:0;transform:translate(-50%,-48%) scale(.97)}}
+.lgrab{display:none}
+@media(max-width:640px){
+ .lsheet{left:0;right:0;top:auto;bottom:0;width:auto;transform:none;border-radius:28px 28px 0 0;max-height:calc(100% - 24px - env(safe-area-inset-top,0px));padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));border-bottom:0;animation:sheetUp .55s var(--sheet) backwards}
+ .ldlg.closing .lsheet{animation:sheetDown .3s var(--ease) forwards}
+ .lgrab{display:block;width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.28);margin:0 auto 2px;flex:none}
+}
+@keyframes sheetUp{from{transform:translate3d(0,100%,0)}}
+@keyframes sheetDown{to{transform:translate3d(0,100%,0)}}
+.lhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lhead .eyebrow{margin:0 0 4px}
+.lhead h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.ldlg .seg{margin-top:0}
+.lfields{margin-top:10px}
+.lbtns{display:flex;gap:8px}
+.lbtns .btn{flex:1;display:flex;align-items:center;justify-content:center}
+.lin textarea{font-size:16px!important;min-height:48px!important;font-weight:500}
+.lst{font-size:14px;line-height:1.45;color:var(--soft);min-height:1.45em;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lst:empty{display:none}
+.lst .ok{color:var(--mint);font-weight:600}
+.lst .warn{color:var(--amber)}
+.lst .bad{color:var(--rose)}
+.lst .btn,.lres .btn{min-height:36px;padding:4px 12px;font-size:13px}
+.lres{display:flex;flex-direction:column;gap:6px}
+.lres button{display:block;width:100%;text-align:start;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:8px 12px;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.lres button small{display:block;color:var(--mute);font-size:12px}
+.lmapw{position:relative;border-radius:22px;overflow:hidden;flex:none}
+.lmap{height:clamp(200px,34vh,320px);background:#1a2232}
+.lsat{position:absolute;top:10px;right:10px;z-index:5;min-height:36px;font-size:12.5px;padding:0 12px}
+.lhint{position:absolute;left:10px;bottom:10px;z-index:5;margin:0;font-size:12px;font-weight:600;color:#f4efe6;background:rgba(12,19,32,.72);border-radius:999px;padding:4px 10px;pointer-events:none;transition:opacity .3s}
+.lhint.gone{opacity:0}
+.lwarn{margin:0;font-size:13.5px;line-height:1.45;color:var(--amber);background:rgba(255,207,122,.08);border:1px solid rgba(255,207,122,.25);border-radius:16px;padding:10px 12px}
+.lbar{margin-top:2px}
+.lsug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:-4px}
+.lsug .tag{min-height:32px;padding:2px 12px;font-size:13px;font-weight:600}
+.lres button[aria-pressed=true]{border-color:rgba(243,181,102,.6);background:rgba(243,181,102,.1)}
+.lst .spin{display:inline-block;vertical-align:-3px;margin-right:6px}
+.lbar .ibtn{margin-left:auto}
+
+/* ειδοποίηση κάτω */
+.mtoast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:22px;background:rgba(12,19,32,.92);box-shadow:0 20px 50px -18px rgba(0,0,0,.9);width:max-content;max-width:min(560px,calc(100vw - 24px));line-height:1.35;font-size:14px;font-weight:600;animation:toastIn .5s var(--spring) backwards}
+.mtoast .btn{min-height:36px;padding:4px 14px;font-size:13px;text-decoration:none;white-space:nowrap}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,20px) scale(.95)}}
+@media(max-width:820px){.mtoast{bottom:auto;top:calc(84px + env(safe-area-inset-top,0px));animation-name:toastDn}}
+@keyframes toastDn{from{opacity:0;transform:translate(-50%,-16px) scale(.95)}}
+@media (prefers-reduced-motion:reduce){.mcard,.lsheet,.mtoast,.mres,.mpin .pp,.mme::before{animation:none!important}}
 </style>
 <script>
 {
@@ -2985,8 +3299,66 @@ const isoDay=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
 const todayIso=()=>isoDay(new Date());
 const dayOf=iso=>{const d=new Date(iso);return isNaN(d)?'':isoDay(d)};
 const dshort=s=>{const d=ldate(s);if(!d)return '';const y=d.getFullYear()!==new Date().getFullYear();return d.toLocaleDateString('el-GR',{weekday:'short',day:'numeric',month:'short',...(y?{year:'numeric'}:{})})};
+/* ---------- θέσεις: ανάγνωση συντεταγμένων από links και κείμενο ---------- */
+function geoOk(a,b){return typeof a==='number'&&typeof b==='number'&&Number.isFinite(a)&&Number.isFinite(b)&&a>=-90&&a<=90&&b>=-180&&b<=180&&!(a===0&&b===0)}
+function geoR6(x){return Math.round(x*1e6)/1e6}
+function geoDec(s){let t=String(s||'');for(let i=0;i<3;i++){try{const d=decodeURIComponent(t.replace(/\+/g,' '));if(d===t)break;t=d}catch(e){break}}return t}
+function geoDms(t){
+ const re=/(\d{1,3})\s*°\s*(\d{1,2})\s*['′’]\s*(\d{1,2}(?:[.,]\d+)?)\s*(?:["″”]|'')?\s*([NSΒΝ])[\s,;]*(\d{1,3})\s*°\s*(\d{1,2})\s*['′’]\s*(\d{1,2}(?:[.,]\d+)?)\s*(?:["″”]|'')?\s*([EWΑΔ])/i;
+ const m=re.exec(t);if(!m)return null;
+ const f=(d,mi,s)=>+d+ +mi/60+parseFloat(String(s).replace(',','.'))/3600;
+ let a=f(m[1],m[2],m[3]),b=f(m[5],m[6],m[7]);
+ if(/[SΝ]/i.test(m[4]))a=-a;if(/[WΔ]/i.test(m[8]))b=-b;
+ return geoOk(a,b)?[a,b]:null;
+}
+function geoParse(input){
+ const raw=String(input||'').trim();if(!raw)return null;
+ const t=geoDec(raw);
+ const out={lat:null,lng:null,name:'',how:'',short:false};
+ const set=(a,b,how)=>{a=typeof a==='number'?a:parseFloat(a);b=typeof b==='number'?b:parseFloat(b);if(out.lat==null&&geoOk(a,b)){out.lat=geoR6(a);out.lng=geoR6(b);out.how=how}};
+ const N='(-?\\d{1,3}(?:\\.\\d+)?)';
+ // 1. Google: το pin του μέρους (!3d…!4d…)
+ let m=new RegExp('!3d'+N+'!4d'+N).exec(t);if(m)set(m[1],m[2],'google-pin');
+ // 2. παράμετροι: προορισμός και αναζήτηση πρώτα, μετά κέντρο χάρτη
+ for(const k of ['destination','daddr','coordinate','q','query','ll','sll','center','cbll','viewpoint','saddr']){
+  if(out.lat!=null)break;
+  m=new RegExp('[?&#]'+k+'=(?:loc:)?\\s*'+N+'\\s*,\\s*'+N,'i').exec(t);if(m)set(m[1],m[2],'param-'+k);
+ }
+ // 3. Google: /search/37.5,+22.3 ή /place/37.5,22.3 ή /dir/…/37.5,22.3
+ if(out.lat==null){m=new RegExp('/(?:search|place|dir(?:/[^/]*)?)/'+N+'\\s*,\\s*'+N).exec(t);if(m)set(m[1],m[2],'google-path')}
+ // 4. Google: @lat,lng (κέντρο της προβολής)
+ if(out.lat==null){m=new RegExp('@'+N+','+N).exec(t);if(m)set(m[1],m[2],'google-at')}
+ // 5. geo: URI
+ if(out.lat==null){m=new RegExp('geo:'+N+','+N,'i').exec(t);if(m)set(m[1],m[2],'geo')}
+ // 6. μοίρες-λεπτά-δεύτερα
+ if(out.lat==null){const d=geoDms(t);if(d)set(d[0],d[1],'dms')}
+ // 7. σκέτες συντεταγμένες, και με ελληνική υποδιαστολή «37,5123 22,3734»
+ if(out.lat==null){
+  const c=t.replace(/\s+/g,' ');
+  m=/(?:^|[\s(\[:])(-?\d{1,2}\.\d{2,})\s*[,; ]\s*(-?\d{1,3}\.\d{2,})(?=$|[\s)\]])/.exec(c);
+  if(m)set(m[1],m[2],'text');
+  if(out.lat==null){m=/^\(?\s*(-?\d{1,2}(?:\.\d+)?)\s*[,;]\s*(-?\d{1,3}(?:\.\d+)?)\s*\)?$/.exec(c);if(m)set(m[1],m[2],'text')}
+  if(out.lat==null){m=/(?:^|\s)(-?\d{1,2},\d{3,})\s*[; ]\s*(-?\d{1,3},\d{3,})(?=$|\s)/.exec(c);if(m)set(m[1].replace(',','.'),m[2].replace(',','.'),'text-el')}
+  if(out.lat==null){m=/(-?\d{1,2}\.\d+)\s*°?\s*([NSΒΝ])[\s,]+(-?\d{1,3}\.\d+)\s*°?\s*([EWΑΔ])/i.exec(c);if(m)set((/[SΝ]/i.test(m[2])?-1:1)*m[1],(/[WΔ]/i.test(m[4])?-1:1)*m[3],'text-hemi')}
+ }
+ // όνομα: /place/ΟΝΟΜΑ/ της Google, name= ή q= (όταν δεν είναι συντεταγμένες)
+ const isCoord=s=>/^\s*-?\d{1,3}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?\s*$/.test(s)||/\d+\s*°/.test(s);
+ m=/\/maps\/place\/([^/?#@]+)/.exec(t);
+ if(m&&!isCoord(m[1]))out.name=m[1];
+ if(!out.name){for(const k of ['name','q','query','destination','daddr']){m=new RegExp('[?&]'+k+'=([^&#]+)','i').exec(t);if(m&&!isCoord(m[1])&&!/^loc:/i.test(m[1])){out.name=m[1];break}}}
+ if(!out.name&&raw.includes('\n')){const f=raw.split('\n')[0].trim();if(f&&!/^https?:/i.test(f)&&!isCoord(f)&&f.length<=80)out.name=f}
+ out.name=out.name.replace(/\s+/g,' ').trim().slice(0,120);
+ out.short=/(?:^|\/\/)(?:maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs|maps\.apple\/p\/)/i.test(raw)&&out.lat==null;
+ if(out.lat==null&&!out.name&&!out.short){
+  // ελεύθερο κείμενο (π.χ. διεύθυνση) χωρίς link: προτείνεται αναζήτηση
+  if(!/^https?:\/\//i.test(raw)&&/[A-Za-zΑ-Ωα-ωά-ώ]{3,}/.test(raw))return{lat:null,lng:null,name:'',text:raw.slice(0,160),how:'',short:false};
+  return out.short?out:null;
+ }
+ return out;
+}
+function geoLabelFrom(name){return String(name||'').split(',')[0].trim().slice(0,60)}
 const vStr=(v,n)=>typeof v==='string'?v.slice(0,n):'';
-function cleanP(v){return{name:vStr(v.name,120)||'Χωρίς όνομα',place:vStr(v.place,120),desc:vStr(v.desc,240),next:/^\d{4}-\d{2}-\d{2}$/.test(v.next||'')?v.next:'',status:v.status==='done'?'done':'active',created:vStr(v.created,40)}}
+function cleanP(v){const o={name:vStr(v.name,120)||'Χωρίς όνομα',place:vStr(v.place,120),desc:vStr(v.desc,240),next:/^\d{4}-\d{2}-\d{2}$/.test(v.next||'')?v.next:'',status:v.status==='done'?'done':'active',created:vStr(v.created,40)};const n=x=>x===''||x==null||typeof x==='boolean'||Array.isArray(x)?NaN:Number(x),la=n(v.lat),ln=n(v.lng);if(geoOk(la,ln)){o.lat=geoR6(la);o.lng=geoR6(ln)}const lb=vStr(v.label,60).trim();if(lb)o.label=lb;return o}
 function cleanI(v){const k=['todo','order','note'].includes(v.kind)?v.kind:'note';return{kind:k,erg:vStr(v.erg,40),text:vStr(v.text,600),qty:vStr(String(v.qty??''),12),unit:vStr(v.unit,12),st:vStr(v.st,8),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due||'')?v.due:'',created:vStr(v.created,40),closed:vStr(v.closed,40)}}
 
 function ePut(col,id,data){
@@ -2995,6 +3367,486 @@ function ePut(col,id,data){
  eSave();
  if(E.mode!=='local'){E.out.push({col,id,data:data||null});eOutSave();eFlush()}
  eRenderAll();
+}
+/* ---------- χάρτης έργων ---------- */
+const MAPK='wg.map.v1';
+const MP=Object.assign({f:'active',sat:false},store.get(MAPK,{}));
+const MS={map:null,base:null,sat:null,mk:new Map(),me:null,meAcc:null,meLL:null,sel:null,lib:null,focusId:null,addText:null,ri:-1,hits:[],pend:null,det:{map:null,mk:null,key:''}};
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=()=>navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const LEAF=['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/'];
+const LEAF_SRI={js:'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=',css:'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='};
+const ST_TXT={soon:'Επίσκεψη σύντομα',open:'Ανοιχτές εκκρεμότητες',ok:'Χωρίς εκκρεμότητες',done:'Ολοκληρωμένο'};
+const ST_PRIO={soon:1,open:2,ok:3,done:4};
+const ICON_SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M7 11H6a2 2 0 00-2 2v6a2 2 0 002 2h12a2 2 0 002-2v-6a2 2 0 00-2-2h-1"/></svg>';
+const ICON_NAV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 11.5L20 4l-7.5 16-1.8-6.7z" stroke-linejoin="round"/></svg>';
+function hasLL(p){return !!p&&geoOk(p.lat,p.lng)}
+function withLoc(p,lat,lng,label){const o={...p};delete o.lat;delete o.lng;delete o.label;if(lat!=null&&geoOk(lat,lng)){o.lat=geoR6(lat);o.lng=geoR6(lng)}if(label)o.label=String(label).slice(0,60);return o}
+function navWeb(lat,lng){return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`}
+function navA(p,cls){return `<a class="${cls} gonav" href="${navWeb(p.lat,p.lng)}" target="_blank" rel="noopener" data-gonav="${p.lat},${p.lng}">${ICON_NAV}<span>Πλοήγηση</span></a>`}
+function mapSave(){store.set(MAPK,{f:MP.f,sat:MP.sat})}
+function mapTodos(){const T={};for(const [id,v] of Object.entries(E.I))if(v.kind==='todo'&&v.st!=='done'&&v.erg)(T[v.erg]=T[v.erg]||[]).push({id,...v});return T}
+function mapState(p,id,T){if(p.status==='done')return 'done';const d=daysTo(p.next);if(d===0||d===1)return 'soon';return (T[id]||[]).length?'open':'ok'}
+function mapKm(a,b){const R=6371,r=Math.PI/180,dLa=(b.lat-a.lat)*r,dLo=(b.lng-a.lng)*r;const x=Math.sin(dLa/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(x)))}
+function fmtKm(km){if(km<1)return Math.round(km*100)*10+' m';return km.toLocaleString('el-GR',{maximumFractionDigits:km<10?1:0})+' km'}
+const mNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
+
+/* βιβλιοθήκη χάρτη: φορτώνει μόνο όταν χρειαστεί */
+function mapLib(){
+ if(window.L&&window.L.map)return Promise.resolve(window.L);
+ if(MS.lib)return MS.lib;
+ MS.lib=new Promise((ok,no)=>{
+  let i=0;
+  const next=()=>{
+   if(i>=LEAF.length){MS.lib=null;no(new Error('leaflet'));return}
+   const base=LEAF[i++];
+   const css=document.createElement('link');css.rel='stylesheet';css.href=base+'leaflet.css';css.integrity=LEAF_SRI.css;css.crossOrigin='anonymous';
+   const js=document.createElement('script');js.src=base+'leaflet.js';js.integrity=LEAF_SRI.js;js.crossOrigin='anonymous';js.async=true;
+   const fail=()=>{clearTimeout(t);js.onload=js.onerror=null;js.remove();css.remove();next()};
+   const t=setTimeout(fail,15000);
+   js.onload=()=>{clearTimeout(t);if(window.L&&window.L.map)ok(window.L);else fail()};
+   js.onerror=fail;
+   document.head.append(css,js);
+  };
+  next();
+ });
+ return MS.lib;
+}
+function mapMake(el,opt){
+ const m=L.map(el,Object.assign({zoomControl:false,worldCopyJump:true,maxZoom:19,minZoom:3,zoomSnap:.5,wheelPxPerZoomLevel:90},opt||{}));
+ m.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+ return m;
+}
+function tileOSM(){return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'})}
+function tileSat(){return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Δορυφόρος © Esri, Maxar, Earthstar Geographics'})}
+function pinIcon(st,extra,delay){return L.divIcon({className:'mpin s-'+st+(extra?' '+extra:''),html:`<i class="pp"${delay?` style="animation-delay:${delay}ms"`:''}></i>`,iconSize:[28,36],iconAnchor:[14,34],tooltipAnchor:[0,-34]})}
+
+/* μικρό μήνυμα στο κάτω μέρος, με προαιρετικό κουμπί-link */
+function toast(t,href,lab){
+ toast.at=Date.now();
+ const el=$('mToast');$('mToastT').textContent=t;const a=$('mToastA');
+ if(href){a.href=href;a.textContent=lab||'Άνοιγμα';a.hidden=false}else a.hidden=true;
+ el.hidden=true;void el.offsetWidth;el.hidden=false;
+ clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},href?9000:3800);
+}
+
+/* πλοήγηση: πάντα Google Maps, στο iPhone κατευθείαν το app */
+function goNav(lat,lng){
+ const web=navWeb(lat,lng);
+ if(!IOS){window.open(web,'_blank','noopener');return}
+ let gone=false;const mark=()=>{gone=true};
+ const off=()=>{document.removeEventListener('visibilitychange',mark);removeEventListener('pagehide',mark);removeEventListener('blur',mark)};
+ document.addEventListener('visibilitychange',mark);addEventListener('pagehide',mark);addEventListener('blur',mark);
+ location.href=`comgooglemaps://?daddr=${lat},${lng}&directionsmode=driving`;
+ setTimeout(()=>{off();if(gone||document.hidden)return;
+  if(STANDALONE())location.href=web;
+  else toast('Δεν άνοιξε το app του Google Maps;',web,'Στο web');
+ },1600);
+}
+async function mapShare(id){
+ const p=E.P[id];if(!hasLL(p))return;
+ const url=`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+ const text=[p.name,p.place].filter(Boolean).join(' · ');
+ if(navigator.share){try{await navigator.share({title:p.label||p.name,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+'\n'+url);toast('Αντιγράφηκε το link της θέσης.')}catch(e){toast('Η θέση στο Google Maps:',url,'Άνοιγμα')}
+}
+
+/* ο μεγάλος χάρτης */
+function mapCreate(){
+ const m=MS.map=mapMake($('mMap'),{zoomControl:true});
+ m.zoomControl.setPosition('bottomright');
+ MS.base=tileOSM();MS.sat=tileSat();
+ (MP.sat?MS.sat:MS.base).addTo(m);
+ mapLayerUI();
+ m.setView([37.45,22.35],8);
+ m.on('click',()=>mapDeselect());
+ m.on('zoomend moveend resize',mapDeclutter);
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(MS.map&&!$('v-map').hidden)MS.map.invalidateSize()}).observe($('mMap'));
+}
+function mapSize(){
+ const el=$('mMap');if($('v-map').hidden)return;
+ const mob=innerWidth<=820,top=el.getBoundingClientRect().top+scrollY;
+ const h=Math.round(Math.max(mob?320:420,Math.min(mob?innerHeight*.82:980,innerHeight-top-(mob?100:30))));
+ if(el.style.height!==h+'px'){el.style.height=h+'px';if(MS.map)MS.map.invalidateSize()}
+}
+function mapInView(){
+ if(innerWidth>820)return;
+ const r=$('mMap').parentElement.getBoundingClientRect(),bot=innerHeight-92;
+ if(r.bottom>bot)scrollBy({top:Math.min(r.bottom-bot,r.top-78),behavior:mRM()?'auto':'smooth'});
+}
+function mapLayerUI(){$('mLayer').setAttribute('aria-pressed',MP.sat);$('mMap').classList.toggle('sat',MP.sat)}
+async function mapShow(){
+ const w=$('mWait');
+ if(MS.addText!=null){const t=MS.addText;MS.addText=null;setTimeout(()=>locOpen({mode:'add',text:t,auto:true}),260)}
+ mapNoList();mapNearList();
+ try{await mapLib()}catch(e){w.classList.remove('gone');w.classList.add('err');$('mWaitT').innerHTML='Ο χάρτης δεν φόρτωσε· θέλει σύνδεση στο internet.<br><button class="btn" type="button" id="mRetry" style="margin-top:12px">Ξανά</button>';return}
+ w.classList.remove('err');
+ mapSize();
+ const first=!MS.map;if(first)mapCreate();
+ requestAnimationFrame(()=>{
+  if($('v-map').hidden)return;
+  MS.map.invalidateSize();
+  mapRefresh(false,first);
+  const f=MS.focusId;MS.focusId=null;
+  if(f&&E.P[f]&&hasLL(E.P[f]))mapSelect(f,true,true);else mapFit(false);
+  w.classList.add('gone');
+ });
+}
+function mapProjects(){return eProjects(MP.f==='all'?null:MP.f)}
+function mapRefresh(fit,first){
+ mapNoList();mapNearList();
+ if(!MS.map)return;
+ const T=mapTodos(),want=new Set();let k=0;
+ for(const p of mapProjects()){
+  if(!hasLL(p))continue;want.add(p.id);
+  const st=mapState(p,p.id,T),lab=esc(p.label||p.name);
+  let m=MS.mk.get(p.id);
+  if(!m){
+   m=L.marker([p.lat,p.lng],{icon:pinIcon(st,(MS.sel===p.id?'sel ':'')+(mRM()?'':'new'),first?Math.min(700,40*k++):0),title:p.name,alt:p.name,riseOnHover:true,zIndexOffset:MS.sel===p.id?90000:(5-ST_PRIO[st])*10000});
+   m._pid=p.id;m._st=st;m._lab=lab;
+   m.on('click',()=>mapSelect(m._pid,false));
+   m.bindTooltip(lab,{permanent:true,direction:'top',className:'mlab',interactive:true,opacity:1});
+   m.on('tooltipopen',ev=>{const el=ev.tooltip.getElement();if(el&&!el._w){el._w=1;L.DomEvent.on(el,'click',e2=>{L.DomEvent.stop(e2);mapSelect(m._pid,false)})}});
+   m.addTo(MS.map);MS.mk.set(p.id,m);
+  }else{
+   const ll=m.getLatLng();if(ll.lat!==p.lat||ll.lng!==p.lng)m.setLatLng([p.lat,p.lng]);
+   if(m._st!==st){m._st=st;m.setIcon(pinIcon(st,MS.sel===p.id?'sel':''));if(MS.sel!==p.id)m.setZIndexOffset((5-ST_PRIO[st])*10000)}
+   if(m._lab!==lab){m._lab=lab;m.setTooltipContent(lab)}
+  }
+ }
+ for(const [id,m] of MS.mk)if(!want.has(id)){m.remove();MS.mk.delete(id)}
+ if(MS.sel){if(MS.mk.has(MS.sel))mapCard(MS.sel);else mapDeselect()}
+ if(fit)mapFit(true);
+ setTimeout(mapDeclutter,0);
+}
+function mapFit(anim){
+ if(!MS.map)return;
+ const pts=[...MS.mk.values()].map(m=>m.getLatLng());
+ if(!pts.length){MS.map.setView([37.45,22.35],8,{animate:anim});return}
+ if(pts.length===1){MS.map.setView(pts[0],14,{animate:anim});return}
+ MS.map.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[34,74],paddingBottomRight:[70,34],maxZoom:15,animate:anim});
+}
+// οι ετικέτες κρύβονται όταν ο χάρτης είναι μακριά ή όταν πέφτουν η μία πάνω στην άλλη
+function mapDeclutter(){
+ const m=MS.map;if(!m)return;
+ const box=m.getContainer(),far=m.getZoom()<8;box.classList.toggle('nolab',far);
+ const items=[];
+ for(const [id,mk] of MS.mk){const t=mk.getTooltip(),el=t&&t.getElement();if(!el)continue;el.classList.remove('lhide');el.classList.toggle('lsel',id===MS.sel);items.push({el,pr:id===MS.sel?0:ST_PRIO[mk._st]||5})}
+ if(far)return;
+ items.sort((a,b)=>a.pr-b.pr);
+ const kept=[];
+ for(const it of items){
+  const r=it.el.getBoundingClientRect();if(!r.width)continue;
+  if(kept.some(k=>r.left<k.right+4&&r.right>k.left-4&&r.top<k.bottom+2&&r.bottom>k.top-2)){it.el.classList.add('lhide');continue}
+  kept.push(r);
+ }
+}
+function mapSelect(id,fly,instant){
+ const p=E.P[id];if(!hasLL(p)||!MS.map)return;
+ if(!MS.mk.has(id)){MP.f='all';mapSave();mapFilUI();mapRefresh(false)}
+ const prev=MS.sel&&MS.mk.get(MS.sel);if(prev){if(prev._icon)prev._icon.classList.remove('sel');prev.setZIndexOffset((5-ST_PRIO[prev._st])*10000)}
+ MS.sel=id;const m=MS.mk.get(id);if(m){if(m._icon)m._icon.classList.add('sel');m.setZIndexOffset(90000)}
+ mapCard(id);mapInView();
+ const map=MS.map,z=fly?Math.max(map.getZoom(),15):map.getZoom();
+ const H=map.getSize().y,cardTop=H-($('mCard').offsetHeight||0)-12,want=Math.max(118,Math.min(H/2,(58+cardTop)/2+34));
+ const pt=map.project([p.lat,p.lng],z).add([0,H/2-want]);
+ const tgt=map.unproject(pt,z);
+ if(instant||mRM())map.setView(tgt,z,{animate:false});
+ else if(fly)map.flyTo(tgt,z,{duration:.9});
+ else map.panTo(tgt,{animate:true,duration:.5});
+ setTimeout(mapDeclutter,0);
+}
+function mapDeselect(){
+ const c=$('mCard');
+ const prev=MS.sel&&MS.mk.get(MS.sel);if(prev){if(prev._icon)prev._icon.classList.remove('sel');prev.setZIndexOffset((5-ST_PRIO[prev._st])*10000)}
+ MS.sel=null;
+ if(!c.hidden){if(mRM())c.hidden=true;else{c.classList.add('bye');clearTimeout(c._t);c._t=setTimeout(()=>{c.hidden=true;c.classList.remove('bye')},280)}}
+ mapDeclutter();
+}
+function mapCard(id){
+ const p=E.P[id],c=$('mCard');if(!p)return;
+ const T=mapTodos(),st=mapState(p,id,T),todo=(T[id]||[]).sort(todoSort),n=todo.length,d=daysTo(p.next);
+ const km=MS.meLL?mapKm(MS.meLL,p):null;
+ const stTxt=st==='soon'?(d===0?'Επίσκεψη σήμερα':'Επίσκεψη αύριο'):ST_TXT[st];
+ c.innerHTML=`<p class="ce"><i class="mdot s-${st}"></i>${stTxt}</p><h3>${esc(p.name)}</h3>${p.place?`<p class="cp2">${esc(p.place)}</p>`:''}<div class="cm">${p.next?`<span class="chip${d!=null&&d<=1?' wait':''}">Επόμενη επίσκεψη ${esc(dshort(p.next))}</span>`:'<span class="chip">Χωρίς ορισμένη επίσκεψη</span>'}<span class="chip${n?' wait':''}">${n?n+' '+(n===1?'εκκρεμότητα':'εκκρεμότητες'):'Καμία εκκρεμότητα'}</span>${km!=null?`<span class="chip">${fmtKm(km)} από εσένα</span>`:''}</div>${n?`<ul>${todo.slice(0,3).map(v=>`<li>${esc(v.text)}</li>`).join('')}${n>3?`<li class="more">και ${n-3} ακόμη</li>`:''}</ul>`:''}<div class="cb">${navA(p,'btn cr')}<a class="btn" href="#e-${esc(id)}">Άνοιγμα έργου</a><button class="btn shb" type="button" data-share="${esc(id)}" aria-label="Κοινοποίηση θέσης">${ICON_SHARE}<span>Κοινοποίηση θέσης</span></button></div><button class="lx" type="button" data-mclose aria-label="Κλείσιμο κάρτας">×</button>`;
+ if(c.hidden||c.classList.contains('bye')){clearTimeout(c._t);c.classList.remove('bye');c.hidden=false}
+}
+function mapFilUI(){for(const b of $('mFil').querySelectorAll('button'))b.setAttribute('aria-checked',b.dataset.f===MP.f)}
+function mapNoList(){
+ const T=mapTodos(),no=mapProjects().filter(p=>!hasLL(p)).sort((a,b)=>String(a.name).localeCompare(String(b.name),'el'));
+ $('mNoW').hidden=!no.length;$('mNoN').textContent=no.length;
+ $('mNo').innerHTML=no.map(p=>`<li><i class="mdot s-${mapState(p,p.id,T)}"></i><a class="mn" href="#e-${esc(p.id)}"><b>${esc(p.name)}</b>${p.place?`<small>${esc(p.place)}</small>`:''}</a><button class="btn" type="button" data-mset="${esc(p.id)}">Βάλε θέση</button></li>`).join('');
+}
+function mapNear(){if(!MS.meLL)return [];return mapProjects().filter(hasLL).map(p=>({p,km:mapKm(MS.meLL,p)})).sort((a,b)=>a.km-b.km)}
+function mapNearList(){
+ const w=$('mNearW');if(!MS.meLL){w.hidden=true;return}
+ const T=mapTodos(),L8=mapNear().slice(0,8);
+ w.hidden=false;$('mNearA').textContent='σε ευθεία · ±'+Math.round(MS.meLL.acc)+' m';
+ $('mNear').innerHTML=L8.length?L8.map(({p,km})=>`<li><i class="mdot s-${mapState(p,p.id,T)}"></i><button class="mn" type="button" data-mfocus="${esc(p.id)}"><b>${esc(p.name)}</b>${p.place?`<small>${esc(p.place)}</small>`:''}</button><span class="km">${fmtKm(km)}</span>${navA(p,'btn')}</li>`).join(''):'<li class="empty">Κανένα έργο με θέση σε αυτό το φίλτρο.</li>';
+}
+function mapLocate(btn,cb){
+ if(!navigator.geolocation){cb(null,'Η συσκευή δεν δίνει θέση.');return}
+ btn.classList.add('busy');btn.disabled=true;
+ navigator.geolocation.getCurrentPosition(pos=>{btn.classList.remove('busy');btn.disabled=false;cb({lat:pos.coords.latitude,lng:pos.coords.longitude,acc:pos.coords.accuracy||0})},
+  err=>{btn.classList.remove('busy');btn.disabled=false;
+   cb(null,err&&err.code===1?'Δεν δόθηκε άδεια για τη θέση. Στο iPhone: Ρυθμίσεις → Απόρρητο και ασφάλεια → Υπηρεσίες τοποθεσίας → Ιστότοποι Safari → «Κατά τη χρήση».':err&&err.code===3?'Η θέση άργησε πολύ. Δοκίμασε ξανά, ιδανικά σε ανοιχτό χώρο.':'Δεν βρέθηκε θέση. Είναι ανοιχτές οι Υπηρεσίες τοποθεσίας;')},
+  {enableHighAccuracy:true,timeout:20000,maximumAge:15000});
+}
+function mapMe(){
+ mapLocate($('mMe'),(me,err)=>{
+  if(!me){flash('mMsg',err);return}
+  MS.meLL=me;const ll=[me.lat,me.lng];
+  if(MS.map){
+   if(!MS.me){MS.me=L.marker(ll,{icon:L.divIcon({className:'mme',html:'<i></i>',iconSize:[22,22],iconAnchor:[11,11]}),interactive:false,keyboard:false,zIndexOffset:-500}).addTo(MS.map);MS.meAcc=L.circle(ll,{radius:me.acc,color:'#3d8bff',weight:1,opacity:.5,fillColor:'#3d8bff',fillOpacity:.1,interactive:false}).addTo(MS.map)}
+   else{MS.me.setLatLng(ll);MS.meAcc.setLatLng(ll).setRadius(me.acc)}
+   const near=mapNear().slice(0,3).filter(x=>x.km<120);
+   if(near.length)MS.map.flyToBounds(L.latLngBounds([ll,...near.map(x=>[x.p.lat,x.p.lng])]),{paddingTopLeft:[34,74],paddingBottomRight:[70,34],maxZoom:15,duration:mRM()?0:.9});
+   else MS.map.flyTo(ll,Math.max(MS.map.getZoom(),12),{duration:mRM()?0:.9});
+  }
+  mapNearList();if(MS.sel)mapCard(MS.sel);
+  const n=mapNear()[0];flash('mMsg',n?`Πιο κοντά: ${n.p.name}, ${fmtKm(n.km)} σε ευθεία.`:'Η θέση σου φαίνεται στον χάρτη.');
+ });
+}
+function mapFocus(id){
+ if(!$('v-map').hidden&&MS.map){mapRefresh(false);mapSelect(id,true);$('mMap').scrollIntoView({block:'nearest',behavior:mRM()?'auto':'smooth'});return}
+ MS.focusId=id;location.hash='#map';
+}
+/* αναζήτηση */
+function mapSearch(){
+ const q=mNorm($('mQ').value).trim(),box=$('mRes');
+ if(!q){box.hidden=true;$('mQ').setAttribute('aria-expanded','false');MS.hits=[];return}
+ const w=q.split(/\s+/),T=mapTodos();
+ MS.hits=Object.entries(E.P).map(([id,p])=>({id,p,h:mNorm([p.name,p.label,p.place,p.desc].join(' '))})).filter(x=>w.every(t=>x.h.includes(t)))
+  .sort((a,b)=>(a.p.status==='done')-(b.p.status==='done')||(mNorm(a.p.name).startsWith(w[0])?0:1)-(mNorm(b.p.name).startsWith(w[0])?0:1)||String(a.p.name).localeCompare(String(b.p.name),'el')).slice(0,8);
+ if(MS.ri>=MS.hits.length)MS.ri=MS.hits.length-1;
+ box.innerHTML=MS.hits.length?MS.hits.map((x,i)=>`<li role="option" id="mr${i}" data-pick="${esc(x.id)}" aria-selected="${i===MS.ri}"><i class="mdot s-${hasLL(x.p)?mapState(x.p,x.id,T):'none'}"></i><span><b>${esc(x.p.name)}</b><small>${esc([x.p.place,hasLL(x.p)?'':'χωρίς θέση· πάτα για να βάλεις',x.p.status==='done'?'ολοκληρωμένο':''].filter(Boolean).join(' · ')||' ')}</small></span></li>`).join(''):'<li class="none">Δεν βρέθηκε έργο.</li>';
+ box.hidden=false;$('mQ').setAttribute('aria-expanded','true');
+ if(MS.ri>=0)$('mQ').setAttribute('aria-activedescendant','mr'+MS.ri);else $('mQ').removeAttribute('aria-activedescendant');
+}
+function mapPick(id){
+ $('mRes').hidden=true;$('mQ').setAttribute('aria-expanded','false');$('mQ').value='';MS.ri=-1;$('mQ').blur();
+ const p=E.P[id];if(!p)return;
+ if(hasLL(p))mapSelect(id,true);else locOpen({mode:'set',id});
+}
+
+/* ---------- φύλλο «Θέση»: GPS, επικόλληση link, επιλογή στον χάρτη ---------- */
+const LD={mode:'set',id:null,lat:null,lng:null,acc:null,how:'',sug:'',q:'',gq:0,map:null,mk:null,base:null,sat:null,satOn:true,pt:0};
+const HOW_TXT={'google-pin':'από το pin του Google Maps','google-at':'από το κέντρο της προβολής του link· έλεγξε το pin','google-path':'από το link','text':'από τις συντεταγμένες','text-el':'από τις συντεταγμένες','text-hemi':'από τις συντεταγμένες','dms':'από μοίρες-λεπτά-δεύτερα','geo':'από το link','map':'από τον χάρτη','drag':'μετακινήθηκε με το χέρι','search':'κατά προσέγγιση από αναζήτηση· σύρε το pin στο σωστό σημείο'};
+function locOpen(o){
+ const d=$('locDlg');const p=o.id?E.P[o.id]:null;
+ if(o.mode==='set'&&!p)return;
+ Object.assign(LD,{mode:o.mode,id:o.id||null,lat:null,lng:null,acc:null,how:'',sug:''});
+ $('lEy').textContent=o.mode==='add'?'Νέα τοποθεσία':o.mode==='form'?'Νέο έργο':'Θέση έργου';
+ $('lT').textContent=o.mode==='set'?p.name:o.mode==='form'?($('pnName').value.trim()||'Θέση για το νέο έργο'):'Πού πάει αυτή η θέση;';
+ $('lAdd').hidden=o.mode!=='add';
+ if(o.mode==='add'){$('lName').value='';$('lPlace').value='';locMode('new');locErgFill(true)}
+ $('lLab').value=o.mode==='set'?(p.label||''):o.mode==='form'?$('pnLabel').value.trim():'';
+ $('lSug').hidden=true;
+ const st=o.mode==='set'&&hasLL(p)?{lat:p.lat,lng:p.lng}:o.mode==='form'&&MS.pend?MS.pend:null;
+ $('lDel').hidden=!(o.mode==='set'&&hasLL(p)||o.mode==='form'&&MS.pend);
+ $('lIn').value=o.text||'';$('lSt').innerHTML='';$('lRes').hidden=true;$('lRes').innerHTML='';
+ const warn=$('lWarn');let wt='';
+ if(o.mode==='add'&&E.mode==='local')wt=IOS&&!STANDALONE()?'Εδώ (Safari) δεν έχει μπει το κλειδί GitHub, άρα ό,τι αποθηκεύσεις μένει μόνο σε αυτό το παράθυρο. Το link είναι ήδη στο πρόχειρο: άνοιξε το Work Guide από την αρχική οθόνη → Χάρτης → «Επικόλληση τοποθεσίας». Ή βάλε μία φορά το κλειδί και εδώ (Έργα → Συγχρονισμός με GitHub).':'Ο συγχρονισμός δεν είναι ενεργός εδώ: ό,τι αποθηκεύσεις μένει μόνο σε αυτή τη συσκευή.';
+ warn.textContent=wt;warn.hidden=!wt;
+ d.classList.remove('closing');
+ if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
+ $('lForm').scrollTop=0;
+ if(st)locSet(st.lat,st.lng,'',null,true);
+ locMapInit(st);
+ if(o.text)locParse(true);
+ else if(o.mode!=='set'||!st)setTimeout(()=>{if(o.empty){$('lIn').focus();locStatus('<span>Κράτα πατημένο το πεδίο → «Επικόλληση», ή πάτα «Είμαι εδώ», ή διάλεξε σημείο στον χάρτη.</span>')}},350);
+}
+function dlgShut(d){if(typeof d.close==='function')d.close();else d.removeAttribute('open')}
+function locClose(){
+ const d=$('locDlg');if(!d.open)return;
+ if(mRM()){dlgShut(d);return}
+ d.classList.add('closing');clearTimeout(d._t);d._t=setTimeout(()=>{d.classList.remove('closing');dlgShut(d)},280);
+}
+function locMode(m){for(const b of $('lMode').querySelectorAll('button'))b.setAttribute('aria-checked',b.dataset.m===m);$('lNewF').hidden=m!=='new';$('lOldF').hidden=m!=='old'}
+function locErgFill(reset){
+ const sel=$('lErg'),cur=reset?'':sel.value;
+ const td=todayIso();
+ const ps=Object.entries(E.P).map(([id,p])=>({id,...p})).sort((a,b)=>(a.status==='done')-(b.status==='done')||((a.next===td?0:1)-(b.next===td?0:1))||lastAct(b.id).localeCompare(lastAct(a.id)));
+ sel.innerHTML=ps.length?ps.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${hasLL(p)?' · έχει ήδη θέση':''}${p.status==='done'?' · ολοκληρωμένο':''}</option>`).join(''):'<option value="">Δεν υπάρχει έργο ακόμη</option>';
+ if(cur&&[...sel.options].some(o=>o.value===cur))sel.value=cur;
+}
+function locStatus(h){$('lSt').innerHTML=h}
+function locSet(lat,lng,how,zoom,quiet,acc){
+ LD.lat=geoR6(lat);LD.lng=geoR6(lng);LD.how=how;LD.acc=acc||null;
+ if(LD.map){
+  if(!LD.mk){LD.mk=L.marker([LD.lat,LD.lng],{icon:pinIcon('pick'),draggable:true,autoPan:true,keyboard:false}).addTo(LD.map);LD.mk.on('dragend',()=>{const ll=LD.mk.getLatLng();locSet(ll.lat,ll.lng,'drag',null)})}
+  else LD.mk.setLatLng([LD.lat,LD.lng]);
+  if(zoom)LD.map.setView([LD.lat,LD.lng],zoom,{animate:!mRM()});
+  else if(!LD.map.getBounds().pad(-.1).contains([LD.lat,LD.lng]))LD.map.panTo([LD.lat,LD.lng]);
+  $('lHint').classList.add('gone');
+ }
+ if(quiet){locStatus(`<span class="ok">Τωρινή θέση: ${LD.lat.toFixed(6)}, ${LD.lng.toFixed(6)}</span>`);return}
+ const h=how==='gps'?`GPS, ακρίβεια ±${Math.round(acc||0)} m${acc>60?' · χαμηλή, διόρθωσε σέρνοντας το pin':''}`:(HOW_TXT[how]||(how.startsWith('param')?'από το link':''));
+ locStatus(`<span class="ok">✓ ${LD.lat.toFixed(6)}, ${LD.lng.toFixed(6)}</span>${h?`<span>· ${esc(h)}</span>`:''}`);
+}
+function locMapInit(st){
+ mapLib().then(()=>{
+  if(!LD.map){
+   LD.map=mapMake($('lMap'),{zoomControl:false});
+   LD.base=tileOSM();LD.sat=tileSat();(LD.satOn?LD.sat:LD.base).addTo(LD.map);
+   LD.map.on('click',e=>{locSet(e.latlng.lat,e.latlng.lng,'map',LD.map.getZoom()<13?16:null)});
+  }
+  if(LD.mk&&LD.lat==null){LD.mk.remove();LD.mk=null}
+  $('lHint').classList.toggle('gone',LD.lat!=null);
+  if(LD.lat!=null)locSet(LD.lat,LD.lng,LD.how,17,!LD.how,LD.acc);
+  else{const pts=[...Object.values(E.P)].filter(hasLL);if(pts.length)LD.map.fitBounds(L.latLngBounds(pts.map(p=>[p.lat,p.lng])),{padding:[30,30],maxZoom:12,animate:false});else LD.map.setView([37.45,22.35],8,{animate:false})}
+  const fix=()=>{if($('locDlg').open)LD.map.invalidateSize()};setTimeout(fix,60);setTimeout(fix,560);
+ }).catch(()=>{$('lHint').textContent='Ο χάρτης δεν φόρτωσε (χωρίς internet). Μπορείς να βάλεις συντεταγμένες ή «Είμαι εδώ».';$('lHint').classList.remove('gone')});
+}
+function locSuggest(name){
+ const n=String(name||'').trim();if(!n||/^(dropped pin|pinned location|καρφίτσα|σημειωμένη τοποθεσία|my location|η τοποθεσία μου)$/i.test(n))return;
+ const lab=geoLabelFrom(n);LD.sug=lab;
+ if(LD.mode==='add'&&!$('lName').value.trim())$('lName').value=n.split(',')[0].trim().slice(0,120);
+ if(LD.mode==='add'&&!$('lPlace').value.trim()){const pl=n.split(',').slice(1).map(s=>s.replace(/\b\d{3}\s?\d{2}\b/g,'').trim()).filter(Boolean)[0];if(pl)$('lPlace').value=pl.slice(0,120)}
+ if(lab&&$('lLab').value.trim()!==lab){$('lSugB').textContent=lab;$('lSug').hidden=false}
+}
+function locParse(auto){
+ const t=$('lIn').value.trim();$('lRes').hidden=true;
+ if(!t){locStatus('');return}
+ const r=geoParse(t);
+ if(r&&r.lat!=null){locSet(r.lat,r.lng,r.how,17);if(r.name)locSuggest(r.name);return}
+ if(r&&r.short){const u=(t.match(/https?:\/\/\S+/)||[t])[0];locStatus(`<span class="warn">Σύντομο link: ο browser δεν μπορεί να το ανοίξει για να δει τις συντεταγμένες. Χρησιμοποίησε τη Συντόμευση «Στο Work Guide», ή στο Google Maps κράτα πατημένο το σημείο και αντίγραψε τις συντεταγμένες.</span><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Άνοιγμα link</a>`);return}
+ if(r&&r.name){locSuggest(r.name);locStatus(`<span class="warn">Το link δεν έχει συντεταγμένες, μόνο το όνομα «${esc(r.name)}».</span><button class="btn" type="button" data-lgeo>Αναζήτηση στον χάρτη</button>`);LD.q=r.name;if(auto)locGeocode(r.name);return}
+ if(r&&r.text){LD.q=r.text;locStatus(`<span>Μοιάζει με διεύθυνση ή όνομα.</span><button class="btn" type="button" data-lgeo>Αναζήτηση στον χάρτη</button>`);if(auto)locGeocode(r.text);return}
+ locStatus('<span class="bad">Δεν βρίσκω συντεταγμένες εδώ. Δεκτά: «37.5123, 22.3734», links Google ή Apple Maps.</span>');
+}
+// αναζήτηση ονόματος ή διεύθυνσης (OpenStreetMap), μόνο όταν το ζητήσεις
+async function locGeocode(q){
+ const box=$('lRes'),my=++LD.gq;box.hidden=false;box.innerHTML='<p class="lst"><span class="spin" aria-hidden="true"></span>Αναζήτηση…</p>';
+ const parts=String(q).split(',').map(s=>s.trim()).filter(Boolean);
+ const tries=[...new Set([q,parts.slice(1).join(', '),String(q).replace(/\b\d{3}\s?\d{2}\b/g,' ').replace(/\s+/g,' ').trim()].filter(s=>s&&s.length>2))];
+ for(let i=0;i<tries.length;i++){
+  if(i)await new Promise(r=>setTimeout(r,1100));
+  if(LD.gq!==my)return;
+  let j=null;
+  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=gr&accept-language=el&q='+encodeURIComponent(tries[i]));if(!r.ok)throw 0;j=await r.json()}
+  catch(e){if(LD.gq===my)box.innerHTML='<p class="lst"><span class="bad">Η αναζήτηση δεν δούλεψε (θέλει internet). Βάλε το pin με το χέρι.</span></p>';return}
+  if(LD.gq!==my)return;
+  if(Array.isArray(j)&&j.length){
+   box.innerHTML=`<p class="lst"><span>Αποτελέσματα για «${esc(tries[i])}»${i?' (χωρίς το όνομα του μαγαζιού)':''}: διάλεξε το σωστό.</span></p>`+j.map(x=>{const nm=String(x.display_name||'').split(','),a=nm.shift();return `<button type="button" data-ll="${+x.lat},${+x.lon}"><b>${esc(a)}</b><small>${esc(nm.slice(0,3).join(',').trim())}</small></button>`}).join('');
+   if(j.length===1)locSet(+j[0].lat,+j[0].lon,'search',16);
+   return;
+  }
+ }
+ box.innerHTML='<p class="lst"><span class="warn">Δεν βρέθηκε. Βάλε το pin με το χέρι στον χάρτη.</span></p>';
+}
+async function locPaste(){
+ let t='';try{if(navigator.clipboard&&navigator.clipboard.readText)t=await navigator.clipboard.readText()}catch(e){t=''}
+ if(t&&t.trim()){$('lIn').value=t.trim().slice(0,2000);locParse(true)}
+ else{$('lIn').focus();locStatus('<span>Δεν διαβάστηκε το πρόχειρο. Κράτα πατημένο το πεδίο → «Επικόλληση».</span>')}
+}
+function locSave(){
+ if(LD.lat==null){locStatus('<span class="bad">Δεν έχει μπει θέση ακόμη: «Είμαι εδώ», link ή πάτημα στον χάρτη.</span>');return}
+ const label=$('lLab').value.trim().slice(0,60);
+ if(LD.mode==='set'){const p=E.P[LD.id];if(!p){locClose();return}ePut('erga',LD.id,withLoc(p,LD.lat,LD.lng,label));locClose();toast('Η θέση αποθηκεύτηκε.');return}
+ if(LD.mode==='form'){MS.pend={lat:LD.lat,lng:LD.lng};$('pnLabel').value=label;pnLocUI();locClose();return}
+ const neu=$('lMode').querySelector('[aria-checked=true]').dataset.m==='new';
+ let id;
+ if(neu){
+  const name=$('lName').value.trim();if(!name){$('lName').focus();locStatus('<span class="bad">Γράψε όνομα για το νέο έργο.</span>');return}
+  id=eId();ePut('erga',id,withLoc({name:name.slice(0,120),place:$('lPlace').value.trim().slice(0,120),desc:'',next:'',status:'active',created:new Date().toISOString()},LD.lat,LD.lng,label));
+  toast(`Νέο έργο «${name.slice(0,40)}» στον χάρτη.`);
+ }else{
+  id=$('lErg').value;const p=E.P[id];if(!p){locStatus('<span class="bad">Διάλεξε έργο.</span>');return}
+  ePut('erga',id,withLoc(p,LD.lat,LD.lng,label||p.label||''));toast(`Η θέση μπήκε στο «${p.name.slice(0,40)}».`);
+ }
+ locClose();mapFocus(id);
+}
+function pnLocUI(){
+ const has=!!MS.pend;$('pnLocC').hidden=!has;$('pnLocX').hidden=!has;
+ if(has)$('pnLocC').textContent=`${MS.pend.lat.toFixed(5)}, ${MS.pend.lng.toFixed(5)}`;
+ $('pnLocB').lastChild.textContent=has?'Αλλαγή θέσης':'Θέση στον χάρτη';
+}
+/* σελίδα έργου: μικρός χάρτης, Πλοήγηση, Αλλαγή θέσης */
+function mapDet(){
+ const box=$('dLoc'),id=E.sel;
+ if(!id||id==='gen'||!E.P[id]){box.hidden=true;return}
+ const p=E.P[id],has=hasLL(p);box.hidden=false;box.classList.toggle('nopos',!has);$('dLocMap').hidden=!has;
+ const key=has?`${id}|${p.lat},${p.lng}|${p.label||''}|${p.name}|${p.status}`:`${id}|none`;
+ if(box._k!==key){
+  box._k=key;
+  $('dLocInfo').innerHTML=has?`<span class="k">Θέση στον χάρτη</span><span class="v">${esc(p.label||p.name)}</span><span class="c">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</span><div class="cb">${navA(p,'btn cr')}<button class="btn" type="button" data-mset="${esc(id)}">Αλλαγή θέσης</button><button class="btn" type="button" data-share="${esc(id)}">Κοινοποίηση</button></div>`
+   :`<div><span class="k">Θέση στον χάρτη</span><p class="c" style="margin:6px 0 0">Δεν έχει μπει θέση. Με θέση, το έργο φαίνεται στον Χάρτη και έχει κουμπί Πλοήγηση.</p></div><button class="btn cr" type="button" data-mset="${esc(id)}">Βάλε θέση</button>`;
+ }
+ if(!has)return;
+ mapLib().then(()=>{
+  const D=MS.det;
+  if(!D.map){D.map=mapMake($('dLocMap'),{dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,zoomControl:false});tileSat().addTo(D.map);$('dLocMap').classList.add('sat')}
+  const T=mapTodos(),st=mapState(p,id,T),ll=[p.lat,p.lng],k2=`${id}|${p.lat},${p.lng}|${st}`;
+  D.map.invalidateSize();
+  if(D.key!==k2){D.key=k2;D.map.setView(ll,17,{animate:false});if(D.mk)D.mk.remove();D.mk=L.marker(ll,{icon:pinIcon(st),interactive:false,keyboard:false}).addTo(D.map)}
+  setTimeout(()=>{if(D.map&&!$('dLoc').hidden){D.map.invalidateSize();D.map.setView(ll,17,{animate:false})}},650);
+ }).catch(()=>{});
+}
+function mapDlgData(){if($('locDlg').open&&LD.mode==='add')locErgFill(false)}
+function mapAddHash(h){
+ const i=h.indexOf('u=');let t=i>=0?h.slice(i+2):'';
+ try{t=decodeURIComponent(t)}catch(e){}
+ try{history.replaceState(null,'',location.pathname+location.search+'#map')}catch(e){}
+ MS.addText=t;
+}
+function mapEvents(){
+ if(/github\.io$/.test(location.hostname))$('mHelpU').textContent=location.origin+location.pathname+'#map-add?u=';
+ mapFilUI();
+ addEventListener('resize',()=>{clearTimeout(MS.rz);MS.rz=setTimeout(mapSize,150)});
+ addEventListener('hashchange',()=>{if(Date.now()-(toast.at||0)>1500)$('mToast').hidden=true});
+ $('mFil').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b||b.dataset.f===MP.f)return;MP.f=b.dataset.f;mapSave();mapFilUI();mapRefresh(true)});
+ $('mLayer').addEventListener('click',()=>{MP.sat=!MP.sat;mapSave();if(MS.map){if(MP.sat){MS.base.remove();MS.sat.addTo(MS.map)}else{MS.sat.remove();MS.base.addTo(MS.map)}}mapLayerUI()});
+ $('mFit').addEventListener('click',()=>{mapDeselect();mapFit(true)});
+ $('mMe').addEventListener('click',mapMe);
+ $('mPaste').addEventListener('click',async()=>{let t='';try{if(navigator.clipboard&&navigator.clipboard.readText)t=await navigator.clipboard.readText()}catch(e){t=''}locOpen({mode:'add',text:(t||'').trim().slice(0,2000),auto:true,empty:!t})});
+ $('mQ').addEventListener('input',()=>{MS.ri=-1;mapSearch()});
+ $('mQ').addEventListener('focus',()=>{if($('mQ').value)mapSearch()});
+ $('mQ').addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!MS.hits.length)return;e.preventDefault();MS.ri=(MS.ri+(e.key==='ArrowDown'?1:-1)+MS.hits.length)%MS.hits.length;mapSearch()}
+  else if(e.key==='Enter'){e.preventDefault();const x=MS.hits[MS.ri>=0?MS.ri:0];if(x)mapPick(x.id)}
+  else if(e.key==='Escape'){$('mQ').value='';mapSearch();$('mQ').blur()}
+ });
+ $('mRes').addEventListener('click',e=>{const li=e.target.closest('[data-pick]');if(li)mapPick(li.dataset.pick)});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.msearch'))$('mRes').hidden=true});
+ $('mMap').parentElement.addEventListener('click',e=>{if(e.target.closest('[data-mclose]'))mapDeselect();if(e.target.closest('#mRetry')){MS.lib=null;$('mWaitT').textContent='Φορτώνει ο χάρτης…';$('mWait').classList.remove('err');mapShow()}});
+ $('dLocMap').addEventListener('click',()=>{if(E.sel)mapFocus(E.sel)});
+ // κουμπιά σε κάρτες, λίστες και σελίδα έργου
+ document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-gonav]');
+  if(g){if(IOS){e.preventDefault();e.stopPropagation();const [a,b]=g.dataset.gonav.split(',').map(Number);if(geoOk(a,b))goNav(a,b)}return}
+  const s=e.target.closest('[data-share]');if(s){e.preventDefault();mapShare(s.dataset.share);return}
+  const m=e.target.closest('[data-mset]');if(m){e.preventDefault();locOpen({mode:'set',id:m.dataset.mset});return}
+  const f=e.target.closest('[data-mfocus]');if(f){e.preventDefault();mapFocus(f.dataset.mfocus);return}
+ },true);
+ // φύλλο θέσης
+ const dlg=$('locDlg');
+ dlg.addEventListener('cancel',e=>{e.preventDefault();locClose()});
+ dlg.addEventListener('click',e=>{if(e.target===dlg)locClose()});
+ $('lX').addEventListener('click',locClose);$('lCancel').addEventListener('click',locClose);
+ $('lForm').addEventListener('submit',e=>{e.preventDefault();locSave()});
+ $('lMode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)locMode(b.dataset.m)});
+ $('lGps').addEventListener('click',()=>mapLocate($('lGps'),(me,err)=>{if(!me){locStatus(`<span class="bad">${esc(err)}</span>`);return}locSet(me.lat,me.lng,'gps',18,false,me.acc)}));
+ $('lPaste').addEventListener('click',locPaste);
+ $('lIn').addEventListener('input',()=>{clearTimeout(LD.pt);LD.pt=setTimeout(()=>locParse(false),350)});
+ $('lIn').addEventListener('paste',()=>{clearTimeout(LD.pt);LD.pt=setTimeout(()=>locParse(true),30)});
+ $('lSat').addEventListener('click',()=>{LD.satOn=!LD.satOn;$('lSat').setAttribute('aria-pressed',LD.satOn);if(LD.map){if(LD.satOn){LD.base.remove();LD.sat.addTo(LD.map)}else{LD.sat.remove();LD.base.addTo(LD.map)}}});
+ $('lSugB').addEventListener('click',()=>{$('lLab').value=LD.sug;$('lSug').hidden=true});
+ $('lDel').addEventListener('click',()=>{
+  if(LD.mode==='form'){MS.pend=null;pnLocUI();locClose();return}
+  const p=E.P[LD.id];if(!p)return;eArm($('lDel'),()=>{ePut('erga',LD.id,withLoc(p,null,null,p.label||''));locClose();toast('Η θέση αφαιρέθηκε.')});
+ });
+ $('lSt').addEventListener('click',e=>{if(e.target.closest('[data-lgeo]'))locGeocode(LD.q||$('lIn').value.trim())});
+ $('lRes').addEventListener('click',e=>{const b=e.target.closest('[data-ll]');if(!b)return;const [a,c]=b.dataset.ll.split(',').map(Number);locSet(a,c,'search',17);for(const x of $('lRes').querySelectorAll('[data-ll]'))x.setAttribute('aria-pressed',x===b)});
+ // σύρσιμο προς τα κάτω για κλείσιμο (κινητό)
+ const sh=$('lForm');let y0=null,dy=0;
+ sh.addEventListener('touchstart',e=>{if(!e.target.closest('.lgrab,.lhead')||innerWidth>640){y0=null;return}y0=e.touches[0].clientY;dy=0;sh.style.transition='none'},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform=`translate3d(0,${dy}px,0)`},{passive:true});
+ sh.addEventListener('touchend',()=>{if(y0==null)return;y0=null;sh.style.transition='transform .35s cubic-bezier(.32,.72,0,1)';if(dy>110){sh.style.transform='translate3d(0,100%,0)';setTimeout(()=>{dlgShut($('locDlg'));sh.style.transform='';sh.style.transition=''},300)}else{sh.style.transform='';setTimeout(()=>{sh.style.transition=''},360)}});
+ // νέο έργο: θέση από τη φόρμα
+ $('pnLocB').addEventListener('click',()=>locOpen({mode:'form'}));
+ $('pnLocX').addEventListener('click',()=>{MS.pend=null;pnLocUI()});
+ $('mToastX').addEventListener('click',()=>{$('mToast').hidden=true});
 }
 /* ---------- έργα: συγχρονισμός μέσω GitHub (ιδιωτικό repo) ---------- */
 /* Ένα αρχείο data.json στο ιδιωτικό repo: {v,updated,P,I}. Οι αλλαγές μπαίνουν στην ουρά
@@ -3188,6 +4040,8 @@ function eRenderAll(){
  if(!$('v-home').hidden)renderHome();
  if(!$('v-erga').hidden){if(E.sel)eRenderDet();else eRenderList()}
  eFillErgSelect();
+ if(!$('v-map').hidden)mapRefresh(false);
+ mapDlgData();
 }
 function eFillErgSelect(){
  const sel=$('qErg');if(!sel||document.activeElement===sel)return;
@@ -3201,7 +4055,7 @@ function eRenderList(){
  const act=eProjects('active').sort((a,b)=>{const na=a.next||'9999',nb=b.next||'9999';return na!==nb?na.localeCompare(nb):lastAct(b.id).localeCompare(lastAct(a.id))});
  const done=eProjects('done').sort((a,b)=>lastAct(b.id).localeCompare(lastAct(a.id)));
  const card=p=>{const its=eItems(v=>v.erg===p.id);const t=its.filter(v=>v.kind==='todo'&&v.st!=='done').length,n=its.filter(v=>v.kind==='note').length;
-  return `<a class="glass pc" href="#e-${esc(p.id)}"><h3>${esc(p.name)}</h3>${p.place||p.desc?`<p>${esc([p.place,p.desc].filter(Boolean).join(' · '))}</p>`:''}<div class="cnt">${p.next?`<span class="chip${daysTo(p.next)!=null&&daysTo(p.next)<=1?' wait':''}">Επόμενη επίσκεψη ${esc(dshort(p.next))}</span>`:''}<span class="chip${t?' wait':''}">${t} ${t===1?'εκκρεμότητα':'εκκρεμότητες'}</span>${n?`<span class="chip">${n} ${n===1?'σημείωση':'σημειώσεις'}</span>`:''}</div></a>`};
+  return `<div class="pcw${hasLL(p)?' hasnav':''}"><a class="glass pc" href="#e-${esc(p.id)}"><h3>${esc(p.name)}</h3>${p.place||p.desc?`<p>${esc([p.place,p.desc].filter(Boolean).join(' · '))}</p>`:''}<div class="cnt">${p.next?`<span class="chip${daysTo(p.next)!=null&&daysTo(p.next)<=1?' wait':''}">Επόμενη επίσκεψη ${esc(dshort(p.next))}</span>`:''}<span class="chip${t?' wait':''}">${t} ${t===1?'εκκρεμότητα':'εκκρεμότητες'}</span>${n?`<span class="chip">${n} ${n===1?'σημείωση':'σημειώσεις'}</span>`:''}</div></a>${hasLL(p)?navA(p,'btn pnav'):''}</div>`};
  const gen=eItems(v=>!v.erg&&v.kind!=='order'&&(v.kind!=='todo'||v.st!=='done'));
  $('pList').innerHTML=act.length||gen.length?act.map(card).join('')+(gen.length?`<a class="glass pc" href="#e-gen"><h3>Γενικά</h3><p>Ό,τι δεν ανήκει σε έργο</p><div class="cnt"><span class="chip">${gen.length} ${gen.length===1?'καταχώριση':'καταχωρίσεις'}</span></div></a>`:''):'<p class="empty">Δεν υπάρχει έργο ακόμη. Πάτα «Νέο έργο» για το πρώτο.</p>';
  $('pDoneW').hidden=!done.length;$('pDoneN').textContent=done.length;
@@ -3216,6 +4070,7 @@ function eRenderList(){
  $('oCopy').disabled=!list.length;
 }
 function eRenderDet(){
+ mapDet();
  const id=E.sel,gen=id==='gen',p=gen?{name:'Γενικά',place:'',desc:'Ό,τι δεν ανήκει σε έργο',status:'active',next:''}:E.P[id];
  if(!p){$('dHead').innerHTML='<p class="empty">Το έργο δεν βρέθηκε. Ίσως σβήστηκε από άλλη συσκευή.</p>';['dTodo','dNote','dTodoDone'].forEach(x=>$(x).innerHTML='');return}
  const erg=gen?'':id;
@@ -3224,7 +4079,7 @@ function eRenderDet(){
  const tdone=its.filter(v=>v.kind==='todo'&&v.st==='done').sort((a,b)=>String(b.closed).localeCompare(String(a.closed)));
  const notes=its.filter(v=>v.kind==='note').sort((a,b)=>String(b.created).localeCompare(String(a.created)));
  if(!$('dHead').contains(document.activeElement)&&!E.edit){
-  $('dHead').innerHTML=`<p class="eyebrow">${gen?'Χωρίς έργο':p.status==='done'?'Ολοκληρωμένο έργο':'Έργο σε εξέλιξη'}</p><h1 class="h1">${esc(p.name)}</h1>${p.place||p.desc?`<p class="lead">${esc([p.place,p.desc].filter(Boolean).join(' · '))}</p>`:''}<div class="dmeta">${gen?'':`<label class="dnext"><span>Επόμενη επίσκεψη</span><input type="date" id="dNext" value="${esc(p.next||'')}"></label>`}<button class="btn" type="button" id="dCopy">Αντιγραφή αναφοράς</button>${gen?'':`<button class="btn" type="button" id="dEditB">Επεξεργασία</button><button class="btn" type="button" id="dDone">${p.status==='done'?'Επαναφορά σε εξέλιξη':'Ολοκλήρωση έργου'}</button><button class="ibtn" type="button" data-delp="${esc(id)}">Διαγραφή έργου</button>`}</div>`;
+  $('dHead').innerHTML=`<p class="eyebrow">${gen?'Χωρίς έργο':p.status==='done'?'Ολοκληρωμένο έργο':'Έργο σε εξέλιξη'}</p><h1 class="h1">${esc(p.name)}</h1>${p.place||p.desc?`<p class="lead">${esc([p.place,p.desc].filter(Boolean).join(' · '))}</p>`:''}<div class="dmeta">${!gen&&hasLL(p)?navA(p,'btn cr'):''}${gen?'':`<label class="dnext"><span>Επόμενη επίσκεψη</span><input type="date" id="dNext" value="${esc(p.next||'')}"></label>`}<button class="btn" type="button" id="dCopy">Αντιγραφή αναφοράς</button>${gen?'':`<button class="btn" type="button" id="dEditB">Επεξεργασία</button><button class="btn" type="button" id="dDone">${p.status==='done'?'Επαναφορά σε εξέλιξη':'Ολοκλήρωση έργου'}</button><button class="ibtn" type="button" data-delp="${esc(id)}">Διαγραφή έργου</button>`}</div>`;
  }
  $('dTodoN').textContent=todo.length?String(todo.length):'';
  $('dTodo').innerHTML=todo.length?todo.map(v=>liTodo(v,false)).join(''):'<li class="empty">Καμία εκκρεμότητα.</li>';
@@ -3329,25 +4184,25 @@ $('hOrdCopy').addEventListener('click',()=>copyOut(orderText(eItems(v=>v.kind===
 $('hAllA').addEventListener('click',()=>{aOpen(true);window.scrollTo({top:0,behavior:'smooth'})});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-qk]');if(!a)return;if(a.dataset.qk==='order'){setTimeout(()=>{const i=$('oTxtIn');if(i){i.scrollIntoView({block:'center'});i.focus()}},60)}else eSetKind(a.dataset.qk)});
 $('pNewBtn').addEventListener('click',()=>{const f=$('pNew');f.hidden=!f.hidden;$('pNewBtn').setAttribute('aria-expanded',!f.hidden);if(!f.hidden)$('pnName').focus()});
-$('pnCancel').addEventListener('click',()=>{$('pNew').hidden=true;$('pNewBtn').setAttribute('aria-expanded','false')});
+$('pnCancel').addEventListener('click',()=>{MS.pend=null;pnLocUI();$('pNew').reset();$('pNew').hidden=true;$('pNewBtn').setAttribute('aria-expanded','false')});
 $('pNew').addEventListener('submit',e=>{
  e.preventDefault();const name=$('pnName').value.trim();if(!name){$('pnName').focus();return}
  const id=eId();
- ePut('erga',id,{name:name.slice(0,120),place:$('pnPlace').value.trim().slice(0,120),desc:$('pnDesc').value.trim().slice(0,240),next:$('pnNext').value||'',status:'active',created:new Date().toISOString()});
- $('pNew').reset();$('pNew').hidden=true;$('pNewBtn').setAttribute('aria-expanded','false');
+ ePut('erga',id,withLoc({name:name.slice(0,120),place:$('pnPlace').value.trim().slice(0,120),desc:$('pnDesc').value.trim().slice(0,240),next:$('pnNext').value||'',status:'active',created:new Date().toISOString()},MS.pend?MS.pend.lat:null,MS.pend?MS.pend.lng:null,$('pnLabel').value.trim()));
+ $('pNew').reset();MS.pend=null;pnLocUI();$('pNew').hidden=true;$('pNewBtn').setAttribute('aria-expanded','false');
  E.lastErg=id;location.hash='#e-'+id;
 });
 $('eDetV').addEventListener('click',e=>{
  const t=e.target,id=E.sel,p=E.P[id];
  if(t.id==='dCopy'){copyOut(eReport(),'dTxt','dMsg');return}
  if(!p)return;
- if(t.id==='dEditB'){E.edit=true;$('deName').value=p.name;$('dePlace').value=p.place||'';$('deDesc').value=p.desc||'';$('dEdit').hidden=false;$('deName').focus();return}
+ if(t.id==='dEditB'){E.edit=true;$('deName').value=p.name;$('dePlace').value=p.place||'';$('deDesc').value=p.desc||'';$('deLabel').value=p.label||'';$('dEdit').hidden=false;$('deName').focus();return}
  if(t.id==='dDone'){ePut('erga',id,{...p,status:p.status==='done'?'active':'done'});flash('dMsg',p.status==='done'?'Το έργο ξαναμπήκε στα σε εξέλιξη.':'Το έργο μπήκε στα ολοκληρωμένα.');return}
  const dp=t.closest('[data-delp]');
  if(dp){eArm(dp,()=>{for(const [iid,v] of Object.entries(E.I))if(v.erg===id&&v.kind!=='order')ePut('items',iid,null);ePut('erga',id,null);location.hash='#erga'})}
 });
 $('eDetV').addEventListener('change',e=>{if(e.target.id!=='dNext')return;const p=E.P[E.sel];if(p)ePut('erga',E.sel,{...p,next:e.target.value||''})});
-$('dEdit').addEventListener('submit',e=>{e.preventDefault();const p=E.P[E.sel];const name=$('deName').value.trim();if(!p||!name)return;E.edit=false;$('dEdit').hidden=true;ePut('erga',E.sel,{...p,name:name.slice(0,120),place:$('dePlace').value.trim().slice(0,120),desc:$('deDesc').value.trim().slice(0,240)})});
+$('dEdit').addEventListener('submit',e=>{e.preventDefault();const p=E.P[E.sel];const name=$('deName').value.trim();if(!p||!name)return;E.edit=false;$('dEdit').hidden=true;ePut('erga',E.sel,withLoc({...p,name:name.slice(0,120),place:$('dePlace').value.trim().slice(0,120),desc:$('deDesc').value.trim().slice(0,240)},hasLL(p)?p.lat:null,hasLL(p)?p.lng:null,$('deLabel').value.trim()))});
 $('deCancel').addEventListener('click',()=>{E.edit=false;$('dEdit').hidden=true;eRenderDet()});
 
 /* ---------- ρυθμίσεις συγχρονισμού ---------- */
@@ -3499,6 +4354,8 @@ function mInit(){
  mPill($('qKind'),'[aria-checked=true]');
  mPill(document.querySelector('.ktabs'),'[aria-selected=true]');
  mPill($('prTabs'),'[aria-selected=true]');
+ mPill($('mFil'),'[aria-checked=true]');
+ mPill($('lMode'),'[aria-checked=true]');
  const top=document.querySelector('.top');let raf=0;
  addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;top.classList.toggle('scrolled',scrollY>8)})},{passive:true});
  mEnter(document.querySelector('.view:not([hidden])'));
@@ -3506,11 +4363,12 @@ function mInit(){
 }
 
 /* ---------- router ---------- */
-const VIEWS=['home','erga','fakelos','calc','cables','prot','notes','docs'];
+const VIEWS=['home','erga','map','fakelos','calc','cables','prot','notes','docs'];
 const GROUP={fakelos:'meleti',calc:'meleti',cables:'meleti',prot:'meleti'};
 function route(){
  let h=location.hash.slice(1),note=null;
  if(h.startsWith('n-')){note=h.slice(2);h='notes'}
+ if(h.startsWith('map-add')){mapAddHash(h);h='map'}
  E.sel=null;
  if(h.startsWith('e-')){try{E.sel=decodeURIComponent(h.slice(2))}catch(e){E.sel=h.slice(2)}h='erga'}
  if(!VIEWS.includes(h))h='home';
@@ -3522,6 +4380,7 @@ function route(){
  if(h==='erga'){E.edit=false;$('dEdit').hidden=true;$('dTxt').hidden=true;$('eListV').hidden=!!E.sel;$('eDetV').hidden=!E.sel;eQuickPlace();if(E.sel)eRenderDet();else eRenderList()}
  if(h==='home')renderHome();
  if(h==='docs')renderReqs();
+ if(h==='map')mapShow();
  if(note){const d=$('note-'+note);if(d){d.hidden=false;d.open=true;setTimeout(()=>d.scrollIntoView({block:'start',behavior:'smooth'}),30)}}
  else window.scrollTo(0,0);
 }
@@ -3549,7 +4408,7 @@ addEventListener('hashchange',route);
 /* ---------- start ---------- */
 $('today').textContent=new Date().toLocaleDateString('el-GR',{weekday:'short',day:'numeric',month:'short'});
 buildNotes();filterNotes();
-kInit();prInit();
+kInit();prInit();mapEvents();
 wRender(false);
 cBuildForm();cRender();
 buildDocs();renderStudies();renderLib();
