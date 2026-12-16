@@ -830,6 +830,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
     <li>Πρόσθεσε <b>Κείμενο</b> (Text), γράψε <code id="mHelpU">https://georgeskount.github.io/work-guide-fv/#map-add?u=</code> και αμέσως μετά, χωρίς κενό, βάλε τη μεταβλητή της Κωδικοποίησης URL.</li>
     <li>Πρόσθεσε <b>Άνοιγμα URL</b> (Open URLs) με το Κείμενο.</li>
    </ol>
+   <p><b>Χωρίς Συντόμευση:</b> το «Αντιγραφή» του Google Maps δίνει σύντομο link (maps.app.goo.gl) που ο browser δεν μπορεί να ανοίξει, άρα δεν βγαίνουν συντεταγμένες. Κράτα πατημένο το σημείο στο Google Maps ώσπου να πέσει κόκκινη καρφίτσα, σήκωσε την κάρτα, πάτα τις συντεταγμένες (αντιγράφονται) και μετά «Επικόλληση τοποθεσίας» εδώ.</p>
    <p>Χρήση: Google Maps → μέρος ή καρφίτσα → <b>Κοινοποίηση</b> → <b>Στο Work Guide</b>. Ανοίγει το Safari με τη φόρμα «Νέο έργο εδώ / Θέση σε υπάρχον έργο». Το Safari κρατάει χωριστά δεδομένα από το εικονίδιο της αρχικής οθόνης, οπότε βάλε εκεί μία φορά το κλειδί GitHub (Έργα → Συγχρονισμός). Αλλιώς άνοιξε το app από την αρχική οθόνη και πάτα <b>Επικόλληση τοποθεσίας</b>: το link είναι ήδη στο πρόχειρο.</p>
   </div>
  </details>
@@ -1282,6 +1283,7 @@ header.wrap>.top{position:relative;top:auto}
 .ldlg.closing .lsheet{animation:dlgOut .28s var(--ease) forwards}
 @keyframes dlgIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}}
 @keyframes dlgOut{to{opacity:0;transform:translate(-50%,-48%) scale(.97)}}
+.lsheet>*{flex-shrink:0}
 .lgrab{display:none}
 @media(max-width:640px){
  .lsheet{left:0;right:0;top:auto;bottom:0;width:auto;transform:none;border-radius:28px 28px 0 0;max-height:calc(100% - 24px - env(safe-area-inset-top,0px));padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));border-bottom:0;animation:sheetUp .55s var(--sheet) backwards}
@@ -3630,6 +3632,7 @@ function mapPick(id){
 }
 
 /* ---------- φύλλο «Θέση»: GPS, επικόλληση link, επιλογή στον χάρτη ---------- */
+const PIN_RE=/^(dropped pin|pinned location|my location|καρφίτσα|καρφιτσωμένη τοποθεσία|σημειωμένη καρφίτσα|σημειωμένη τοποθεσία|τοποθετημένη καρφίτσα|η τοποθεσία μου)$/i;
 const LD={mode:'set',id:null,lat:null,lng:null,acc:null,how:'',sug:'',q:'',gq:0,map:null,mk:null,base:null,sat:null,satOn:true,pt:0};
 const HOW_TXT={'google-pin':'από το pin του Google Maps','google-at':'από το κέντρο της προβολής του link· έλεγξε το pin','google-path':'από το link','text':'από τις συντεταγμένες','text-el':'από τις συντεταγμένες','text-hemi':'από τις συντεταγμένες','dms':'από μοίρες-λεπτά-δεύτερα','geo':'από το link','map':'από τον χάρτη','drag':'μετακινήθηκε με το χέρι','search':'κατά προσέγγιση από αναζήτηση· σύρε το pin στο σωστό σημείο'};
 function locOpen(o){
@@ -3699,7 +3702,7 @@ function locMapInit(st){
  }).catch(()=>{$('lHint').textContent='Ο χάρτης δεν φόρτωσε (χωρίς internet). Μπορείς να βάλεις συντεταγμένες ή «Είμαι εδώ».';$('lHint').classList.remove('gone')});
 }
 function locSuggest(name){
- const n=String(name||'').trim();if(!n||/^(dropped pin|pinned location|καρφίτσα|σημειωμένη τοποθεσία|my location|η τοποθεσία μου)$/i.test(n))return;
+ const n=String(name||'').trim();if(!n||PIN_RE.test(n))return;
  const lab=geoLabelFrom(n);LD.sug=lab;
  if(LD.mode==='add'&&!$('lName').value.trim())$('lName').value=n.split(',')[0].trim().slice(0,120);
  if(LD.mode==='add'&&!$('lPlace').value.trim()){const pl=n.split(',').slice(1).map(s=>s.replace(/\b\d{3}\s?\d{2}\b/g,'').trim()).filter(Boolean)[0];if(pl)$('lPlace').value=pl.slice(0,120)}
@@ -3710,7 +3713,13 @@ function locParse(auto){
  if(!t){locStatus('');return}
  const r=geoParse(t);
  if(r&&r.lat!=null){locSet(r.lat,r.lng,r.how,17);if(r.name)locSuggest(r.name);return}
- if(r&&r.short){const u=(t.match(/https?:\/\/\S+/)||[t])[0];locStatus(`<span class="warn">Σύντομο link: ο browser δεν μπορεί να το ανοίξει για να δει τις συντεταγμένες. Χρησιμοποίησε τη Συντόμευση «Στο Work Guide», ή στο Google Maps κράτα πατημένο το σημείο και αντίγραψε τις συντεταγμένες.</span><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Άνοιγμα link</a>`);return}
+ if(r&&r.short){
+  const u=(t.match(/https?:\/\/\S+/)||[t])[0];
+  const rest=t.split(/\n+/).map(x=>x.replace(/https?:\/\/\S+/g,'').trim()).filter(x=>x&&!PIN_RE.test(x)).join(', ');
+  locStatus(`<span class="warn">Αυτό είναι σύντομο link (maps.app.goo.gl). Ο browser δεν επιτρέπεται να το ανοίξει, οπότε δεν βλέπει τις συντεταγμένες που κρύβει.</span><span><b>Για ακριβή θέση:</b> στο Google Maps κράτα πατημένο το σημείο ώσπου να πέσει κόκκινη καρφίτσα, σήκωσε την κάρτα από κάτω, πάτα τις συντεταγμένες για να αντιγραφούν και ξαναπάτα «Επικόλληση». Ή στείλε το από την Κοινοποίηση με τη Συντόμευση «Στο Work Guide».</span><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Άνοιγμα στο Google Maps</a>`);
+  if(rest.length>2){LD.q=rest;locSuggest(rest);locGeocode(rest)}
+  return;
+ }
  if(r&&r.name){locSuggest(r.name);locStatus(`<span class="warn">Το link δεν έχει συντεταγμένες, μόνο το όνομα «${esc(r.name)}».</span><button class="btn" type="button" data-lgeo>Αναζήτηση στον χάρτη</button>`);LD.q=r.name;if(auto)locGeocode(r.name);return}
  if(r&&r.text){LD.q=r.text;locStatus(`<span>Μοιάζει με διεύθυνση ή όνομα.</span><button class="btn" type="button" data-lgeo>Αναζήτηση στον χάρτη</button>`);if(auto)locGeocode(r.text);return}
  locStatus('<span class="bad">Δεν βρίσκω συντεταγμένες εδώ. Δεκτά: «37.5123, 22.3734», links Google ή Apple Maps.</span>');
@@ -3735,11 +3744,15 @@ async function locGeocode(q){
  }
  box.innerHTML='<p class="lst"><span class="warn">Δεν βρέθηκε. Βάλε το pin με το χέρι στον χάρτη.</span></p>';
 }
-async function locPaste(){
- let t='';try{if(navigator.clipboard&&navigator.clipboard.readText)t=await navigator.clipboard.readText()}catch(e){t=''}
- if(t&&t.trim()){$('lIn').value=t.trim().slice(0,2000);locParse(true)}
- else{$('lIn').focus();locStatus('<span>Δεν διαβάστηκε το πρόχειρο. Κράτα πατημένο το πεδίο → «Επικόλληση».</span>')}
+function clipRead(){try{return navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():null}catch(e){return null}}
+function locClip(pr){
+ const manual='<span>Κράτα πατημένο το πεδίο «Link ή συντεταγμένες» → «Επικόλληση».</span>';
+ if(!pr){locStatus(manual);return}
+ locStatus('<span>Αν εμφανιστεί το συννεφάκι «Επικόλληση» του iPhone, πάτα το.</span>');
+ pr.then(t=>{t=String(t||'').trim();if(!$('locDlg').open)return;if(t){$('lIn').value=t.slice(0,2000);locParse(true)}else locStatus('<span class="warn">Το πρόχειρο είναι άδειο.</span>'+manual)})
+  .catch(()=>{if($('locDlg').open)locStatus(manual)});
 }
+function locPaste(){locClip(clipRead())}
 function locSave(){
  if(LD.lat==null){locStatus('<span class="bad">Δεν έχει μπει θέση ακόμη: «Είμαι εδώ», link ή πάτημα στον χάρτη.</span>');return}
  const label=$('lLab').value.trim().slice(0,60);
@@ -3799,7 +3812,7 @@ function mapEvents(){
  $('mLayer').addEventListener('click',()=>{MP.sat=!MP.sat;mapSave();if(MS.map){if(MP.sat){MS.base.remove();MS.sat.addTo(MS.map)}else{MS.sat.remove();MS.base.addTo(MS.map)}}mapLayerUI()});
  $('mFit').addEventListener('click',()=>{mapDeselect();mapFit(true)});
  $('mMe').addEventListener('click',mapMe);
- $('mPaste').addEventListener('click',async()=>{let t='';try{if(navigator.clipboard&&navigator.clipboard.readText)t=await navigator.clipboard.readText()}catch(e){t=''}locOpen({mode:'add',text:(t||'').trim().slice(0,2000),auto:true,empty:!t})});
+ $('mPaste').addEventListener('click',()=>{const pr=clipRead();locOpen({mode:'add',text:'',auto:true});locClip(pr)});
  $('mQ').addEventListener('input',()=>{MS.ri=-1;mapSearch()});
  $('mQ').addEventListener('focus',()=>{if($('mQ').value)mapSearch()});
  $('mQ').addEventListener('keydown',e=>{
