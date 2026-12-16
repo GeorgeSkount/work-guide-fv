@@ -317,7 +317,7 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
      <label class="fld wide"><span>Κλειδί (fine-grained token)</span><input id="ghTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     </div>
     <p class="lead" style="margin:4px 0 12px;font-size:13.5px">Αρκούν το repo και το κλειδί. Τον λογαριασμό τον βρίσκει μόνη της η εφαρμογή από το κλειδί.</p>
-    <div class="bar"><button class="btn cr" type="submit">Σύνδεση</button><button class="btn" type="button" id="ghOff" hidden>Αποσύνδεση από αυτή τη συσκευή</button></div>
+    <div class="bar"><button class="btn cr" type="submit">Σύνδεση</button><button class="btn" type="button" id="ghOff" hidden>Αποσύνδεση από αυτή τη συσκευή</button><button class="btn" type="button" id="ghCopy" hidden>Αντιγραφή κλειδιού για το Safari</button></div>
     <p class="msg" id="ghMsg" aria-live="polite"></p>
     <p class="lead" id="ghWhy" style="font-size:14px;color:var(--rose)" hidden></p>
    </form>
@@ -867,7 +867,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
    <div class="fields lfields" id="lNewF"><label class="fld wide"><span>Όνομα έργου</span><input id="lName" maxlength="120" autocomplete="off" placeholder="π.χ. Παπαδόπουλος, ΦΒ 10 kWp"></label><label class="fld wide"><span>Τοποθεσία</span><input id="lPlace" maxlength="120" autocomplete="off" placeholder="π.χ. Βυτίνα"></label></div>
    <div class="fields lfields" id="lOldF" hidden><label class="fld wide"><span>Έργο</span><select id="lErg"></select></label></div>
   </div>
-  <p class="lwarn" id="lWarn" hidden></p>
+  <div class="lwarn" id="lWarn" hidden><p id="lWarnT"></p><div class="lkey" id="lKey" hidden><input id="lKeyIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Κλειδί GitHub (github_pat_…)" aria-label="Κλειδί GitHub"><button type="button" class="btn cr" id="lKeyB">Σύνδεση</button></div></div>
   <div class="lbtns"><button type="button" class="btn" id="lGps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5"/></svg>Είμαι εδώ</button><button type="button" class="btn" id="lPaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/></svg>Επικόλληση</button></div>
   <label class="fld wide lin"><span>Link ή συντεταγμένες</span><textarea id="lIn" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="π.χ. 37.5123, 22.3734 ή link Google / Apple Maps"></textarea></label>
   <div class="lst" id="lSt" aria-live="polite"></div>
@@ -1314,6 +1314,11 @@ header.wrap>.top{position:relative;top:auto}
 .lsat{position:absolute;top:10px;right:10px;z-index:5;min-height:36px;font-size:12.5px;padding:0 12px}
 .lhint{position:absolute;left:10px;bottom:10px;z-index:5;margin:0;font-size:12px;font-weight:600;color:#f4efe6;background:rgba(12,19,32,.72);border-radius:999px;padding:4px 10px;pointer-events:none;transition:opacity .3s}
 .lhint.gone{opacity:0}
+.lwarn p{margin:0}
+.lkey{display:flex;gap:8px;margin-top:10px}
+.lkey input{flex:1;min-width:0;min-height:42px;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.07);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.lkey .btn{min-height:42px;flex:none}
+.lwarn.okk{color:var(--mint);background:rgba(127,220,181,.08);border-color:rgba(127,220,181,.3)}
 .lwarn{margin:0;font-size:13.5px;line-height:1.45;color:var(--amber);background:rgba(255,207,122,.08);border:1px solid rgba(255,207,122,.25);border-radius:16px;padding:10px 12px}
 .lbar{margin-top:2px}
 .lsug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:-4px}
@@ -3638,7 +3643,7 @@ const HOW_TXT={'google-pin':'από το pin του Google Maps','google-at':'α
 function locOpen(o){
  const d=$('locDlg');const p=o.id?E.P[o.id]:null;
  if(o.mode==='set'&&!p)return;
- Object.assign(LD,{mode:o.mode,id:o.id||null,lat:null,lng:null,acc:null,how:'',sug:''});
+ Object.assign(LD,{mode:o.mode,id:o.id||null,lat:null,lng:null,acc:null,how:'',sug:'',keying:false});clearInterval(LD.kt);
  $('lEy').textContent=o.mode==='add'?'Νέα τοποθεσία':o.mode==='form'?'Νέο έργο':'Θέση έργου';
  $('lT').textContent=o.mode==='set'?p.name:o.mode==='form'?($('pnName').value.trim()||'Θέση για το νέο έργο'):'Πού πάει αυτή η θέση;';
  $('lAdd').hidden=o.mode!=='add';
@@ -3648,9 +3653,7 @@ function locOpen(o){
  const st=o.mode==='set'&&hasLL(p)?{lat:p.lat,lng:p.lng}:o.mode==='form'&&MS.pend?MS.pend:null;
  $('lDel').hidden=!(o.mode==='set'&&hasLL(p)||o.mode==='form'&&MS.pend);
  $('lIn').value=o.text||'';$('lSt').innerHTML='';$('lRes').hidden=true;$('lRes').innerHTML='';
- const warn=$('lWarn');let wt='';
- if(o.mode==='add'&&E.mode==='local')wt=IOS&&!STANDALONE()?'Εδώ (Safari) δεν έχει μπει το κλειδί GitHub, άρα ό,τι αποθηκεύσεις μένει μόνο σε αυτό το παράθυρο. Το link είναι ήδη στο πρόχειρο: άνοιξε το Work Guide από την αρχική οθόνη → Χάρτης → «Επικόλληση τοποθεσίας». Ή βάλε μία φορά το κλειδί και εδώ (Έργα → Συγχρονισμός με GitHub).':'Ο συγχρονισμός δεν είναι ενεργός εδώ: ό,τι αποθηκεύσεις μένει μόνο σε αυτή τη συσκευή.';
- warn.textContent=wt;warn.hidden=!wt;
+ locWarn();
  d.classList.remove('closing');
  if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
  $('lForm').scrollTop=0;
@@ -3660,6 +3663,27 @@ function locOpen(o){
  else if(o.mode!=='set'||!st)setTimeout(()=>{if(o.empty){$('lIn').focus();locStatus('<span>Κράτα πατημένο το πεδίο → «Επικόλληση», ή πάτα «Είμαι εδώ», ή διάλεξε σημείο στον χάρτη.</span>')}},350);
 }
 function dlgShut(d){if(typeof d.close==='function')d.close();else d.removeAttribute('open')}
+// Safari και εικονίδιο αρχικής οθόνης έχουν χωριστά δεδομένα: εδώ μπαίνει το κλειδί για να φανούν τα ίδια έργα
+function locWarn(msg){
+ const w=$('lWarn'),t=$('lWarnT');w.classList.remove('okk');
+ if(msg){t.textContent=msg;w.hidden=false;return}
+ if(LD.mode!=='add'){w.hidden=true;return}
+ if(E.mode==='gh'&&E.ghErr){t.textContent=(($('eSync')?$('eSync').textContent.trim():'')||'Το κλειδί δεν δουλεύει.')+' Δοκίμασε ξανά:';$('lKey').hidden=false;w.hidden=false;return}
+ if(!(E.mode==='local'||E.mode==='wait'&&!GH&&/github\.io$/.test(location.hostname))){w.hidden=true;return}
+ t.textContent=IOS&&!STANDALONE()?'Είσαι στο Safari, που κρατάει χωριστά δεδομένα από το εικονίδιο της αρχικής οθόνης, γι\'αυτό δεν βλέπεις τα έργα σου. Βάλε εδώ μία φορά το κλειδί GitHub και θα φανούν όλα, συγχρονισμένα με το κινητό και τον υπολογιστή. Το κλειδί το αντιγράφεις από το app της αρχικής οθόνης: Έργα → Συγχρονισμός με GitHub → «Αντιγραφή κλειδιού για το Safari».':'Ο συγχρονισμός δεν είναι ενεργός εδώ, γι\'αυτό δεν φαίνονται τα έργα σου. Βάλε το κλειδί GitHub για να φανούν.';
+ $('lKey').hidden=false;w.hidden=false;
+}
+function locKey(){
+ const t=$('lKeyIn').value.replace(/\s/g,'');if(!t){$('lKeyIn').focus();return}
+ if(Object.keys(E.P).length)locWarn(`Σύνδεση… Τα ${Object.keys(E.P).length} έργα που έφτιαξες σε αυτό το παράθυρο θα ανέβουν κι αυτά στο GitHub.`);else locWarn('Σύνδεση…');
+ $('lKey').hidden=true;$('ghTok').value=t;$('lKeyIn').value='';
+ const f=$('ghF');if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}));
+ let n=0;clearInterval(LD.kt);LD.keying=true;
+ LD.kt=setInterval(()=>{n++;
+  if(E.mode==='gh'&&E.remote&&!E.ghErr){clearInterval(LD.kt);locWarn('✓ Συνδέθηκε: φαίνονται τα έργα σου. Από εδώ και πέρα ό,τι βάζεις στο Safari περνάει και στο app της αρχικής οθόνης.');$('lWarn').classList.add('okk');locErgFill(false);setTimeout(()=>{LD.keying=false;if(LD.mode==='add')$('lWarn').hidden=true},6000);return}
+  if(E.ghErr||n>20){clearInterval(LD.kt);LD.keying=false;locWarn(($('eSync')?$('eSync').textContent.trim():'')||'Δεν έγινε σύνδεση.');$('lKey').hidden=false}
+ },800);
+}
 function locClose(){
  const d=$('locDlg');if(!d.open)return;
  if(mRM()){dlgShut(d);return}
@@ -3796,7 +3820,8 @@ function mapDet(){
   setTimeout(()=>{if(D.map&&!$('dLoc').hidden){D.map.invalidateSize();D.map.setView(ll,17,{animate:false})}},650);
  }).catch(()=>{});
 }
-function mapDlgData(){if($('locDlg').open&&LD.mode==='add')locErgFill(false)}
+function mapDlgData(){if($('locDlg').open&&LD.mode==='add'){locErgFill(false);if(!LD.keying)locWarn()}}
+function ghCopyKey(){if(!GH||!GH.token)return;const done=()=>flash('ghMsg','Το κλειδί αντιγράφηκε. Στο Safari άνοιξε το Work Guide → Έργα → Συγχρονισμός με GitHub, επικόλλησέ το στο «Κλειδί» και πάτα Σύνδεση. Ή επικόλλησέ το στο κίτρινο πλαίσιο που βγάζει η φόρμα της τοποθεσίας. Μετά αντέγραψε κάτι άλλο, για να μη μείνει το κλειδί στο πρόχειρο.');try{navigator.clipboard.writeText(GH.token).then(done,()=>flash('ghMsg','Το iPhone δεν επέτρεψε την αντιγραφή.'))}catch(e){flash('ghMsg','Το iPhone δεν επέτρεψε την αντιγραφή.')}}
 function mapAddHash(h){
  const i=h.indexOf('u=');let t=i>=0?h.slice(i+2):'';
  try{t=decodeURIComponent(t)}catch(e){}
@@ -3858,6 +3883,9 @@ function mapEvents(){
  sh.addEventListener('touchend',()=>{if(y0==null)return;y0=null;sh.style.transition='transform .35s cubic-bezier(.32,.72,0,1)';if(dy>110){sh.style.transform='translate3d(0,100%,0)';setTimeout(()=>{dlgShut($('locDlg'));sh.style.transform='';sh.style.transition=''},300)}else{sh.style.transform='';setTimeout(()=>{sh.style.transition=''},360)}});
  // νέο έργο: θέση από τη φόρμα
  $('pnLocB').addEventListener('click',()=>locOpen({mode:'form'}));
+ $('lKeyB').addEventListener('click',locKey);
+ $('lKeyIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();locKey()}});
+ if($('ghCopy'))$('ghCopy').addEventListener('click',ghCopyKey);
  $('pnLocX').addEventListener('click',()=>{MS.pend=null;pnLocUI()});
  $('mToastX').addEventListener('click',()=>{$('mToast').hidden=true});
 }
@@ -4219,7 +4247,7 @@ $('dEdit').addEventListener('submit',e=>{e.preventDefault();const p=E.P[E.sel];c
 $('deCancel').addEventListener('click',()=>{E.edit=false;$('dEdit').hidden=true;eRenderDet()});
 
 /* ---------- ρυθμίσεις συγχρονισμού ---------- */
-function ghForm(){if(!$('ghF'))return;$('ghOwner').value=GH?GH.owner:($('ghOwner').value||'');$('ghRepo').value=GH?GH.repo:($('ghRepo').value||'work-guide-data');$('ghTok').value='';$('ghTok').placeholder=GH?'Αποθηκευμένο σε αυτή τη συσκευή':'github_pat_…';$('ghOff').hidden=!GH}
+function ghForm(){if(!$('ghF'))return;$('ghOwner').value=GH?GH.owner:($('ghOwner').value||'');$('ghRepo').value=GH?GH.repo:($('ghRepo').value||'work-guide-data');$('ghTok').value='';$('ghTok').placeholder=GH?'Αποθηκευμένο σε αυτή τη συσκευή':'github_pat_…';$('ghOff').hidden=!GH;if($('ghCopy'))$('ghCopy').hidden=!GH}
 $('eSync').addEventListener('click',()=>{const d=$('ghSet');d.open=true;d.scrollIntoView({block:'center'})});
 $('ghF').addEventListener('submit',e=>{
  e.preventDefault();
