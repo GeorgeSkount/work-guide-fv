@@ -317,7 +317,7 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
      <label class="fld wide"><span>Κλειδί (fine-grained token)</span><input id="ghTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     </div>
     <p class="lead" style="margin:4px 0 12px;font-size:13.5px">Αρκούν το repo και το κλειδί. Τον λογαριασμό τον βρίσκει μόνη της η εφαρμογή από το κλειδί.</p>
-    <div class="bar"><button class="btn cr" type="submit">Σύνδεση</button><button class="btn" type="button" id="ghOff" hidden>Αποσύνδεση από αυτή τη συσκευή</button><button class="btn" type="button" id="ghCopy" hidden>Αντιγραφή κλειδιού για το Safari</button></div>
+    <div class="bar"><button class="btn cr" type="submit">Σύνδεση</button><button class="btn" type="button" id="ghOff" hidden>Αποσύνδεση από αυτή τη συσκευή</button><button class="btn" type="button" id="ghCopy" hidden>Αντιγραφή κλειδιού</button></div>
     <p class="msg" id="ghMsg" aria-live="polite"></p>
     <p class="lead" id="ghWhy" style="font-size:14px;color:var(--rose)" hidden></p>
    </form>
@@ -795,6 +795,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
    <div class="mwait" id="mWait"><span class="spin" aria-hidden="true"></span><span id="mWaitT">Φορτώνει ο χάρτης…</span></div>
   </div>
   <aside class="mside">
+   <button class="mib glass" type="button" id="mInbox" hidden></button>
    <div class="mpaste glass">
     <button class="btn cr" type="button" id="mPaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/></svg>Επικόλληση τοποθεσίας</button>
     <p>Link από Google ή Apple Maps ή συντεταγμένες: νέο έργο εκεί ή θέση σε υπάρχον.</p>
@@ -819,19 +820,18 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
  <details class="glass panel mhelp" id="mHelp">
   <summary>Πώς στέλνω τοποθεσία από το Google Maps (iPhone)</summary>
   <div class="mhb">
-   <p>Μια εφαρμογή web δεν μπαίνει στο μενού «Κοινοποίηση» του iPhone, οπότε τη δουλειά την κάνει μια Συντόμευση. Τα links του Google Maps είναι σύντομα (maps.app.goo.gl) και η Συντόμευση τα «αναπτύσσει» για να φανούν οι συντεταγμένες.</p>
+   <p>Μια Συντόμευση παίρνει το link από την «Κοινοποίηση» του Google Maps, το αναπτύσσει για να φανούν οι συντεταγμένες και το γράφει στο ιδιωτικό repo (φάκελος <code>inbox</code>). Όταν ανοίξεις το Work Guide, σε κινητό ή υπολογιστή, βγαίνει μόνη της η φόρμα «Νέο έργο εδώ / Θέση σε υπάρχον έργο».</p>
    <ol>
-    <li>Άνοιξε <b>Συντομεύσεις</b> → <b>+</b> και δώσε όνομα <b>Στο Work Guide</b>.</li>
-    <li>Πάτα <b>ⓘ</b> (Λεπτομέρειες) → άναψε <b>Εμφάνιση στο φύλλο κοινοποίησης</b>. Στη γραμμή «Λήψη … από Φύλλο κοινοποίησης» άφησε μόνο <b>URL</b> και <b>Κείμενο</b>.</li>
-    <li>Πρόσθεσε <b>Λήψη URL από είσοδο</b> (Get URLs from Input), με είσοδο την «Είσοδο συντόμευσης».</li>
-    <li>Πρόσθεσε <b>Ανάπτυξη URL</b> (Expand URL). Παίρνει μόνη της το προηγούμενο αποτέλεσμα.</li>
-    <li>Πρόσθεσε <b>Αντιγραφή στο πρόχειρο</b> (Copy to Clipboard). Πρέπει να γράφει το αποτέλεσμα της Ανάπτυξης URL.</li>
-    <li>Πρόσθεσε <b>Κωδικοποίηση URL</b> (URL Encode). Αν γράφει «Πρόχειρο», πάτα το και διάλεξε πάλι το αποτέλεσμα της Ανάπτυξης URL.</li>
-    <li>Πρόσθεσε <b>Κείμενο</b> (Text), γράψε <code id="mHelpU">https://georgeskount.github.io/work-guide-fv/#map-add?u=</code> και αμέσως μετά, χωρίς κενό, βάλε τη μεταβλητή της Κωδικοποίησης URL.</li>
-    <li>Πρόσθεσε <b>Άνοιγμα URL</b> (Open URLs) με το Κείμενο.</li>
+    <li>Συντομεύσεις → <b>+</b> → όνομα <b>Στο Work Guide</b>.</li>
+    <li><b>Λήψη URL από είσοδο</b> με «Είσοδος συντόμευσης». Μετά <b>ⓘ</b> → άναψε <b>Στην Κοινή χρήση</b> και κράτα μόνο URL, Κείμενο, Σύνδεσμοι Χαρτών.</li>
+    <li><b>Ανάπτυξη URL</b>.</li>
+    <li><b>Κείμενο</b>, με μέσα μόνο τη μεταβλητή «Αναπτυγμένη διεύθυνση URL».</li>
+    <li><b>Κωδικοποίηση Base64</b> του Κειμένου· στο βελάκι, Αλλαγές γραμμής: <b>Καμία</b>.</li>
+    <li><b>Μορφοποίηση ημερομηνίας</b>: Τρέχουσα ημερομηνία, μορφή Προσαρμοσμένη <code>yyyyMMdd-HHmmss</code>.</li>
+    <li><b>Λήψη περιεχομένων URL</b>: URL <code id="mHelpU">https://api.github.com/repos/GeorgeSkount/work-guide-data/contents/inbox/</code> + «Μορφοποιημένη ημερομηνία» + <code>.txt</code>. Στο βελάκι: Μέθοδος <b>PUT</b>· Κεφαλίδες <code>Authorization</code> = <code>Bearer </code> + το κλειδί (Έργα → Συγχρονισμός με GitHub → «Αντιγραφή κλειδιού») και <code>Accept</code> = <code>application/vnd.github+json</code>· Σώμα αιτήματος JSON: <code>message</code> = <code>Τοποθεσία</code>, <code>content</code> = «Κωδικοποιημένο Base64».</li>
+    <li>Προαιρετικά <b>Εμφάνιση ειδοποίησης</b>: «Στάλθηκε στο Work Guide».</li>
    </ol>
-   <p><b>Χωρίς Συντόμευση:</b> το «Αντιγραφή» του Google Maps δίνει σύντομο link (maps.app.goo.gl) που ο browser δεν μπορεί να ανοίξει, άρα δεν βγαίνουν συντεταγμένες. Κράτα πατημένο το σημείο στο Google Maps ώσπου να πέσει κόκκινη καρφίτσα, σήκωσε την κάρτα, πάτα τις συντεταγμένες (αντιγράφονται) και μετά «Επικόλληση τοποθεσίας» εδώ.</p>
-   <p>Χρήση: Google Maps → μέρος ή καρφίτσα → <b>Κοινοποίηση</b> → <b>Στο Work Guide</b>. Ανοίγει το Safari με τη φόρμα «Νέο έργο εδώ / Θέση σε υπάρχον έργο». Το Safari κρατάει χωριστά δεδομένα από το εικονίδιο της αρχικής οθόνης, οπότε βάλε εκεί μία φορά το κλειδί GitHub (Έργα → Συγχρονισμός). Αλλιώς άνοιξε το app από την αρχική οθόνη και πάτα <b>Επικόλληση τοποθεσίας</b>: το link είναι ήδη στο πρόχειρο.</p>
+   <p>Η Συντόμευση έχει μέσα το κλειδί σου: μην τη μοιραστείς με κανέναν. Χωρίς Συντόμευση: κράτα πατημένο το σημείο στο Google Maps, σήκωσε την κάρτα, πάτα τις συντεταγμένες για αντιγραφή και πάτα εδώ «Επικόλληση τοποθεσίας».</p>
   </div>
  </details>
 </section>
@@ -875,7 +875,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
   <div class="lmapw"><div class="lmap" id="lMap" aria-label="Πάτα για να βάλεις το pin"></div><button type="button" class="mbtn lsat" id="lSat" aria-pressed="true"><span>Δορυφόρος</span></button><p class="lhint" id="lHint">Πάτα στον χάρτη ή σύρε το pin στο σημείο</p></div>
   <label class="fld wide"><span>Ετικέτα στον χάρτη (προαιρετικά)</span><input id="lLab" maxlength="60" autocomplete="off" placeholder="αν μείνει κενή, γράφει το όνομα του έργου"></label>
   <div class="lsug" id="lSug" hidden><span>Πρόταση από το link:</span><button type="button" class="tag" id="lSugB"></button></div>
-  <div class="bar lbar"><button type="submit" class="btn cr" id="lSave">Αποθήκευση</button><button type="button" class="btn" id="lCancel">Άκυρο</button><button type="button" class="ibtn" id="lDel" hidden>Αφαίρεση θέσης</button></div>
+  <div class="bar lbar"><button type="submit" class="btn cr" id="lSave">Αποθήκευση</button><button type="button" class="btn" id="lCancel">Άκυρο</button><button type="button" class="ibtn" id="lDel" hidden>Αφαίρεση θέσης</button><button type="button" class="ibtn" id="lDrop" hidden>Πέταμα</button></div>
  </form>
 </dialog>
 <div class="mtoast glass" id="mToast" role="status" hidden><span id="mToastT"></span><a class="btn cr" id="mToastA" href="#" target="_blank" rel="noopener" hidden></a><button type="button" class="lx" id="mToastX" aria-label="Κλείσιμο">×</button></div>
@@ -1334,6 +1334,8 @@ header.wrap>.top{position:relative;top:auto}
 @media(max-width:820px){.mtoast{bottom:auto;top:calc(84px + env(safe-area-inset-top,0px));animation-name:toastDn}}
 @keyframes toastDn{from{opacity:0;transform:translate(-50%,-16px) scale(.95)}}
 @media (prefers-reduced-motion:reduce){.mcard,.lsheet,.mtoast,.mres,.mpin .pp,.mme::before{animation:none!important}}
+.mib{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border-radius:22px;border:1px solid rgba(243,181,102,.45);background:rgba(243,181,102,.12)!important;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;text-align:start;cursor:pointer;animation:cardUp .55s var(--sheet) backwards}
+.mib::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(243,181,102,.25);flex:none}
 </style>
 <script>
 {
@@ -3643,8 +3645,9 @@ const HOW_TXT={'google-pin':'από το pin του Google Maps','google-at':'α
 function locOpen(o){
  const d=$('locDlg');const p=o.id?E.P[o.id]:null;
  if(o.mode==='set'&&!p)return;
- Object.assign(LD,{mode:o.mode,id:o.id||null,lat:null,lng:null,acc:null,how:'',sug:'',keying:false});clearInterval(LD.kt);
- $('lEy').textContent=o.mode==='add'?'Νέα τοποθεσία':o.mode==='form'?'Νέο έργο':'Θέση έργου';
+ Object.assign(LD,{mode:o.mode,id:o.id||null,lat:null,lng:null,acc:null,how:'',sug:'',keying:false,inbox:o.inbox||null});clearInterval(LD.kt);
+ $('lEy').textContent=o.inbox?'Από το Google Maps':o.mode==='add'?'Νέα τοποθεσία':o.mode==='form'?'Νέο έργο':'Θέση έργου';
+ $('lDrop').hidden=!o.inbox;$('lCancel').textContent=o.inbox?'Αργότερα':'Άκυρο';
  $('lT').textContent=o.mode==='set'?p.name:o.mode==='form'?($('pnName').value.trim()||'Θέση για το νέο έργο'):'Πού πάει αυτή η θέση;';
  $('lAdd').hidden=o.mode!=='add';
  if(o.mode==='add'){$('lName').value='';$('lPlace').value='';locMode('new');locErgFill(true)}
@@ -3670,7 +3673,7 @@ function locWarn(msg){
  if(LD.mode!=='add'){w.hidden=true;return}
  if(E.mode==='gh'&&E.ghErr){t.textContent=(($('eSync')?$('eSync').textContent.trim():'')||'Το κλειδί δεν δουλεύει.')+' Δοκίμασε ξανά:';$('lKey').hidden=false;w.hidden=false;return}
  if(!(E.mode==='local'||E.mode==='wait'&&!GH&&/github\.io$/.test(location.hostname))){w.hidden=true;return}
- t.textContent=IOS&&!STANDALONE()?'Είσαι στο Safari, που κρατάει χωριστά δεδομένα από το εικονίδιο της αρχικής οθόνης, γι\'αυτό δεν βλέπεις τα έργα σου. Βάλε εδώ μία φορά το κλειδί GitHub και θα φανούν όλα, συγχρονισμένα με το κινητό και τον υπολογιστή. Το κλειδί το αντιγράφεις από το app της αρχικής οθόνης: Έργα → Συγχρονισμός με GitHub → «Αντιγραφή κλειδιού για το Safari».':'Ο συγχρονισμός δεν είναι ενεργός εδώ, γι\'αυτό δεν φαίνονται τα έργα σου. Βάλε το κλειδί GitHub για να φανούν.';
+ t.textContent=IOS&&!STANDALONE()?'Είσαι στο Safari, που κρατάει χωριστά δεδομένα από το εικονίδιο της αρχικής οθόνης, γι\'αυτό δεν βλέπεις τα έργα σου. Βάλε εδώ μία φορά το κλειδί GitHub και θα φανούν όλα, συγχρονισμένα με το κινητό και τον υπολογιστή. Το κλειδί το αντιγράφεις από το app της αρχικής οθόνης: Έργα → Συγχρονισμός με GitHub → «Αντιγραφή κλειδιού».':'Ο συγχρονισμός δεν είναι ενεργός εδώ, γι\'αυτό δεν φαίνονται τα έργα σου. Βάλε το κλειδί GitHub για να φανούν.';
  $('lKey').hidden=false;w.hidden=false;
 }
 function locKey(){
@@ -3686,6 +3689,7 @@ function locKey(){
 }
 function locClose(){
  const d=$('locDlg');if(!d.open)return;
+ setTimeout(ibAuto,900);
  if(mRM()){dlgShut(d);return}
  d.classList.add('closing');clearTimeout(d._t);d._t=setTimeout(()=>{d.classList.remove('closing');dlgShut(d)},280);
 }
@@ -3777,13 +3781,15 @@ function locClip(pr){
   .catch(()=>{if($('locDlg').open)locStatus(manual)});
 }
 function locPaste(){locClip(clipRead())}
-function locSave(){
+async function locSave(){
  if(LD.lat==null){locStatus('<span class="bad">Δεν έχει μπει θέση ακόμη: «Είμαι εδώ», link ή πάτημα στον χάρτη.</span>');return}
  const label=$('lLab').value.trim().slice(0,60);
  if(LD.mode==='set'){const p=E.P[LD.id];if(!p){locClose();return}ePut('erga',LD.id,withLoc(p,LD.lat,LD.lng,label));locClose();toast('Η θέση αποθηκεύτηκε.');return}
  if(LD.mode==='form'){MS.pend={lat:LD.lat,lng:LD.lng};$('pnLabel').value=label;pnLocUI();locClose();return}
  const neu=$('lMode').querySelector('[aria-checked=true]').dataset.m==='new';
  let id;
+ const ib=LD.inbox;
+ if(ib){$('lSave').disabled=true;const still=await ibStill(ib);$('lSave').disabled=false;if(!still){ibForget(ib);locStatus('<span class="warn">Αυτή η τοποθεσία καταχωρήθηκε ήδη από άλλη συσκευή.</span>');LD.inbox=null;$('lDrop').hidden=true;$('lCancel').textContent='Κλείσιμο';return}}
  if(neu){
   const name=$('lName').value.trim();if(!name){$('lName').focus();locStatus('<span class="bad">Γράψε όνομα για το νέο έργο.</span>');return}
   id=eId();ePut('erga',id,withLoc({name:name.slice(0,120),place:$('lPlace').value.trim().slice(0,120),desc:'',next:'',status:'active',created:new Date().toISOString()},LD.lat,LD.lng,label));
@@ -3792,6 +3798,7 @@ function locSave(){
   id=$('lErg').value;const p=E.P[id];if(!p){locStatus('<span class="bad">Διάλεξε έργο.</span>');return}
   ePut('erga',id,withLoc(p,LD.lat,LD.lng,label||p.label||''));toast(`Η θέση μπήκε στο «${p.name.slice(0,40)}».`);
  }
+ if(ib)ibDel(ib);
  locClose();mapFocus(id);
 }
 function pnLocUI(){
@@ -3820,8 +3827,49 @@ function mapDet(){
   setTimeout(()=>{if(D.map&&!$('dLoc').hidden){D.map.invalidateSize();D.map.setView(ll,17,{animate:false})}},650);
  }).catch(()=>{});
 }
+/* ---------- εισερχόμενα: τοποθεσίες που γράφει η Συντόμευση στο ιδιωτικό repo (φάκελος inbox/) ---------- */
+const IBK='wg.inbox.done.v1';
+const IB={list:[],shown:new Set(),done:new Set(store.get(IBK,[])),busy:false};
+function ibSaveDone(){store.set(IBK,[...IB.done].slice(-200))}
+function ibUrl(path){return `https://api.github.com/repos/${encodeURIComponent(GH.owner)}/${encodeURIComponent(GH.repo)}/contents/${String(path).split('/').map(encodeURIComponent).join('/')}`}
+function ibReq(method,path,body){return fetch(ibUrl(path),{method,cache:'no-store',headers:{Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined})}
+async function ibCheck(){
+ if(IB.busy||!GH||!GH.owner||E.mode!=='gh'||E.ghErr)return;
+ IB.busy=true;
+ try{
+  const r=await ibReq('GET','inbox');
+  if(r.status===404){IB.list=[];ibUI();return}
+  if(!r.ok)return;
+  const j=await r.json();if(!Array.isArray(j))return;
+  const files=j.filter(f=>f&&f.type==='file'&&f.sha).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  for(const f of files)if(IB.done.has(f.sha))ibDel({path:f.path,sha:f.sha});
+  const out=[];
+  for(const f of files.filter(f=>!IB.done.has(f.sha)).slice(0,20)){
+   const k=IB.list.find(x=>x.sha===f.sha);if(k){out.push(k);continue}
+   const rr=await ibReq('GET',f.path);if(!rr.ok)continue;
+   const jj=await rr.json();let text='';try{text=b64dec(jj.content||'')}catch(e){text=''}
+   out.push({path:f.path,sha:f.sha,name:String(f.name),text:text.trim().slice(0,4000)});
+  }
+  IB.list=out;ibUI();ibAuto();
+ }catch(e){}finally{IB.busy=false}
+}
+async function ibStill(ib){try{const r=await ibReq('GET',ib.path);return r.status!==404}catch(e){return true}}
+function ibForget(ib){IB.list=IB.list.filter(x=>x.sha!==ib.sha);ibUI()}
+async function ibDel(ib){
+ IB.done.add(ib.sha);ibSaveDone();ibForget(ib);
+ try{const r=await ibReq('DELETE',ib.path,{message:'Τοποθεσία από Google Maps: καταχωρήθηκε',sha:ib.sha});if(r.ok||r.status===404){IB.done.delete(ib.sha);ibSaveDone()}}catch(e){}
+}
+function ibUI(){
+ const b=$('mInbox'),n=IB.list.length;b.hidden=!n;
+ if(n)b.textContent=n===1?'Νέα τοποθεσία από το Google Maps: πάτα για να τη βάλεις σε έργο':`${n} νέες τοποθεσίες από το Google Maps: πάτα για να τις βάλεις σε έργα`;
+}
+function ibOpen(ib){if(!ib)return;IB.shown.add(ib.sha);locOpen({mode:'add',text:ib.text,auto:true,inbox:ib})}
+function ibAuto(){
+ if(document.hidden||$('locDlg').open)return;
+ const ib=IB.list.find(x=>!IB.shown.has(x.sha));if(ib)ibOpen(ib);
+}
 function mapDlgData(){if($('locDlg').open&&LD.mode==='add'){locErgFill(false);if(!LD.keying)locWarn()}}
-function ghCopyKey(){if(!GH||!GH.token)return;const done=()=>flash('ghMsg','Το κλειδί αντιγράφηκε. Στο Safari άνοιξε το Work Guide → Έργα → Συγχρονισμός με GitHub, επικόλλησέ το στο «Κλειδί» και πάτα Σύνδεση. Ή επικόλλησέ το στο κίτρινο πλαίσιο που βγάζει η φόρμα της τοποθεσίας. Μετά αντέγραψε κάτι άλλο, για να μη μείνει το κλειδί στο πρόχειρο.');try{navigator.clipboard.writeText(GH.token).then(done,()=>flash('ghMsg','Το iPhone δεν επέτρεψε την αντιγραφή.'))}catch(e){flash('ghMsg','Το iPhone δεν επέτρεψε την αντιγραφή.')}}
+function ghCopyKey(){if(!GH||!GH.token)return;const done=()=>flash('ghMsg','Το κλειδί αντιγράφηκε. Στη Συντόμευση «Στο Work Guide» επικόλλησέ το στην κεφαλίδα Authorization, αμέσως μετά το «Bearer ». (Ή στο Safari: Έργα → Συγχρονισμός με GitHub.) Μετά αντέγραψε κάτι άλλο, για να μη μείνει το κλειδί στο πρόχειρο.');try{navigator.clipboard.writeText(GH.token).then(done,()=>flash('ghMsg','Το iPhone δεν επέτρεψε την αντιγραφή.'))}catch(e){flash('ghMsg','Το iPhone δεν επέτρεψε την αντιγραφή.')}}
 function mapAddHash(h){
  const i=h.indexOf('u=');let t=i>=0?h.slice(i+2):'';
  try{t=decodeURIComponent(t)}catch(e){}
@@ -3829,7 +3877,7 @@ function mapAddHash(h){
  MS.addText=t;
 }
 function mapEvents(){
- if(/github\.io$/.test(location.hostname))$('mHelpU').textContent=location.origin+location.pathname+'#map-add?u=';
+ if(GH&&GH.repo)$('mHelpU').textContent=`https://api.github.com/repos/${GH.owner||'GeorgeSkount'}/${GH.repo}/contents/inbox/`;
  mapFilUI();
  addEventListener('resize',()=>{clearTimeout(MS.rz);MS.rz=setTimeout(mapSize,150)});
  addEventListener('hashchange',()=>{if(Date.now()-(toast.at||0)>1500)$('mToast').hidden=true});
@@ -3884,6 +3932,8 @@ function mapEvents(){
  // νέο έργο: θέση από τη φόρμα
  $('pnLocB').addEventListener('click',()=>locOpen({mode:'form'}));
  $('lKeyB').addEventListener('click',locKey);
+ $('mInbox').addEventListener('click',()=>ibOpen(IB.list[0]));
+ $('lDrop').addEventListener('click',()=>{const ib=LD.inbox;if(!ib)return;eArm($('lDrop'),()=>{ibDel(ib);LD.inbox=null;locClose();toast('Η τοποθεσία πετάχτηκε.')})});
  $('lKeyIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();locKey()}});
  if($('ghCopy'))$('ghCopy').addEventListener('click',ghCopyKey);
  $('pnLocX').addEventListener('click',()=>{MS.pend=null;pnLocUI()});
@@ -3958,7 +4008,7 @@ async function ghSync(){
  if(E.mode!=='gh')return;
  if(E.busy){E.again=true;return}
  E.busy=true;E.again=false;eSyncChip();
- try{await ghRead();ghShow();if(E.out.length){await ghWrite();ghShow()}E.stale=false;E.ghErr=''}
+ try{await ghRead();ghShow();if(E.out.length){await ghWrite();ghShow()}E.stale=false;E.ghErr='';ibCheck()}
  catch(e){const k=e&&e.gh;if(k==='auth'||k==='repo'||k==='file')E.ghErr=k;else E.stale=true;clearTimeout(E.retry);if(!E.ghErr)E.retry=setTimeout(ghSync,15000+Math.random()*5000)}
  finally{E.busy=false;eSyncChip();if(E.again)setTimeout(ghSync,300)}
 }
