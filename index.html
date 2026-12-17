@@ -879,7 +879,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
  </form>
 </dialog>
 <div class="mtoast glass" id="mToast" role="status" hidden><span id="mToastT"></span><a class="btn cr" id="mToastA" href="#" target="_blank" rel="noopener" hidden></a><button type="button" class="lx" id="mToastX" aria-label="Κλείσιμο">×</button></div>
-<footer class="wrap foot"><p>Έκδοση v0.5 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
+<footer class="wrap foot"><p>Έκδοση v0.6 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
 
 <style id="v3">
 /* ===== v0.3 · καθαρή εμφάνιση πάνω στη φωτογραφία, κίνηση τύπου iPhone ===== */
@@ -1336,6 +1336,22 @@ header.wrap>.top{position:relative;top:auto}
 @media (prefers-reduced-motion:reduce){.mcard,.lsheet,.mtoast,.mres,.mpin .pp,.mme::before{animation:none!important}}
 .mib{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border-radius:22px;border:1px solid rgba(243,181,102,.45);background:rgba(243,181,102,.12)!important;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;text-align:start;cursor:pointer;animation:cardUp .55s var(--sheet) backwards}
 .mib::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(243,181,102,.25);flex:none}
+</style>
+<style id="edit">
+/* ===== v0.6 · διόρθωση εκκρεμοτήτων, σημειώσεων, παραγγελιών ===== */
+.ibtn.ed{width:34px;padding:0;display:inline-grid;place-items:center;color:var(--ink)}
+.ibtn.ed svg{width:16px;height:16px}
+.it.itedit{display:block;border-color:rgba(243,181,102,.5);background:rgba(243,181,102,.07);animation:mDrop .35s var(--sheet) backwards}
+.ied{display:flex;flex-direction:column;gap:10px}
+.iel{display:flex;flex-direction:column;gap:5px;min-width:0}
+.iel>span{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.ied .ietx,.ied input,.ied select{width:100%;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--edge);border-radius:14px;padding:10px 12px;min-height:46px;transition:border-color .25s,background-color .25s}
+.ied .ietx{resize:none;line-height:1.4;overflow:auto}
+.ied .ietx:focus,.ied input:focus,.ied select:focus{outline:none;border-color:rgba(243,181,102,.6);background:rgba(255,255,255,.1)}
+.ierow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.iel[hidden]{display:none}
+.iebar{display:flex;gap:8px;flex-wrap:wrap}
+.iebar .btn{min-height:42px}
 </style>
 <script>
 {
@@ -3368,7 +3384,7 @@ function geoParse(input){
 function geoLabelFrom(name){return String(name||'').split(',')[0].trim().slice(0,60)}
 const vStr=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 function cleanP(v){const o={name:vStr(v.name,120)||'Χωρίς όνομα',place:vStr(v.place,120),desc:vStr(v.desc,240),next:/^\d{4}-\d{2}-\d{2}$/.test(v.next||'')?v.next:'',status:v.status==='done'?'done':'active',created:vStr(v.created,40)};const n=x=>x===''||x==null||typeof x==='boolean'||Array.isArray(x)?NaN:Number(x),la=n(v.lat),ln=n(v.lng);if(geoOk(la,ln)){o.lat=geoR6(la);o.lng=geoR6(ln)}const lb=vStr(v.label,60).trim();if(lb)o.label=lb;return o}
-function cleanI(v){const k=['todo','order','note'].includes(v.kind)?v.kind:'note';return{kind:k,erg:vStr(v.erg,40),text:vStr(v.text,600),qty:vStr(String(v.qty??''),12),unit:vStr(v.unit,12),st:vStr(v.st,8),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due||'')?v.due:'',created:vStr(v.created,40),closed:vStr(v.closed,40)}}
+function cleanI(v){const k=['todo','order','note'].includes(v.kind)?v.kind:'note';return{kind:k,erg:vStr(v.erg,40),text:vStr(v.text,600),qty:vStr(String(v.qty??''),12),unit:vStr(v.unit,12),st:vStr(v.st,8),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due||'')?v.due:'',created:vStr(v.created,40),closed:vStr(v.closed,40),...(typeof v.edited==='string'&&v.edited?{edited:v.edited.slice(0,40)}:{})}}
 
 function ePut(col,id,data){
  const M=col==='erga'?E.P:E.I;
@@ -4106,18 +4122,18 @@ function todoSort(a,b){
  if(da!==db_)return da-db_;
  return String(b.created).localeCompare(String(a.created));
 }
-const delBtn=id=>`<button class="ibtn x" type="button" data-del="${esc(id)}" aria-label="Διαγραφή">×</button>`;
+const delBtn=id=>edBtn(id)+`<button class="ibtn x" type="button" data-del="${esc(id)}" aria-label="Διαγραφή">×</button>`;
 function liTodo(v,withProj){
  const late=v.st!=='done'&&v.due&&daysTo(v.due)<0;
- return `<li class="it${v.st==='done'?' isdone':''}${late?' late':''}" data-id="${esc(v.id)}"><input type="checkbox" data-done="${esc(v.id)}" ${v.st==='done'?'checked':''} aria-label="Ολοκληρώθηκε: ${esc(v.text)}"><span class="tx">${esc(v.text)}</span><span class="acts">${delBtn(v.id)}</span><div class="meta">${withProj?`<a href="#e-${esc(v.erg||'gen')}">${esc(pName(v.erg))}</a>`:''}<span>Γράφτηκε ${esc(dshort(dayOf(v.created)))}</span>${v.st==='done'&&v.closed?`<span>Έγινε ${esc(dshort(dayOf(v.closed)))}</span>`:dueChip(v)}</div></li>`;
+ return `<li class="it${v.st==='done'?' isdone':''}${late?' late':''}" data-id="${esc(v.id)}"><input type="checkbox" data-done="${esc(v.id)}" ${v.st==='done'?'checked':''} aria-label="Ολοκληρώθηκε: ${esc(v.text)}"><span class="tx">${esc(v.text)}</span><span class="acts">${delBtn(v.id)}</span><div class="meta">${withProj?`<a href="#e-${esc(v.erg||'gen')}">${esc(pName(v.erg))}</a>`:''}<span>Γράφτηκε ${esc(dshort(dayOf(v.created)))}${v.edited?' · διορθώθηκε':''}</span>${v.st==='done'&&v.closed?`<span>Έγινε ${esc(dshort(dayOf(v.closed)))}</span>`:dueChip(v)}</div></li>`;
 }
 function liOrder(v){
  const s=OST[v.st]||OST.need;
  const nx=v.st==='need'?['ord','Παραγγέλθηκε']:v.st==='ord'?['here','Ήρθε']:null;
- return `<li class="it nochk" data-id="${esc(v.id)}"><span class="tx">${v.qty?`<b>${esc(v.qty)} ${esc(v.unit||'')}</b> · `:''}${esc(v.text)}</span><span class="acts">${delBtn(v.id)}</span><div class="meta"><span class="chip ${s[1]}">${s[0]}</span><span>Γράφτηκε ${esc(dshort(dayOf(v.created)))}</span>${nx?`<button class="ibtn" type="button" data-ost="${esc(v.id)}" data-to="${nx[0]}">Σημείωσε: ${nx[1].toLowerCase()}</button>`:''}</div></li>`;
+ return `<li class="it nochk" data-id="${esc(v.id)}"><span class="tx">${v.qty?`<b>${esc(v.qty)} ${esc(v.unit||'')}</b> · `:''}${esc(v.text)}</span><span class="acts">${delBtn(v.id)}</span><div class="meta"><span class="chip ${s[1]}">${s[0]}</span><span>Γράφτηκε ${esc(dshort(dayOf(v.created)))}${v.edited?' · διορθώθηκε':''}</span>${nx?`<button class="ibtn" type="button" data-ost="${esc(v.id)}" data-to="${nx[0]}">Σημείωσε: ${nx[1].toLowerCase()}</button>`:''}</div></li>`;
 }
 function liNote(v){
- return `<li class="it nochk" data-id="${esc(v.id)}"><span class="tx">${esc(v.text)}</span><span class="acts">${delBtn(v.id)}</span><div class="meta"><span>${esc(dshort(dayOf(v.created)))} · ${esc(new Date(v.created).toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'}))}</span></div></li>`;
+ return `<li class="it nochk" data-id="${esc(v.id)}"><span class="tx">${esc(v.text)}</span><span class="acts">${delBtn(v.id)}</span><div class="meta"><span>${esc(dshort(dayOf(v.created)))} · ${esc(new Date(v.created).toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'}))}${v.edited?' · διορθώθηκε':''}</span></div></li>`;
 }
 function orderText(list,title){
  const L=[title||`Παραγγελία · ${new Date().toLocaleDateString('el-GR',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}`,''];
@@ -4128,6 +4144,7 @@ function orderText(list,title){
 /* ---------- έργα: προβολή ---------- */
 function eRenderAll(){
  eSyncChip();
+ if(E.itEdit){if(document.querySelector('li.itedit'))return;E.itEdit=null}
  if(!$('v-home').hidden)renderHome();
  if(!$('v-erga').hidden){if(E.sel)eRenderDet();else eRenderList()}
  eFillErgSelect();
@@ -4259,17 +4276,75 @@ function eArm(b,fn){
  b._t=setTimeout(()=>{delete b.dataset.arm;b.textContent=b._lbl},3500);
 }
 function eItemClick(e){
+ if(itClick(e))return;
  const t=e.target;
  const d=t.closest('[data-del]');if(d){eArm(d,()=>ePut('items',d.dataset.del,null));return}
  const o=t.closest('[data-ost]');if(o){const v=E.I[o.dataset.ost];if(v)ePut('items',o.dataset.ost,{...v,st:o.dataset.to,closed:o.dataset.to==='here'?new Date().toISOString():v.closed});return}
  const f=t.closest('[data-of]');if(f){E.ofil=f.dataset.of;eRenderList();return}
 }
 function eItemChange(e){
+ const ks=e.target.closest('.iekind');if(ks){const w=ks.closest('form').querySelector('.iedw');if(w)w.hidden=ks.value!=='todo';return}
  const c=e.target.closest('[data-done]');if(!c)return;
  const v=E.I[c.dataset.done];if(!v)return;
  ePut('items',c.dataset.done,{...v,st:c.checked?'done':'open',closed:c.checked?new Date().toISOString():''});
 }
-for(const id of ['v-erga','hTodo','hOrd']){$(id).addEventListener('click',eItemClick);$(id).addEventListener('change',eItemChange)}
+/* ---------- διόρθωση εκκρεμότητας, σημείωσης ή παραγγελίας μετά την αποθήκευση ---------- */
+function edBtn(id){return `<button class="ibtn ed" type="button" data-edit="${esc(id)}" aria-label="Διόρθωση" title="Διόρθωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" stroke-linejoin="round"/><path d="M13.5 6.5l4 4"/></svg></button>`}
+function itErgOpts(cur){
+ const ps=Object.entries(E.P).map(([id,p])=>({id,...p})).filter(p=>p.status!=='done'||p.id===cur).sort((a,b)=>String(a.name).localeCompare(String(b.name),'el'));
+ return ps.map(p=>`<option value="${esc(p.id)}"${p.id===cur?' selected':''}>${esc(p.name)}</option>`).join('')+`<option value=""${cur?'':' selected'}>Γενικά (χωρίς έργο)</option>`;
+}
+function itEditForm(id,v){
+ const ord=v.kind==='order';
+ const units=[...$('oUnit').options].map(o=>o.value);if(v.unit&&!units.includes(v.unit))units.unshift(v.unit);
+ const what=ord?'Τι χρειάζεται':v.kind==='todo'?'Εκκρεμότητα':'Σημείωση';
+ return `<form class="ied" data-ied="${esc(id)}" novalidate><label class="iel"><span>${what}</span><textarea class="ietx" rows="2" maxlength="${ord?300:600}" autocapitalize="sentences">${esc(v.text)}</textarea></label><div class="ierow">${ord
+  ?`<label class="iel"><span>Ποσότητα</span><input class="ieqty" inputmode="decimal" maxlength="12" value="${esc(v.qty||'')}" placeholder="—"></label><label class="iel"><span>Μονάδα</span><select class="ieunit">${units.map(u=>`<option${u===(v.unit||'τεμ.')?' selected':''}>${esc(u)}</option>`).join('')}</select></label>`
+  :`<label class="iel"><span>Είδος</span><select class="iekind"><option value="todo"${v.kind==='todo'?' selected':''}>Εκκρεμότητα</option><option value="note"${v.kind==='note'?' selected':''}>Σημείωση</option></select></label><label class="iel iedw"${v.kind==='todo'?'':' hidden'}><span>Έως</span><input type="date" class="iedue" value="${esc(v.due||'')}"></label><label class="iel"><span>Έργο</span><select class="ieerg">${itErgOpts(v.erg||'')}</select></label>`
+ }</div><div class="iebar"><button class="btn cr" type="submit">Αποθήκευση</button><button class="btn" type="button" data-iecancel>Άκυρο</button></div></form>`;
+}
+function itGrow(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,340)+'px'}
+function itEditOpen(id,li){
+ if(!E.I[id]||!li)return;
+ if(E.itEdit&&E.itEdit!==id){const view=li.closest('.view');E.itEdit=null;eRenderAll();li=view&&view.querySelector(`li[data-id="${CSS.escape(id)}"]`);if(!li)return}
+ const v=E.I[id];E.itEdit=id;
+ li.classList.add('itedit');li.innerHTML=itEditForm(id,v);
+ const ta=li.querySelector('.ietx');itGrow(ta);
+ try{ta.focus({preventScroll:true});ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}
+ setTimeout(()=>li.scrollIntoView({block:'nearest',behavior:mRM()?'auto':'smooth'}),60);
+}
+function itEditClose(){E.itEdit=null;eRenderAll()}
+function itEditSave(f){
+ const id=f.dataset.ied,v=E.I[id];
+ if(!v){E.itEdit=null;eRenderAll();toast('Αυτό σβήστηκε στο μεταξύ από άλλη συσκευή.');return}
+ const ta=f.querySelector('.ietx'),text=ta.value.trim();if(!text){ta.focus();return}
+ const o={...v,text:text.slice(0,v.kind==='order'?300:600)};
+ if(v.kind==='order'){const q=f.querySelector('.ieqty').value.trim().slice(0,12);o.qty=q;o.unit=q?f.querySelector('.ieunit').value:''}
+ else{
+  o.erg=f.querySelector('.ieerg').value;
+  if(f.querySelector('.iekind').value==='todo'){o.kind='todo';o.due=f.querySelector('.iedue').value||'';if(v.kind!=='todo'){o.st='open';o.closed=''}}
+  else{o.kind='note';o.st='';o.due='';o.closed=''}
+ }
+ E.itEdit=null;
+ if(['kind','erg','text','qty','unit','due'].every(k=>String(o[k]||'')===String(v[k]||''))){eRenderAll();return}
+ o.edited=new Date().toISOString();
+ ePut('items',id,o);
+ const moved=v.kind!=='order'&&(o.erg||'')!==(v.erg||''),kind=o.kind!==v.kind;
+ toast(moved?`Διορθώθηκε και πήγε στο «${pName(o.erg)}».`:kind?(o.kind==='todo'?'Έγινε εκκρεμότητα.':'Έγινε σημείωση.'):'Διορθώθηκε.');
+}
+function itClick(e){
+ const b=e.target.closest('[data-edit]');if(b){e.preventDefault();itEditOpen(b.dataset.edit,b.closest('li'));return true}
+ if(e.target.closest('[data-iecancel]')){itEditClose();return true}
+ return false;
+}
+function itSubmit(e){const f=e.target.closest('.ied');if(!f)return;e.preventDefault();itEditSave(f)}
+function itKey(e){
+ if(!e.target.closest('.ied'))return;
+ if(e.key==='Escape'){e.preventDefault();itEditClose()}
+ else if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();itEditSave(e.target.closest('.ied'))}
+}
+function itInput(e){if(e.target.classList&&e.target.classList.contains('ietx'))itGrow(e.target)}
+for(const id of ['v-erga','hTodo','hOrd']){$(id).addEventListener('click',eItemClick);$(id).addEventListener('change',eItemChange);$(id).addEventListener('submit',itSubmit);$(id).addEventListener('keydown',itKey);$(id).addEventListener('input',itInput)}
 $('oCopy').addEventListener('click',()=>{const list=eItems(v=>v.kind==='order'&&(v.st||'need')===E.ofil);copyOut(orderText(list,E.ofil==='need'?null:`Παραγγελίες · ${OST[E.ofil][0]}`),'oTxt','oMsg')});
 $('hOrdCopy').addEventListener('click',()=>copyOut(orderText(eItems(v=>v.kind==='order'&&(v.st||'need')==='need')),'hOrdTxt','hOrdMsg'));
 $('hAllA').addEventListener('click',()=>{aOpen(true);window.scrollTo({top:0,behavior:'smooth'})});
@@ -4457,6 +4532,7 @@ function mInit(){
 const VIEWS=['home','erga','map','fakelos','calc','cables','prot','notes','docs'];
 const GROUP={fakelos:'meleti',calc:'meleti',cables:'meleti',prot:'meleti'};
 function route(){
+ E.itEdit=null;
  let h=location.hash.slice(1),note=null;
  if(h.startsWith('n-')){note=h.slice(2);h='notes'}
  if(h.startsWith('map-add')){mapAddHash(h);h='map'}
