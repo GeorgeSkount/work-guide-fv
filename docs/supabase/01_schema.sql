@@ -4,13 +4,19 @@
 -- Αν ξανατρέξει, δεν χαλάει τίποτα και δεν σβήνει δεδομένα.
 -- =====================================================================
 
--- 1. Μέλη της ομάδας (ένα για κάθε χρήστη που φτιάχνεις στο Authentication)
+-- 1. Μέλη της ομάδας (ένα για κάθε λογαριασμό)
+--    Όνομα και επώνυμο είναι υποχρεωτικά: αν λείπουν, το app τα ζητάει στην πρώτη σύνδεση.
+--    must_change_pw: ο προσωρινός κωδικός αλλάζει υποχρεωτικά στην πρώτη σύνδεση.
 create table if not exists public.profiles (
-  id         uuid primary key references auth.users(id) on delete cascade,
-  name       text not null default '' check (char_length(name) <= 60),
-  role       text not null default 'member' check (role in ('admin','member')),
-  active     boolean not null default true,
-  created_at timestamptz not null default now()
+  id             uuid primary key references auth.users(id) on delete cascade,
+  email          text not null default '' check (char_length(email) <= 254),
+  first_name     text not null default '' check (char_length(first_name) <= 40),
+  last_name      text not null default '' check (char_length(last_name) <= 40),
+  name           text generated always as (btrim(first_name || ' ' || last_name)) stored,
+  role           text not null default 'member' check (role in ('admin','member')),
+  active         boolean not null default true,
+  must_change_pw boolean not null default true,
+  created_at     timestamptz not null default now()
 );
 
 -- 2. Έργα
@@ -73,11 +79,15 @@ $$;
 -- 5. Κάθε νέος χρήστης παίρνει προφίλ· ο πρώτος γίνεται διαχειριστής
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
+declare first_user boolean := not exists (select 1 from public.profiles);
 begin
-  insert into public.profiles (id, name, role)
+  insert into public.profiles (id, email, first_name, last_name, role, must_change_pw)
   values (new.id,
-          left(split_part(coalesce(new.email, ''), '@', 1), 60),
-          case when exists (select 1 from public.profiles) then 'member' else 'admin' end)
+          lower(coalesce(new.email, '')),
+          left(btrim(coalesce(new.raw_user_meta_data ->> 'first_name', '')), 40),
+          left(btrim(coalesce(new.raw_user_meta_data ->> 'last_name', '')), 40),
+          case when first_user then 'admin' else 'member' end,
+          not first_user)
   on conflict (id) do nothing;
   return new;
 end $$;
@@ -128,8 +138,10 @@ create or replace function public.guard_profile() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
   if auth.uid() is not null and not public.is_admin()
-     and (new.role is distinct from old.role or new.active is distinct from old.active or new.id is distinct from old.id) then
-    raise exception 'Μόνο ο διαχειριστής αλλάζει ρόλους και πρόσβαση';
+     and (new.role is distinct from old.role or new.active is distinct from old.active
+          or new.id is distinct from old.id or new.email is distinct from old.email
+          or (new.must_change_pw and not old.must_change_pw)) then
+    raise exception 'Μόνο ο διαχειριστής αλλάζει ρόλους, πρόσβαση και email';
   end if;
   return new;
 end $$;
