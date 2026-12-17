@@ -129,10 +129,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .al.isimp{border-color:color-mix(in srgb,var(--hot) 55%,transparent);background:color-mix(in srgb,var(--hot) 8%,var(--in))}
 .chip.due{color:var(--amber)}
 .afoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--mute)}
+.alast{font-size:13px;color:var(--mute);white-space:nowrap;padding:0 6px;font-variant-numeric:tabular-nums}
+.alast.old{color:var(--hot);font-weight:700}
 </style>
 <section class="wrap alerts" aria-label="Ειδοποιήσεις" style="padding:0 max(16px,3vw)">
  <div class="glass ab">
   <button class="abtn" id="aToggle" type="button" aria-expanded="false" aria-controls="aPanel"><span class="abel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg><i class="badge" id="aBadge2" hidden></i></span><span class="at"><b id="aHead">Ειδοποιήσεις</b><span id="aSub"></span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></span></button>
+  <span class="alast" id="aLast"></span>
  </div>
  <div class="glass ap" id="aPanel" hidden>
   <div class="aph"><h2>Νομοθεσία, επιδοτήσεις, προθεσμίες</h2><button class="btn" id="aClose" type="button">Κλείσιμο</button></div>
@@ -2376,6 +2379,7 @@ function renderAlerts(){
  const list=items.filter(x=>!A.filter||(A.filter==='imp'?x.imp:x.cat===A.filter)).sort((a,b)=>(!!(b.imp&&A.shownNew.has(b.id)))-(!!(a.imp&&A.shownNew.has(a.id))));
  $('aList').innerHTML=list.length?list.map(x=>{const c=CAT[x.cat]||['','var(--mute)'];const dd=x.due?daysTo(x.due):null;const src=(Array.isArray(x.src)?x.src:[]).map(s=>{const u=safeUrl(s&&s[1]);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s[0])}</a>`:''}).filter(Boolean).join(' · ');
   return `<li class="al${x.imp?' isimp':''}"><span class="cd" style="--c:${x.imp?'var(--hot)':c[1]}" aria-hidden="true"></span><div><h3>${A.shownNew.has(x.id)?'<span class="nw">Νέο</span> ':''}${x.imp?'<span class="imp">Σημαντικό</span> ':''}${esc(x.t)}</h3><p>${esc(x.x||'')}</p><div class="meta"><span>${esc(c[0])}</span><span>${esc(dfmt(x.date))}</span>${x.upd?`<span>ενημέρωση ${esc(dfmt(x.upd))}</span>`:''}${x.st?`<span class="chip ${esc(x.sc||'')}">${esc(x.st)}</span>`:''}${dd!=null&&dd>=0?`<span>${dd===0?'σήμερα':'σε '+dd+' '+(dd===1?'ημέρα':'ημέρες')}</span>`:''}${src?`<span>Πηγή: ${src}</span>`:''}${x.note&&/^[a-z0-9-]+$/.test(x.note)?`<a href="#n-${x.note}">Σημείωση</a>`:''}</div></div></li>`}).join(''):'<li class="empty">Καμία ειδοποίηση σε αυτή την κατηγορία.</li>';
+ {const c=A.data&&A.data.checked,d=ldate(c),el=$('aLast'),p2=n=>String(n).padStart(2,'0');el.textContent=d?`Τελευταίος έλεγχος: ${p2(d.getDate())}/${p2(d.getMonth()+1)}`:'';el.classList.toggle('old',!!d&&-daysTo(c)>2)}
  $('aChecked').textContent=A.data&&A.data.checked?`Τελευταίος έλεγχος: ${dfmt(A.data.checked)}${A.data.method?' · '+A.data.method:''}`:'';
 }
 function aOpen(v){
