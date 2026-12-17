@@ -183,12 +183,26 @@ create policy "items_update" on public.items for update to authenticated using (
 drop policy if exists "items_delete" on public.items;
 create policy "items_delete" on public.items for delete to authenticated using (public.is_admin());
 
--- 10. Ζωντανές ενημερώσεις: όταν γράφει ένας, το βλέπουν οι άλλοι αμέσως
+-- 10. «Ζωντανό»: το γράφει κάθε 3 μέρες η εργασία του GitHub, ώστε το δωρεάν project να μη σταματήσει ποτέ.
+--     Το app το διαβάζει και προειδοποιεί αν η εργασία σταματήσει.
+create table if not exists public.heartbeat (
+  id   int primary key check (id = 1),
+  at   timestamptz not null default now(),
+  note text not null default ''
+);
+alter table public.heartbeat enable row level security;
+revoke all on public.heartbeat from anon;
+grant select on public.heartbeat to authenticated;
+drop policy if exists "heartbeat_select" on public.heartbeat;
+create policy "heartbeat_select" on public.heartbeat for select to authenticated using (public.is_member());
+insert into public.heartbeat (id, note) values (1, 'δημιουργία') on conflict (id) do nothing;
+
+-- 11. Ζωντανές ενημερώσεις: όταν γράφει ένας, το βλέπουν οι άλλοι αμέσως
 do $$
 begin
   begin alter publication supabase_realtime add table public.projects; exception when others then null; end;
   begin alter publication supabase_realtime add table public.items;    exception when others then null; end;
 end $$;
 
--- Έλεγχος: πρέπει να δείξει 3 γραμμές με rowsecurity = true
-select tablename, rowsecurity from pg_tables where schemaname = 'public' and tablename in ('profiles','projects','items');
+-- Έλεγχος: πρέπει να δείξει 4 γραμμές με rowsecurity = true
+select tablename, rowsecurity from pg_tables where schemaname = 'public' and tablename in ('profiles','projects','items','heartbeat');

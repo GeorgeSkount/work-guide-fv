@@ -1,24 +1,49 @@
-# Εβδομαδιαίο αντίγραφο της βάσης Supabase του Work Guide ΦΒ.
+# Supabase του Work Guide ΦΒ: «ζωντανό» κάθε 3 μέρες + αντίγραφο κάθε Κυριακή.
 # Μπαίνει στο ΙΔΙΩΤΙΚΟ repo work-guide-data ως .github/workflows/backup.yml
 # Χρειάζεται ένα secret στο ίδιο repo: SUPABASE_DB_URL
 # (Supabase → Connect → Session pooler → connection string, με τον κωδικό της βάσης μέσα).
-# Κάθε αντίγραφο μένει σε φάκελο backups/ΕΕΕΕ-ΜΜ-ΗΗ, με πλήρες ιστορικό στο git.
-name: Εβδομαδιαίο αντίγραφο Supabase
+#
+# Ζωντανό: γράφει την ώρα στον πίνακα heartbeat, ώστε το δωρεάν project να μην
+# περάσει ποτέ 7 μέρες χωρίς κίνηση και σταματήσει. Τρέχει κάθε 3 μέρες, άρα
+# ακόμη κι αν χαθεί μία εκτέλεση, προλαβαίνει η επόμενη.
+# Αντίγραφο: φάκελος backups/ΕΕΕΕ-ΜΜ-ΗΗ με ρόλους, δομή και δεδομένα, με ιστορικό στο git.
+# Αν κάτι αποτύχει, το GitHub στέλνει email.
+name: Supabase · ζωντανό και αντίγραφο
 
 on:
   schedule:
-    - cron: '17 3 * * 0'   # κάθε Κυριακή 03:17 UTC (05:17 ώρα Ελλάδας τον χειμώνα)
-  workflow_dispatch: {}    # και με το χέρι: Actions → Run workflow
+    - cron: '41 4 */3 * *'   # κάθε 3 μέρες, 04:41 UTC: ζωντανό
+    - cron: '17 3 * * 0'     # κάθε Κυριακή, 03:17 UTC: ζωντανό + αντίγραφο
+  workflow_dispatch: {}      # με το χέρι: Actions → Run workflow (κάνει και τα δύο)
 
 permissions:
   contents: write
 
 concurrency:
-  group: supabase-backup
+  group: supabase-jobs
   cancel-in-progress: false
 
 jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ζωντανό (γράφει την ώρα στη βάση)
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DB_URL}" ]; then echo "Λείπει το secret SUPABASE_DB_URL"; exit 1; fi
+          command -v psql >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
+          for i in 1 2 3; do
+            if psql "$DB_URL" -v ON_ERROR_STOP=1 -c "insert into public.heartbeat (id, at, note) values (1, now(), 'github') on conflict (id) do update set at = excluded.at, note = excluded.note" -c "select (select count(*) from public.projects) as erga, (select count(*) from public.items) as eggrafes, (select at from public.heartbeat where id = 1) as zontano"; then exit 0; fi
+            echo "Προσπάθεια $i απέτυχε, ξανά σε 60 δευτερόλεπτα"; sleep 60
+          done
+          exit 1
+
   backup:
+    needs: keepalive
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * 0'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -33,7 +58,6 @@ jobs:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           set -euo pipefail
-          if [ -z "${DB_URL}" ]; then echo "Λείπει το secret SUPABASE_DB_URL"; exit 1; fi
           d=$(date -u +%Y-%m-%d)
           mkdir -p "backups/$d"
           supabase db dump --db-url "$DB_URL" -f "backups/$d/roles.sql" --role-only
