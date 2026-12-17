@@ -1,0 +1,51 @@
+# Εβδομαδιαίο αντίγραφο της βάσης Supabase του Work Guide ΦΒ.
+# Μπαίνει στο ΙΔΙΩΤΙΚΟ repo work-guide-data ως .github/workflows/backup.yml
+# Χρειάζεται ένα secret στο ίδιο repo: SUPABASE_DB_URL
+# (Supabase → Connect → Session pooler → connection string, με τον κωδικό της βάσης μέσα).
+# Κάθε αντίγραφο μένει σε φάκελο backups/ΕΕΕΕ-ΜΜ-ΗΗ, με πλήρες ιστορικό στο git.
+name: Εβδομαδιαίο αντίγραφο Supabase
+
+on:
+  schedule:
+    - cron: '17 3 * * 0'   # κάθε Κυριακή 03:17 UTC (05:17 ώρα Ελλάδας τον χειμώνα)
+  workflow_dispatch: {}    # και με το χέρι: Actions → Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: supabase-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Αντίγραφο ρόλων, δομής και δεδομένων
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DB_URL}" ]; then echo "Λείπει το secret SUPABASE_DB_URL"; exit 1; fi
+          d=$(date -u +%Y-%m-%d)
+          mkdir -p "backups/$d"
+          supabase db dump --db-url "$DB_URL" -f "backups/$d/roles.sql" --role-only
+          supabase db dump --db-url "$DB_URL" -f "backups/$d/schema.sql"
+          supabase db dump --db-url "$DB_URL" -f "backups/$d/data.sql" --use-copy --data-only
+          ls -la "backups/$d"
+          test -s "backups/$d/data.sql"
+
+      - name: Αποθήκευση στο repo
+        run: |
+          git config user.name "work-guide-backup"
+          git config user.email "work-guide-backup@users.noreply.github.com"
+          git add backups
+          git commit -m "Αντίγραφο Supabase $(date -u +%Y-%m-%d)" || echo "Καμία αλλαγή"
+          git push

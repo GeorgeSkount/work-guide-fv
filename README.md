@@ -15,3 +15,5 @@
 - `fonts/`: η γραμματοσειρά Manrope (SIL Open Font License), για να δουλεύει και χωρίς σύνδεση στο Google Fonts
 
 Μην ανεβάζεις εδώ έγγραφα πελατών.
+
+**Μπούσουλας του έργου** (αποφάσεις, σχέδιο Supabase, βήματα, ιστορικό): [docs/mpousoulas.md](docs/mpousoulas.md)
