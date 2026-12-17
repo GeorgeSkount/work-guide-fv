@@ -138,10 +138,11 @@ button,input,select,textarea{font:inherit;color:inherit}
   <span class="alast" id="aLast"></span>
  </div>
  <div class="glass ap" id="aPanel" hidden>
-  <div class="aph"><h2>Νομοθεσία, επιδοτήσεις, προθεσμίες</h2><button class="btn" id="aClose" type="button">Κλείσιμο</button></div>
+  <div class="aph"><h2>Νομοθεσία, επιδοτήσεις, προθεσμίες</h2></div>
   <div class="afil" id="aFil"></div>
-  <ul class="alist" id="aList"></ul>
-  <div class="afoot"><span id="aChecked"></span><a href="#n-epidotiseis-2027">Σύνοψη επιδοτήσεων 2027</a></div>
+  <div class="ascr" id="aScr"><ul class="alist" id="aList"></ul>
+  <div class="afoot"><span id="aChecked"></span><a href="#n-epidotiseis-2027">Σύνοψη επιδοτήσεων 2027</a></div></div>
+  <button class="agrab" id="aGrab" type="button" aria-label="Κλείσιμο ειδοποιήσεων"><span></span></button>
  </div>
 </section>
 <nav class="tabbar glass" aria-label="Ενότητες">
@@ -929,7 +930,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
   <p class="msg" id="sbFirstMsg" aria-live="polite"></p>
  </form>
 </dialog>
-<footer class="wrap foot"><p>Έκδοση v0.7 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
+<footer class="wrap foot"><p>Έκδοση v0.7.1 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
 
 <style id="v3">
 /* ===== v0.3 · καθαρή εμφάνιση πάνω στη φωτογραφία, κίνηση τύπου iPhone ===== */
@@ -1402,6 +1403,27 @@ header.wrap>.top{position:relative;top:auto}
 .iel[hidden]{display:none}
 .iebar{display:flex;gap:8px;flex-wrap:wrap}
 .iebar .btn{min-height:42px}
+</style>
+<style id="acenter">
+/* v0.7.1 · κέντρο ειδοποιήσεων */
+.ashade{position:fixed;inset:0;z-index:8;background:rgba(4,8,16,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s ease}
+.ashade.on{opacity:1}
+#aPanel{position:fixed;z-index:9;margin:0;display:flex;flex-direction:column;padding:16px 18px 0;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.5);transition:transform .26s var(--ease),opacity .26s ease;will-change:transform}
+#aPanel[hidden]{display:none}
+#aPanel .ascr{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+#aPanel .alist{max-height:none;overflow:visible}
+#aPanel .aph,#aPanel .afil{flex:none}
+#aPanel .afil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;padding-bottom:2px}
+#aPanel .afil::-webkit-scrollbar{display:none}
+#aPanel .afil .tag{flex:none}
+#aPanel.adrag{transition:none}
+#aPanel.aout{transform:translateY(-48px)!important;opacity:0}
+.agrab{flex:none;display:grid;place-items:center;height:34px;margin:4px -18px 0;border:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.agrab span{width:46px;height:5px;border-radius:3px;background:var(--ink);opacity:.45;transition:opacity .2s}
+.agrab:hover span,.agrab:focus-visible span{opacity:.8}
+html.aopen{overflow:hidden}
+.bellbtn[aria-expanded=true]{background:var(--cream);color:var(--creamk);border-color:var(--cream)}
+@media (prefers-reduced-motion:reduce){#aPanel,.ashade{transition:none}}
 </style>
 <style id="team">
 /* ===== v0.7 · ομάδα: είσοδος, συγχρονισμός, κάδος, ανάθεση ===== */
@@ -2480,13 +2502,51 @@ function renderAlerts(){
  $('aChecked').textContent=A.data&&A.data.checked?`Τελευταίος έλεγχος: ${dfmt(A.data.checked)}${A.data.method?' · '+A.data.method:''}`:'';
 }
 function aOpen(v){
- A.open=v;$('aPanel').hidden=!v;$('aToggle').setAttribute('aria-expanded',v);
+ v=!!v;if(v===!!A.open&&v===!$('aPanel').hidden)return;
+ A.open=v;$('aToggle').setAttribute('aria-expanded',v);$('aBell').setAttribute('aria-expanded',v);
  if(v){A.shownNew=new Set(aNewIds());store.set(AK,aItems().map(aSig));renderAlerts()}
  else{A.shownNew=new Set();renderAlerts()}
+ aSheet(v);
 }
+/* v0.7.1 · κέντρο ειδοποιήσεων: πάνω από τη σελίδα, κλείνει με το καμπανάκι, πάτημα έξω, αλλαγή καρτέλας, Esc,
+   ή σύροντας προς τα πάνω (από τη λαβή, τον τίτλο, ή όταν η λίστα έχει φτάσει στο τέλος) */
+function aShade(){let d=$('aShade');if(!d){d=document.createElement('div');d.id='aShade';d.className='ashade';d.hidden=true;document.body.appendChild(d);
+ d.addEventListener('click',()=>aOpen(false));d.addEventListener('touchmove',e=>e.preventDefault(),{passive:false})}return d}
+function aPlace(){
+ const p=$('aPanel'),t=document.querySelector('.top').getBoundingClientRect(),tb=document.querySelector('.tabbar');
+ const low=tb&&getComputedStyle(tb).position==='fixed'?tb.getBoundingClientRect().top-10:innerHeight-12;
+ const top=Math.max(8,t.bottom+8),w=innerWidth>=900?Math.min(560,t.width):t.width,left=innerWidth>=900?t.right-w:t.left;
+ Object.assign(p.style,{top:top+'px',left:left+'px',width:w+'px',maxHeight:Math.max(220,low-top-36)+'px'});   // μένει λωρίδα για «πάτημα έξω»
+}
+function aSheet(show){
+ const p=$('aPanel'),sh=aShade();
+ if(p.parentNode!==document.body)document.body.appendChild(p);
+ clearTimeout(aSheet.t);
+ if(show){aPlace();p.classList.remove('aout');p.style.transform='';p.hidden=false;sh.hidden=false;document.documentElement.classList.add('aopen');requestAnimationFrame(()=>sh.classList.add('on'))}
+ else{if(p.hidden)return;p.classList.add('aout');sh.classList.remove('on');document.documentElement.classList.remove('aopen');
+  aSheet.t=setTimeout(()=>{p.hidden=true;sh.hidden=true;p.classList.remove('aout');p.style.transform=''},mRM()?0:260)}
+}
+(()=>{
+ const p=$('aPanel'),L=$('aScr');let y0=0,dy=0,t0=0,on=false,ok=false;
+ p.addEventListener('touchstart',e=>{
+  if(!A.open||e.touches.length>1){ok=false;return}
+  const inL=L.contains(e.target);ok=!inL||L.scrollTop+L.clientHeight>=L.scrollHeight-2;
+  y0=e.touches[0].clientY;dy=0;t0=Date.now();on=false;
+ },{passive:true});
+ p.addEventListener('touchmove',e=>{
+  if(!ok)return;const d=e.touches[0].clientY-y0;
+  if(!on){if(d<-8){on=true;p.classList.add('adrag')}else{if(d>8)ok=false;return}}
+  dy=Math.min(0,d);p.style.transform=`translateY(${dy}px)`;e.preventDefault();
+ },{passive:false});
+ const end=()=>{if(!on)return;on=false;p.classList.remove('adrag');const v=dy/Math.max(1,Date.now()-t0);if(dy<-70||v<-.5)aOpen(false);else p.style.transform=''};
+ p.addEventListener('touchend',end);p.addEventListener('touchcancel',()=>{dy=0;end()});
+ $('aGrab').addEventListener('click',()=>aOpen(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&A.open&&!document.querySelector('dialog[open]'))aOpen(false)});
+ addEventListener('resize',()=>{if(A.open)aPlace()});
+ document.querySelector('.tabbar').addEventListener('click',()=>{if(A.open)aOpen(false)});
+})();
 $('aToggle').addEventListener('click',()=>aOpen(!A.open));
-$('aBell').addEventListener('click',()=>{aOpen(true);window.scrollTo({top:0,behavior:'smooth'})});
-$('aClose').addEventListener('click',()=>aOpen(false));
+$('aBell').addEventListener('click',()=>aOpen(!A.open));
 $('aFil').addEventListener('click',e=>{const b=e.target.closest('.tag');if(!b)return;A.filter=b.dataset.acat||null;renderAlerts()});
 $('aList').addEventListener('click',e=>{const a=e.target.closest('a[href^="#n-"]');if(a)aOpen(false)});
 renderAlerts();
@@ -3417,7 +3477,7 @@ return prInit;
 const EK='wg.erga.v1',EOK='wg.erga.out.v1';
 const E={P:{},I:{},mode:'wait',db:null,out:[],busy:false,stale:false,timer:0,got:{},sel:null,kind:'todo',ofil:'need',edit:false};
 (()=>{const c=store.get(EK,null);if(c&&typeof c==='object'){E.P=c.P&&typeof c.P==='object'?c.P:{};E.I=c.I&&typeof c.I==='object'?c.I:{}}const o=store.get(EOK,[]);E.out=Array.isArray(o)?o.filter(x=>x&&x.col&&x.id):[]})();
-const eSave=()=>store.set(EK,{P:E.P,I:E.I});
+const eSave=()=>{if(E.mode==='sb'&&E.sbIdb){try{localStorage.removeItem(EK)}catch(e){}return}store.set(EK,{P:E.P,I:E.I})};   // στην ομάδα το αντίγραφο είναι στο IndexedDB
 const eOutSave=()=>store.set(EOK,E.out);
 const eId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const pad2=n=>String(n).padStart(2,'0');
@@ -4452,7 +4512,7 @@ function itInput(e){if(e.target.classList&&e.target.classList.contains('ietx'))i
 for(const id of ['v-erga','hTodo','hOrd']){$(id).addEventListener('click',eItemClick);$(id).addEventListener('change',eItemChange);$(id).addEventListener('submit',itSubmit);$(id).addEventListener('keydown',itKey);$(id).addEventListener('input',itInput)}
 $('oCopy').addEventListener('click',()=>{const list=eItems(v=>v.kind==='order'&&(v.st||'need')===E.ofil);copyOut(orderText(list,E.ofil==='need'?null:`Παραγγελίες · ${OST[E.ofil][0]}`),'oTxt','oMsg')});
 $('hOrdCopy').addEventListener('click',()=>copyOut(orderText(eItems(v=>v.kind==='order'&&(v.st||'need')==='need')),'hOrdTxt','hOrdMsg'));
-$('hAllA').addEventListener('click',()=>{aOpen(true);window.scrollTo({top:0,behavior:'smooth'})});
+$('hAllA').addEventListener('click',()=>aOpen(true));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-qk]');if(!a)return;if(a.dataset.qk==='order'){setTimeout(()=>{const i=$('oTxtIn');if(i){i.scrollIntoView({block:'center'});i.focus()}},60)}else eSetKind(a.dataset.qk)});
 $('pNewBtn').addEventListener('click',()=>{const f=$('pNew');f.hidden=!f.hidden;$('pNewBtn').setAttribute('aria-expanded',!f.hidden);if(!f.hidden)$('pnName').focus()});
 $('pnCancel').addEventListener('click',()=>{MS.pend=null;pnLocUI();$('pNew').reset();$('pNew').hidden=true;$('pNewBtn').setAttribute('aria-expanded','false')});
@@ -4639,6 +4699,7 @@ const VIEWS=['home','erga','map','fakelos','calc','cables','prot','notes','docs'
 const GROUP={fakelos:'meleti',calc:'meleti',cables:'meleti',prot:'meleti'};
 function route(){
  E.itEdit=null;
+ if(A.open)aOpen(false);
  let h=location.hash.slice(1),note=null;
  if(h.startsWith('n-')){note=h.slice(2);h='notes'}
  if(h.startsWith('map-add')){mapAddHash(h);h='map'}
@@ -4700,6 +4761,40 @@ const smSave=()=>store.set(SBMK,SM);
 const sbEmpty=()=>({P:{},I:{},TP:{},TI:{}});
 E.sbB=(()=>{const b=store.get(SBBK,null);return b&&b.P&&b.I?{P:b.P,I:b.I,TP:b.TP||{},TI:b.TI||{}}:sbEmpty()})();
 E.T={P:{},I:{}};
+
+/* ---------- v0.7.1 · το αντίγραφο της ομάδας στη συσκευή ζει στο IndexedDB (μεγάλος χώρος) ----------
+   Η ουρά αλλαγών (λίγα KB) μένει στο localStorage, που γράφεται αμέσως. Αν το IndexedDB δεν απαντήσει,
+   το app συνεχίζει με το localStorage και κατεβάζει ξανά τα πάντα από τη βάση. */
+const IDB={p:null};
+function idbOpen(){
+ if(IDB.p)return IDB.p;
+ IDB.p=new Promise(ok=>{
+  let done=false;const fin=v=>{if(!done){done=true;ok(v)}};
+  setTimeout(()=>fin(null),2500);
+  try{
+   if(!window.indexedDB)return fin(null);
+   const q=indexedDB.open('wg',1);
+   q.onupgradeneeded=()=>{try{q.result.createObjectStore('kv')}catch(e){}};
+   q.onsuccess=()=>{const db=q.result;db.onversionchange=()=>{try{db.close()}catch(e){}};fin(db)};
+   q.onerror=q.onblocked=()=>fin(null);
+  }catch(e){fin(null)}
+ });
+ return IDB.p;
+}
+async function idbGet(k){const db=await idbOpen();if(!db)return undefined;return new Promise(ok=>{try{const r=db.transaction('kv','readonly').objectStore('kv').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(undefined)}catch(e){ok(undefined)}})}
+async function idbSet(k,v){const db=await idbOpen();if(!db)return false;return new Promise(ok=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok(true);t.onerror=t.onabort=()=>ok(false)}catch(e){ok(false)}})}
+async function idbDel(k){const db=await idbOpen();if(!db)return false;return new Promise(ok=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>ok(true);t.onerror=t.onabort=()=>ok(false)}catch(e){ok(false)}})}
+async function sbBaseLoad(){
+ const ls=store.get(SBBK,null),ib=await idbGet('sb.base'),db=await idbOpen();
+ const good=b=>b&&b.P&&b.I;
+ let b=good(ib)&&good(ls)?((ib.at||0)>=(ls.at||0)?ib:ls):good(ib)?ib:good(ls)?ls:null;
+ if(db){E.sbIdb=true;if(good(ls)){if(await idbSet('sb.base',b))lsDel(SBBK)}try{localStorage.removeItem(EK)}catch(e){}}
+ return b?{P:b.P,I:b.I,TP:b.TP||{},TI:b.TI||{}}:null;
+}
+function sbBaseSave(B){
+ const v={...B,at:Date.now()};
+ idbSet('sb.base',v).then(ok=>{if(ok){E.sbIdb=true;lsDel(SBBK)}else{E.sbIdb=false;store.set(SBBK,v)}});
+}
 
 /* ---------- σύνδεση με τον server ---------- */
 const sbH=(tok,x)=>({apikey:SB.key,...(tok?{Authorization:'Bearer '+tok}:{}),...(x||{})});
@@ -4894,7 +4989,7 @@ async function sbPull(full){
  const put=(L,T,id,o,del)=>{if(del){T[id]=o;delete L[id]}else{L[id]=o;delete T[id]}};
  for(const r of pr){put(B.P,B.TP,r.id,sbP(r),!!r.deleted_at);mx=Math.max(mx,Date.parse(r.updated_at)||0)}
  for(const r of ir){put(B.I,B.TI,r.id,sbI(r),!!r.deleted_at);mx=Math.max(mx,Date.parse(r.updated_at)||0)}
- E.sbB=B;store.set(SBBK,B);
+ E.sbB=B;sbBaseSave(B);if(full)E.sbPulled=true;
  SM.mx=mx;SM.since=mx?new Date(mx-120000).toISOString():'';if(full)SM.full=Date.now();smSave();
  sbShow();
 }
@@ -4914,6 +5009,8 @@ function sbAfter(full){
 function sbStart(){
  E.mode='sb';E.sbErr='';E.stale=false;sbClasses();
  sbShow();
+ // το αντίγραφο έρχεται από το IndexedDB σε λίγα ms· αν προλάβει η πλήρης λήψη από τη βάση, κρατάμε τη φρέσκια
+ sbBaseLoad().then(b=>{if(b&&!E.sbPulled){E.sbB=b;E.sbSig='';sbShow()}sbPanel()});
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
  if(!E.sbTimer){
   E.sbTimer=setInterval(()=>{if(!document.hidden&&E.mode==='sb')sbSync()},30000);
@@ -5012,7 +5109,7 @@ async function sbLogin(e){
 function sbOtherUser(){
  // άλλος χρήστης στην ίδια συσκευή: ό,τι περίμενε να ανέβει κρατιέται στα «Απορρίφθηκαν», όχι στο όνομα του νέου
  if(E.out.length){const f=store.get(SBFK,[]);for(const o of E.out)f.push({...o,err:'άλλος χρήστης στη συσκευή',failed:new Date().toISOString()});store.set(SBFK,f.slice(-100))}
- E.out=[];eOutSave();E.sbB=sbEmpty();lsDel(SBBK);
+ E.out=[];eOutSave();E.sbB=sbEmpty();lsDel(SBBK);idbDel('sb.base');
  Object.assign(SM,{since:'',mx:0,full:0,me:null,team:{},teamAt:0,hb:'',hbAt:0,pwDone:'',mine:false});smSave();
 }
 async function sbEnter(){
@@ -5045,7 +5142,7 @@ async function sbLogout(force){
  if(n){const f=store.get(SBFK,[]);for(const o of E.out)f.push({...o,err:'αποσύνδεση πριν ανέβει',failed:new Date().toISOString()});store.set(SBFK,f.slice(-100))}
  const tok=SBS&&SBS.at;
  if(tok)sbFetch('/auth/v1/logout',{method:'POST',headers:sbH(tok)}).catch(()=>{});
- SBS=null;lsDel(SBK);lsDel(SBBK);
+ SBS=null;lsDel(SBK);lsDel(SBBK);idbDel('sb.base');
  const keep={email:SM.email,exp:SM.exp,exp0:SM.exp0,snooze:SM.snooze,migr:SM.migr,ghOff:SM.ghOff};Object.assign(SM,SM0(),keep);smSave();
  E.sbB=sbEmpty();E.out=[];eOutSave();E.P={};E.I={};E.T={P:{},I:{}};E.sbErr='';E.stale=false;eSave();
  try{sessionStorage.setItem(SBLK,'1')}catch(e){}
@@ -5258,6 +5355,7 @@ function sbPanel(force){
  let h=`<p class="sbwho">Συνδεδεμένος ως <b>${esc(me?sbFullName(me):SBS.email)}</b> · ${esc(SBS.email)}${me&&me.role==='admin'?' · <span class="chip">Διαχειριστής</span>':''}</p>`;
  h+=`<p class="sbst"><span>${esc(st)}</span>${SM.full?`<span class="prog">Τελευταίος πλήρης έλεγχος ${esc(new Date(SM.full).toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'}))}</span>`:''}</p>`;
  h+=`<div class="bar"><button class="btn" type="button" data-sbnow>Συγχρονισμός τώρα</button><button class="btn" type="button" data-sbexp>Κατέβασμα αντιγράφου</button><button class="btn" type="button" data-sbpw>Αλλαγή κωδικού</button><button class="btn${sbOutArm.t?' sbarm':''}" type="button" data-sbout>${esc(sbOutLbl())}</button></div>`;
+ h+=`<p class="prog">Αντίγραφο στη συσκευή: ${E.sbIdb?'IndexedDB ✓':'localStorage (το IndexedDB δεν απάντησε)'}</p>`;
  if(SM.exp)h+=`<p class="prog">Τελευταίο αντίγραφο από αυτή τη συσκευή: ${esc(new Date(SM.exp).toLocaleDateString('el-GR',{day:'numeric',month:'short'}))}</p>`;
  if(SM.migr)h+=`<p class="prog">Μεταφορά στην ομάδα: ${esc(new Date(SM.migr.at).toLocaleDateString('el-GR',{day:'numeric',month:'short'}))} · ${SM.migr.P} έργα, ${SM.migr.I} εγγραφές ✓</p>`;
  if(f.length)h+=`<details class="sbrej"><summary>Απορρίφθηκαν ${f.length} ${f.length===1?'αλλαγή':'αλλαγές'} · κρατήθηκαν εδώ</summary><ul>${f.slice(-20).reverse().map(x=>{const t=x.data||x.row||{};return `<li>${esc(String(t.text||t.name||x.id).slice(0,80))} <span class="prog">${esc(x.err||'')}</span></li>`}).join('')}</ul><div class="bar"><button class="btn" type="button" data-sbexp>Κατέβασμα (μαζί με αυτές)</button><button class="ibtn x" type="button" data-sbrejclr>Καθάρισμα λίστας</button></div></details>`;
