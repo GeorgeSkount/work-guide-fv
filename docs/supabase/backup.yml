@@ -1,20 +1,19 @@
-# Supabase του Work Guide ΦΒ: «ζωντανό» κάθε 3 μέρες + αντίγραφο κάθε Κυριακή.
+# Supabase του Work Guide ΦΒ: κάθε μέρα «ζωντανό» + αντίγραφο.
 # Μπαίνει στο ΙΔΙΩΤΙΚΟ repo work-guide-data ως .github/workflows/backup.yml
 # Χρειάζεται ένα secret στο ίδιο repo: SUPABASE_DB_URL
 # (Supabase → Connect → Session pooler → connection string, με τον κωδικό της βάσης μέσα).
 #
-# Ζωντανό: γράφει την ώρα στον πίνακα heartbeat, ώστε το δωρεάν project να μην
-# περάσει ποτέ 7 μέρες χωρίς κίνηση και σταματήσει. Τρέχει κάθε 3 μέρες, άρα
-# ακόμη κι αν χαθεί μία εκτέλεση, προλαβαίνει η επόμενη.
+# Τρέχει στους servers του GitHub, άρα δεν εξαρτάται από κανένα κινητό ή υπολογιστή.
+# Ζωντανό: γράφει την ώρα στον πίνακα heartbeat (κίνηση στη βάση) και καλεί το /rpc/ping (κίνηση στο API),
+# ώστε το δωρεάν project να μην περάσει ποτέ 7 μέρες χωρίς κίνηση. Κάθε μέρα = 7 ευκαιρίες πριν από την παύση.
 # Αντίγραφο: φάκελος backups/ΕΕΕΕ-ΜΜ-ΗΗ με ρόλους, δομή και δεδομένα, με ιστορικό στο git.
-# Αν κάτι αποτύχει, το GitHub στέλνει email.
+# Αν κάτι αποτύχει, το GitHub στέλνει email. Αν δεν τρέξει για 4 μέρες, το app του διαχειριστή το δείχνει.
 name: Supabase · ζωντανό και αντίγραφο
 
 on:
   schedule:
-    - cron: '41 4 */3 * *'   # κάθε 3 μέρες, 04:41 UTC: ζωντανό
-    - cron: '17 3 * * 0'     # κάθε Κυριακή, 03:17 UTC: ζωντανό + αντίγραφο
-  workflow_dispatch: {}      # με το χέρι: Actions → Run workflow (κάνει και τα δύο)
+    - cron: '17 3 * * *'     # κάθε μέρα, 03:17 UTC (05:17 ώρα Ελλάδας το χειμώνα)
+  workflow_dispatch: {}      # με το χέρι: Actions → Run workflow
 
 permissions:
   contents: write
@@ -23,12 +22,24 @@ concurrency:
   group: supabase-jobs
   cancel-in-progress: false
 
+env:
+  SB_URL: https://zdzmzgvszrnildtfbzsz.supabase.co
+  SB_KEY: sb_publishable_3fywh3kRA_SccnyJrGdzIw_28Y0Cu84   # δημόσιο από σχεδιασμό
+
 jobs:
   keepalive:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Ζωντανό (γράφει την ώρα στη βάση)
+      - name: Ζωντανό από το API (ping)
+        run: |
+          for i in 1 2 3; do
+            if curl -fsS -X POST "$SB_URL/rest/v1/rpc/ping" -H "apikey: $SB_KEY" -H "Content-Type: application/json" -d '{}'; then echo; exit 0; fi
+            echo "Προσπάθεια $i απέτυχε, ξανά σε 60 δευτερόλεπτα"; sleep 60
+          done
+          echo "::warning::Το ping δεν απάντησε (έτρεξε το 02_ping.sql;). Συνεχίζει με τη βάση."
+
+      - name: Ζωντανό στη βάση (γράφει την ώρα)
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
@@ -43,7 +54,6 @@ jobs:
 
   backup:
     needs: keepalive
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * 0'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -72,4 +82,5 @@ jobs:
           git config user.email "work-guide-backup@users.noreply.github.com"
           git add backups
           git commit -m "Αντίγραφο Supabase $(date -u +%Y-%m-%d)" || echo "Καμία αλλαγή"
+          git pull --rebase --quiet || true
           git push
