@@ -91,7 +91,7 @@
    │
    ├─► κάθε μέρα «ζωντανό» → heartbeat + /rpc/ping (GitHub Actions, να μη σταματήσει ποτέ)
    ├─► κάθε μέρα αντίγραφο → ιδιωτικό repo work-guide-data/backups/ (GitHub Actions)
-   │      └─► κάθε μέρα → υπολογιστής Documents\Work Guide backups → Google Drive
+   │      └─► κάθε μέρα → υπολογιστής Documents\Bt Energy\work guide app\backups → Google Drive
    └─► «Κατέβασμα αντιγράφου» από το app → όπου θες
 ```
 
@@ -183,8 +183,8 @@
 
 0. **«Ζωντανό» κάθε μέρα**, από το ίδιο αρχείο εργασίας: γράφει την ώρα στον πίνακα `heartbeat` και καλεί το `/rpc/ping` του API, ώστε το δωρεάν project να μη σταματήσει ποτέ. Αν αποτύχει, σου έρχεται email από το GitHub, και το app του διαχειριστή γράφει «Το ζωντανό δεν έτρεξε για X μέρες».
 1. **Αυτόματο κάθε μέρα:** GitHub Actions στο ιδιωτικό `work-guide-data`, αρχείο `docs/supabase/backup.yml`. Γράφει `backups/ΕΕΕΕ-ΜΜ-ΗΗ/` με `roles.sql`, `schema.sql`, `data.sql`. Μένει ιστορικό κάθε μέρας.
-1β. **Τοπικό κάθε μέρα:** ο Χρονοπρογραμματιστής των Windows τρέχει το `docs/backup-local/work-guide-backup.bat`, που φέρνει τα νέα αντίγραφα στο `Documents\Work Guide backups` και τα αντιγράφει και στο Google Drive.
-2. **Κουμπί «Κατέβασμα αντιγράφου»** (Έργα → Ομάδα). Κατεβάζει ένα JSON με όλα (και τον κάδο) και δύο CSV για Excel (έργα, εγγραφές). Στο iPhone ανοίγει το μενού κοινοποίησης: «Αποθήκευση στα Αρχεία». Φύλαξέ το στο `Documents\Work Guide backups`.
+1β. **Τοπικό κάθε μέρα:** ο Χρονοπρογραμματιστής των Windows τρέχει το `docs/backup-local/work-guide-backup.bat`, που φέρνει τα νέα αντίγραφα στο `Documents\Bt Energy\work guide app\backups` και τα αντιγράφει και στο Google Drive.
+2. **Κουμπί «Κατέβασμα αντιγράφου»** (Έργα → Ομάδα). Κατεβάζει ένα JSON με όλα (και τον κάδο) και δύο CSV για Excel (έργα, εγγραφές). Στο iPhone ανοίγει το μενού κοινοποίησης: «Αποθήκευση στα Αρχεία». Φύλαξέ το στο `Documents\Bt Energy\work guide app\backups`.
 3. **Υπενθύμιση:** αν περάσουν 7 μέρες από το τελευταίο κατέβασμα, το app σου το θυμίζει.
 4. **Επαναφορά:** από τα `.sql` στο SQL Editor. Εργαλείο επαναφοράς από JSON μέσα στο app: δεν έχει γίνει ακόμη (§9).
 5. Με το **Pro**, προστίθενται τα καθημερινά αυτόματα backups του Supabase.
@@ -255,7 +255,7 @@
 
 Τι εξασφαλίζει: μια εργασία στους servers του GitHub τρέχει **κάθε μέρα**, ανεξάρτητα από κινητά και υπολογιστές. Γράφει στη βάση και καλεί το API (ζωντανό), και κρατά αντίγραφο όλης της βάσης στο ιδιωτικό `work-guide-data`. Το Supabase παγώνει μετά από 7 μέρες χωρίς κίνηση, άρα έχει 7 ευκαιρίες. Αν αποτύχει, έρχεται email από το GitHub. Αν δεν τρέξει 4 μέρες, το app του διαχειριστή το δείχνει. Και αν παγώσει παρ' όλα αυτά, ξεπαγώνει από το dashboard με ένα κουμπί, χωρίς απώλειες.
 
-Πού υπάρχουν αντίγραφα: Supabase (ζωντανά) → GitHub `work-guide-data/backups/` (κάθε μέρα, με ιστορικό) → υπολογιστής `Documents\Work Guide backups` (κάθε μέρα) → Google Drive `Work Guide backups` (αν υπάρχει στον υπολογιστή) → και με το χέρι «Κατέβασμα αντιγράφου» από το app.
+Πού υπάρχουν αντίγραφα: Supabase (ζωντανά) → GitHub `work-guide-data/backups/` (κάθε μέρα, με ιστορικό) → υπολογιστής `Documents\Bt Energy\work guide app\backups` (κάθε μέρα) → Google Drive `Work Guide backups` (αν υπάρχει στον υπολογιστή) → και με το χέρι «Κατέβασμα αντιγράφου» από το app.
 
 **Α. Supabase**
 
@@ -275,17 +275,17 @@
 **Γ. Υπολογιστής (τοπικό αντίγραφο)**
 
 7. Εγκατάσταση **Git for Windows** από το git-scm.com (Next σε όλα).
-8. Φτιάξε τον φάκελο `Documents\Work Guide backups`. Άνοιξε «Γραμμή εντολών» (Win+R → `cmd`) και γράψε:
-   - `cd "%USERPROFILE%\Documents\Work Guide backups"`
+8. Φάκελος για τα αντίγραφα: `C:\Users\skoun\Documents\Bt Energy\work guide app\backups` (19 Δεκ, αντί για `Documents\Work Guide backups`). Άνοιξε «Γραμμή εντολών» (Win+R → `cmd`) και γράψε:
+   - `cd /d "%USERPROFILE%\Documents\Bt Energy\work guide app\backups"`
    - `git clone https://github.com/GeorgeSkount/work-guide-data.git`
    - Ανοίγει browser για είσοδο στο GitHub → Authorize. Μετά δεν ξαναζητά.
-9. Βάλε το `work-guide-backup.bat` (`docs/backup-local/`) στον ίδιο φάκελο και κάνε του διπλό κλικ μία φορά. Πρέπει να εμφανιστεί `last-update.log`.
+9. Βάλε το `work-guide-backup.bat` (`docs/backup-local/`) στον ίδιο φάκελο, δίπλα στον `work-guide-data`, και κάνε του διπλό κλικ μία φορά. Δουλεύει στον φάκελο όπου βρίσκεται, όποιος κι αν είναι. Πρέπει να εμφανιστεί `last-update.log`.
 10. **Χρονοπρογραμματιστής εργασιών** (Task Scheduler) → Δημιουργία βασικής εργασίας → «Work Guide αντίγραφο» → Καθημερινά, 09:00 → Εκκίνηση προγράμματος → το `.bat` → Τέλος. Μετά: Ιδιότητες → Ρυθμίσεις → ✔ «Εκτέλεση της εργασίας το συντομότερο δυνατό μετά από χαμένη προγραμματισμένη έναρξη».
 
 **Δ. Έλεγχος**
 
 11. App → Έργα → Ομάδα: «Supabase ζωντανό: σήμερα».
-12. Στον υπολογιστή: `backups\ημερομηνία\data.sql` υπάρχει και έχει μέσα ονόματα έργων.
+12. Στον υπολογιστή: `backups\work-guide-data\backups\ημερομηνία\data.sql` υπάρχει και έχει μέσα ονόματα έργων.
 
 ### Φάση 5 · Συνεργάτες (εσύ, 2 λεπτά ο καθένας)
 
