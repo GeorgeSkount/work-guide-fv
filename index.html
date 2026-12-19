@@ -289,6 +289,7 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
    <div class="bar"><button class="btn cr" type="button" id="sbMigGo">Μεταφορά στην ομάδα</button><button class="btn" type="button" id="sbMigNo">Δεν χρειάζεται</button></div>
    <p class="msg" id="sbMigMsg" aria-live="polite"></p>
   </section>
+  <section class="glass panel h9push" id="h9Push" hidden aria-live="polite"></section>
   </div>
   <div id="h9MineTop" hidden></div>
   <div id="h9Live" hidden></div>
@@ -517,6 +518,7 @@ textarea.cp{width:100%;min-height:140px;margin-top:8px;border-radius:16px;border
   <section class="glass panel sbnote" id="sbNote" hidden aria-live="polite"></section>
   
   <details class="glass h9row pfrow" id="pfTeamD"><summary><span>Η ομάδα μου</span><em id="pfTeamN"></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div id="pfTeamBody"><div id="pfTeam" hidden></div></div></details>
+  <details class="glass h9row pfrow" id="pfPushD" hidden><summary><span>Ειδοποιήσεις</span><em id="pfPushN"></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div id="pfPushBody"></div></details>
   <details class="glass h9row pfrow" id="pfSetD"><summary><span>Ρυθμίσεις εφαρμογής</span><em>Συγχρονισμός, αντίγραφα, κάδος</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div id="pfSetBody">
   <div class="pfst" id="pfSt"><span>Κατάσταση</span><button class="sync" id="eSync" type="button" title="Ρυθμίσεις συγχρονισμού"></button></div>
   <details class="glass panel ghset" id="sbSet" open>
@@ -542,7 +544,7 @@ textarea.cp{width:100%;min-height:140px;margin-top:8px;border-radius:16px;border
   
   <details class="pdone" id="sbTrash" hidden><summary><span>Κάδος (<span id="sbTrashN">0</span>)</span></summary><span class="sbth" id="sbTrashH"></span><ul class="ilist" id="sbTrashL"></ul></details>
   </div></details>
-  <p class="pfver">BT Energy · v0.9</p>
+  <p class="pfver">BT Energy · v0.10</p>
  </div>
 </section>
 
@@ -1072,7 +1074,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
   <p class="msg" id="vfMsg" aria-live="polite"></p>
  </form>
 </dialog>
-<footer class="wrap foot"><p>BT Energy · έκδοση v0.9 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
+<footer class="wrap foot"><p>BT Energy · έκδοση v0.10 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
 
 <style id="v3">
 /* ===== v0.3 · καθαρή εμφάνιση πάνω στη φωτογραφία, κίνηση τύπου iPhone ===== */
@@ -1695,6 +1697,28 @@ html:not(.sbon) .sbonly,html:not(.sbmany) .sbteamonly{display:none!important}
 .ibtn.sbx{color:var(--rose);border-color:color-mix(in srgb,var(--rose) 45%,transparent)}
 </style>
 <style id="v9">
+/* ===== v0.10 · ειδοποιήσεις ===== */
+#pfPushBody{padding:0 18px 16px}
+.pp9st{margin:2px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.pp9st b{font-weight:650}
+.pp9b{margin-top:12px;flex-wrap:wrap}
+#pfPushBody .msg:empty{display:none}
+.pp9h{margin:16px 0 4px;font-size:12.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.pp9{list-style:none;margin:0;padding:0}
+.pp9 li{border-top:1px solid var(--line)}.pp9 li:first-child{border-top:0}
+.pp9 label{display:flex;align-items:center;gap:14px;padding:11px 0;cursor:pointer}
+.pp9 label>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pp9 b{font-size:15px;font-weight:600;letter-spacing:-.01em}.pp9 small{font-size:12.5px;color:var(--mute)}
+.pp9n{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--mute)}
+.sw9{appearance:none;-webkit-appearance:none;flex:none;width:50px;height:30px;border-radius:999px;margin:0;position:relative;cursor:pointer;
+ background:rgba(255,255,255,.16);border:1px solid var(--edge);transition:background .25s var(--spring)}
+.sw9::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#f6f2ea;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .3s var(--spring)}
+.sw9:checked{background:#34c77b;border-color:transparent}.sw9:checked::after{transform:translateX(20px)}
+.sw9:focus-visible{outline:2px solid var(--amb);outline-offset:3px}
+.h9push{background:linear-gradient(135deg,rgba(255,181,71,.2),rgba(255,255,255,.05) 60%)!important}
+.h9push h2{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.sw9,.sw9::after{transition:none}}
+
 /* ===== v0.9 · BT Energy: Inter, γυαλί, διαβαθμίσεις ===== */
 @font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-greek.woff2) format('woff2-variations'),url(fonts/inter-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
 @font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext.woff2) format('woff2-variations'),url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -5624,6 +5648,7 @@ async function sbLogout(force){
   clearTimeout(sbOutArm.k);sbOutArm.k=setTimeout(()=>{sbOutArm.t=0;sbPanel(true)},6000);return;
  }
  sbOutArm.t=0;clearTimeout(sbOutArm.k);
+ p10Out();
  const n=E.out.length;
  if(n){const f=store.get(SBFK,[]);for(const o of E.out)f.push({...o,err:'αποσύνδεση πριν ανέβει',failed:new Date().toISOString()});store.set(SBFK,f.slice(-100))}
  const tok=SBS&&SBS.at;
@@ -5811,7 +5836,7 @@ function sbNotes(){
 function sbCsv(rows){return '\ufeff'+rows.map(r=>r.map(x=>{const s=String(x==null?'':x);return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n')}
 async function sbExport(){
  const day=todayIso(),who=SM.me?sbFullName(SM.me):'',nm=id=>id?sbFullName(SM.team[id])||'':'',d=s=>s?new Date(s).toLocaleString('el-GR'):'';
- const data={app:'BT Energy',version:'v0.9',exported:new Date().toISOString(),by:who,mode:E.mode,projects:E.P,items:E.I,trash:E.T,pending:E.out,rejected:store.get(SBFK,[]),team:Object.entries(SM.team||{}).map(([id,t])=>({id,name:sbFullName(t),email:t.email,role:t.role,active:t.active}))};
+ const data={app:'BT Energy',version:'v0.10',exported:new Date().toISOString(),by:who,mode:E.mode,projects:E.P,items:E.I,trash:E.T,pending:E.out,rejected:store.get(SBFK,[]),team:Object.entries(SM.team||{}).map(([id,t])=>({id,name:sbFullName(t),email:t.email,role:t.role,active:t.active}))};
  const ST={open:'Ανοιχτή',done:'Έγινε',need:'Για παραγγελία',ord:'Παραγγέλθηκε',here:'Ήρθε'};
  const pr=[['Έργο','Τοποθεσία','Περιγραφή','Κατάσταση','Επόμενη επίσκεψη','Πλάτος','Μήκος','Δημιουργία','Από']];
  for(const [,p] of Object.entries(E.P).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name),'el')))pr.push([p.name,p.place,p.desc,p.status==='done'?'Ολοκληρωμένο':'Σε εξέλιξη',p.next,p.lat??'',p.lng??'',d(p.created),nm(p._by)]);
@@ -6648,7 +6673,7 @@ function v9Profile(){
 
 /* ---------- όλα μαζί ---------- */
 function v9All(){
- v9Avi();n9Render();
+ v9Avi();n9Render();p10All();
  if(!$('v-home').hidden)v9Home();
  if(!$('v-profil').hidden)v9Profile();
  if(!$('v-erga').hidden&&!E.sel)v9ErgaPost();
@@ -6702,7 +6727,217 @@ function v9Boot(){
  v9All();
 }
 
-eSetKind('todo');eInit();sbBoot();vBoot();v9Boot();
+
+/* ===== v0.10 · ειδοποιήσεις στο κινητό (push) =====
+   Η βάση (05_push.sql) φωνάζει τη function «push» σε κάθε check-in, check-out, παραγγελία, αλλαγή προγράμματος
+   και στις 08:00 τις καθημερινές· η function στέλνει στις συσκευές που ενεργοποιήθηκαν εδώ.
+   Η άδεια ζητιέται μόνο με πάτημα κουμπιού. Οι επιλογές ανά είδος ισχύουν για όλες τις συσκευές του χρήστη. */
+const PUK='wg.push.v1',PUL='wg.push.later.v1';
+const P10={srv:null,key:null,reg:null,sub:null,prefs:null,devs:null,busy:false,msg:'',chk:0};
+const P10T=[['checkin','Check-in','Ποιος έφτασε σε ποιο έργο'],['checkout','Check-out','Ποιος έφυγε και τι έγινε'],['orders','Παραγγελίες','Νέα υλικά που χρειάζονται'],['plans','Πρόγραμμα','Νέο, αλλαγή ή ακύρωση'],['morning','Το πρόγραμμα της μέρας','08:00, Δευτέρα με Παρασκευή']];
+const p10Ok=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!window.claude;
+const p10iOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const p10Home=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const p10Perm=()=>'Notification' in window?Notification.permission:'default';
+const p10On=()=>{const s=store.get(PUK,null);return s&&SBS&&s.uid===SBS.uid?s:null};
+const p10Bytes=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+function p10Label(){
+ const u=navigator.userAgent;
+ const os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac OS X/.test(u)?'Mac':/Linux/.test(u)?'Linux':'Συσκευή';
+ const br=/Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung':/OPR\//.test(u)?'Opera':/Firefox|FxiOS/.test(u)?'Firefox':/CriOS|Chrome\//.test(u)?'Chrome':/Safari/.test(u)?'Safari':'';
+ return (os+(br?` · ${br}`:'')+(p10Home()?' · app':'')).slice(0,60);
+}
+async function p10Fn(body){
+ const r=await sbReq('POST','/functions/v1/push',body);const j=await sbJ(r);
+ if(r.status===404&&(!j||j.code==='NOT_FOUND'||/not found/i.test(sbMsg(j))))throw {p10:'none'};
+ if(!r.ok)throw {p10:'err',status:r.status,msg:sbMsg(j)||`σφάλμα ${r.status}`};
+ return j||{};
+}
+async function p10Reg(){
+ if(P10.reg)return P10.reg;
+ const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,no)=>setTimeout(()=>no(new Error('sw')),8000))]);
+ P10.reg=reg;return reg;
+}
+// κλειδί της ομάδας (δημόσιο): μία φορά, και ξανά αν αλλάξει
+async function p10Key(force){
+ if(P10.key&&!force)return P10.key;
+ const c=store.get(PUK+'.key',null);
+ if(c&&c.k&&!force&&Date.now()-c.at<7*864e5){P10.key=c.k;P10.srv='ok';return c.k}
+ try{const j=await p10Fn({op:'key'});if(!j.key)throw {p10:'err',msg:'χωρίς κλειδί'};P10.key=j.key;P10.srv='ok';store.set(PUK+'.key',{k:j.key,at:Date.now()});return j.key}
+ catch(e){if(e&&e.p10==='none'){P10.srv='none'}else if(e&&e.p10==='err'&&e.status>=500){P10.srv='none'}throw e}
+}
+async function p10Save(sub){
+ const j=sub.toJSON(),k=j.keys||{};
+ const r=await p10Fn({op:'sub',endpoint:j.endpoint,p256dh:k.p256dh,auth:k.auth,label:p10Label()});
+ store.set(PUK,{uid:SBS.uid,ep:j.endpoint,at:Date.now()});P10.sub=sub;return r;
+}
+const p10Same=(sub,key)=>{try{const a=new Uint8Array(sub.options.applicationServerKey||[]),b=p10Bytes(key);return a.length===b.length&&a.every((x,i)=>x===b[i])}catch(e){return true}};
+async function p10Sub(reg,key){
+ let sub=await reg.pushManager.getSubscription();
+ if(sub&&!p10Same(sub,key)){try{await sub.unsubscribe()}catch(e){}sub=null}
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:p10Bytes(key)});
+ return sub;
+}
+// από πάτημα κουμπιού: η άδεια ζητιέται μέσα στο ίδιο πάτημα (το Safari του iPhone αλλιώς την αρνείται)
+async function p10Enable(){
+ if(P10.busy)return;P10.busy=true;P10.msg='';p10Render();
+ try{
+  // πρώτα η άδεια, μέσα στο πάτημα· με την άδεια δοσμένη, η εγγραφή δεν θέλει πάτημα
+  let perm=p10Perm();
+  if(perm==='default')perm=await Notification.requestPermission();
+  perm=p10Perm();
+  if(perm==='denied')throw {p10:'denied'};
+  if(perm!=='granted')throw {p10:'later'};
+  const key=await p10Key(),reg=await p10Reg(),sub=await p10Sub(reg,key);
+  await p10Save(sub);
+  store.set(PUL,0);
+  toast('Οι ειδοποιήσεις άνοιξαν σε αυτή τη συσκευή.');
+  p10Devs();
+ }catch(e){
+  P10.msg=e&&e.p10==='denied'?'':e&&e.p10==='later'?'Δεν δόθηκε άδεια. Πάτα ξανά «Ενεργοποίηση» όταν θέλεις.':e&&e.p10==='none'?'':e&&e.p10==='err'?`Δεν έγινε η εγγραφή: ${e.msg}`:e&&e.sb==='net'?'Χωρίς σύνδεση. Δοκίμασε ξανά όταν έχεις σήμα.':`Δεν έγινε η ενεργοποίηση${e&&e.name?` (${e.name})`:''}. Δοκίμασε ξανά.`;
+ }finally{P10.busy=false;p10Render()}
+}
+async function p10Disable(){
+ if(P10.busy)return;P10.busy=true;P10.msg='';p10Render();
+ try{
+  const reg=await p10Reg(),sub=await reg.pushManager.getSubscription();
+  if(sub){try{await p10Fn({op:'unsub',endpoint:sub.endpoint})}catch(e){}try{await sub.unsubscribe()}catch(e){}}
+  lsDel(PUK);P10.sub=null;toast('Οι ειδοποιήσεις έκλεισαν σε αυτή τη συσκευή.');p10Devs();
+ }catch(e){P10.msg='Δεν έκλεισαν. Δοκίμασε ξανά.'}
+ finally{P10.busy=false;p10Render()}
+}
+async function p10Test(){
+ if(P10.busy)return;P10.busy=true;P10.msg='';p10Render();
+ try{
+  const reg=await p10Reg();let sub=await reg.pushManager.getSubscription();
+  if(!sub)throw {p10:'gone'};
+  try{await p10Fn({op:'test',endpoint:sub.endpoint})}
+  catch(e){if(e&&e.status===404){await p10Save(sub);await p10Fn({op:'test',endpoint:sub.endpoint})}else throw e}
+  P10.msg='Στάλθηκε. Θα έρθει σε λίγα δευτερόλεπτα.';
+ }catch(e){P10.msg=e&&e.p10==='gone'?'Αυτή η συσκευή δεν είναι γραμμένη. Πάτα «Ενεργοποίηση».':e&&e.p10==='err'?`Η δοκιμή δεν έφυγε: ${e.msg}`:'Η δοκιμή δεν έφυγε. Δοκίμασε ξανά.';if(e&&e.p10==='gone')lsDel(PUK)}
+ finally{P10.busy=false;p10Render()}
+}
+// μία φορά τη μέρα (και όταν ανοίγει το app): η συσκευή μένει γραμμένη, κι αν άλλαξε η διεύθυνσή της, γράφεται η νέα
+async function p10Check(){
+ if(!sb9()||!p10Ok()||P10.busy)return;
+ if(Date.now()-P10.chk<30000)return;P10.chk=Date.now();
+ try{
+  const reg=await p10Reg();P10.reg=reg;
+  let sub=await reg.pushManager.getSubscription();P10.sub=sub;
+  const on=p10On();
+  if(p10Perm()==='granted'&&on){
+   const key=await p10Key();
+   if(!sub||!p10Same(sub,key))sub=await p10Sub(reg,key);
+   if(sub.endpoint!==on.ep||Date.now()-on.at>864e5)await p10Save(sub);
+   P10.sub=sub;
+  }else if(P10.srv==null&&sbMembers().length){try{await p10Key()}catch(e){}}
+ }catch(e){}
+ p10Render();
+}
+async function p10Prefs(){
+ try{
+  const r=await sbReq('GET',`/rest/v1/push_prefs?select=*&id=eq.${encodeURIComponent(SBS.uid)}`);
+  if(r.status===404){P10.srv='none';P10.prefs=null;return}
+  if(!r.ok)return;
+  const j=await r.json();P10.prefs=Object.fromEntries(P10T.map(([k])=>[k,!(j[0]&&j[0][k]===false)]));
+ }catch(e){}
+}
+async function p10Devs(){
+ try{
+  const r=await sbReq('GET','/rest/v1/push_subs?select=id,label,endpoint,last_ok_at&order=created_at.asc');
+  if(r.ok){P10.devs=await r.json();p10Render()}
+ }catch(e){}
+}
+async function p10Pref(k,v){
+ const old=P10.prefs?{...P10.prefs}:null;if(!P10.prefs)return;P10.prefs[k]=v;p10Render();
+ try{
+  const r=await sbReq('POST','/rest/v1/push_prefs?on_conflict=id',[{id:SBS.uid,...P10.prefs,updated_at:new Date().toISOString()}],'resolution=merge-duplicates,return=minimal');
+  if(!r.ok)throw await sbHttp(r);
+ }catch(e){P10.prefs=old;P10.msg=e&&e.sb==='net'?'Χωρίς σύνδεση: η επιλογή δεν αποθηκεύτηκε.':'Η επιλογή δεν αποθηκεύτηκε. Δοκίμασε ξανά.';p10Render()}
+}
+// τι κατάσταση έχει αυτή η συσκευή
+function p10State(){
+ if(!sb9())return 'out';
+ if(P10.srv==='none')return 'none';
+ if(p10iOS()&&!p10Home())return 'ios';
+ if(!p10Ok())return 'nosup';
+ if(p10Perm()==='denied')return 'denied';
+ if(P10.sub&&p10Perm()==='granted'&&p10On())return 'on';
+ return 'off';
+}
+function p10Render(){
+ const st=p10State(),D=$('pfPushD');
+ if(D){
+  D.hidden=st==='out';
+  $('pfPushN').textContent={on:'Ανοιχτές',off:'Κλειστές',ios:'Θέλει την αρχική οθόνη',denied:'Μπλοκαρισμένες',nosup:'Δεν υποστηρίζονται',none:'Δεν έχουν στηθεί',out:''}[st];
+  const B=$('pfPushBody');
+  if(!D.open&&B.dataset.st===st&&!P10.msg){p10Card(st);return}
+  B.dataset.st=st;
+  const adm=sbAdmin();
+  const txt={
+   on:'<b>Ανοιχτές σε αυτή τη συσκευή.</b> Έρχονται ακόμη κι όταν το BT Energy είναι κλειστό.',
+   off:'Κλειστές σε αυτή τη συσκευή. Άνοιξέ τες για να μαθαίνεις αμέσως για check-in, check-out, παραγγελίες και πρόγραμμα, και να παίρνεις το πρόγραμμα της μέρας στις 08:00.',
+   ios:'Στο iPhone οι ειδοποιήσεις έρχονται μόνο όταν το BT Energy ανοίγει από την <b>αρχική οθόνη</b>: στο Safari πάτα <b>Κοινοποίηση</b> → <b>Προσθήκη στην αρχική οθόνη</b>, άνοιξέ το από το εικονίδιο και έλα ξανά εδώ. Χρειάζεται iOS 16.4 ή νεότερο.',
+   denied:'Οι ειδοποιήσεις είναι μπλοκαρισμένες για το BT Energy σε αυτή τη συσκευή. Άνοιξέ τες από τις ρυθμίσεις: <b>iPhone</b>: Ρυθμίσεις → Ειδοποιήσεις → BT Energy. <b>Android</b>: πάτα παρατεταμένα το εικονίδιο → Πληροφορίες εφαρμογής → Ειδοποιήσεις. <b>Υπολογιστής</b>: το εικονίδιο αριστερά από τη διεύθυνση → Ειδοποιήσεις → Να επιτρέπονται.',
+   nosup:'Αυτός ο browser δεν δέχεται ειδοποιήσεις. Στο Android άνοιξε το app από Chrome, στον υπολογιστή από Chrome ή Edge.',
+   none:adm?'Για να δουλέψουν, τρέξε μία φορά το <b>05_push.sql</b> στο Supabase και ανέβασε τη function <b>push</b> (μπούσουλας, v0.10).':'Δεν έχουν ενεργοποιηθεί ακόμη στη βάση της ομάδας. Θα τις ανοίξει ο διαχειριστής.',
+   out:''}[st];
+  const btn=st==='on'?`<button class="btn" type="button" data-p10="test"${P10.busy?' disabled':''}>Στείλε μια δοκιμή</button><button class="lnk" type="button" data-p10="off"${P10.busy?' disabled':''}>Κλείσιμο σε αυτή τη συσκευή</button>`
+   :st==='off'?`<button class="btn cr" type="button" data-p10="on"${P10.busy?' disabled':''}>${P10.busy?'Ενεργοποίηση…':'Ενεργοποίηση σε αυτή τη συσκευή'}</button>`:'';
+  const pr=P10.prefs&&st!=='none'?`<p class="pp9h">Τι θέλω να μου έρχεται</p><ul class="pp9">${P10T.map(([k,t,s])=>`<li><label><span><b>${esc(t)}</b><small>${esc(s)}</small></span><input class="sw9" type="checkbox" role="switch" data-p10k="${k}"${P10.prefs[k]?' checked':''}></label></li>`).join('')}</ul><p class="pp9n">Ισχύουν για όλες τις συσκευές σου. Για ό,τι κάνεις εσύ δεν σου έρχεται ειδοποίηση.</p>`:'';
+  const dv=(P10.devs||[]).length&&st!=='none'?`<p class="pp9n">Συσκευές σου με ειδοποιήσεις: ${P10.devs.map(d=>esc(d.label||'συσκευή')+(P10.sub&&d.endpoint===P10.sub.endpoint?' (αυτή)':'')).join(', ')}</p>`:'';
+  const fk=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.p10k:'';
+  B.innerHTML=`<p class="pp9st">${txt}</p>${btn?`<div class="bar pp9b">${btn}</div>`:''}<p class="msg" aria-live="polite">${esc(P10.msg||'')}</p>${pr}${dv}`;
+  if(fk){const f=B.querySelector(`[data-p10k="${fk}"]`);if(f)f.focus()}
+ }
+ p10Card(st);
+}
+// κάρτα στον Πίνακα μέχρι να απαντήσει ο καθένας: ναι ή «όχι τώρα» (ξαναρωτά μετά από 2 εβδομάδες)
+function p10Card(st){
+ const c=$('h9Push');if(!c)return;
+ const later=+store.get(PUL,0)||0;
+ const show=(st==='off'||st==='ios')&&P10.srv==='ok'&&Date.now()-later>14*864e5;
+ c.hidden=!show;if(!show)return;
+ if(c.dataset.st===st&&!P10.busy)return;c.dataset.st=st;
+ c.innerHTML=st==='ios'
+  ?`<h2>Ειδοποιήσεις στο iPhone</h2><p class="lead">Για να σου έρχονται check-in, παραγγελίες και το πρόγραμμα της μέρας, πρόσθεσε το BT Energy στην αρχική οθόνη: <b>Κοινοποίηση</b> → <b>Προσθήκη στην αρχική οθόνη</b>, και άνοιξέ το από το εικονίδιο.</p><div class="bar"><button class="btn" type="button" data-p10="later">Εντάξει</button></div>`
+  :`<h2>Ειδοποιήσεις στο κινητό</h2><p class="lead">Μάθε αμέσως για check-in, check-out, νέες παραγγελίες και αλλαγές στο πρόγραμμα, και πάρε το πρόγραμμα της μέρας στις 08:00. Ό,τι δεν θέλεις το κλείνεις στο Προφίλ.</p><div class="bar"><button class="btn cr" type="button" data-p10="on"${P10.busy?' disabled':''}>${P10.busy?'Ενεργοποίηση…':'Ενεργοποίηση'}</button><button class="btn" type="button" data-p10="later">Όχι τώρα</button></div>`;
+}
+function p10All(){
+ if(!sb9()){p10Render();return}
+ const pf=!$('v-profil').hidden;
+ if(pf&&!p10All.pf){P10.chk=0;p10Check();p10Prefs().then(p10Render);p10Devs()}
+ p10All.pf=pf;
+ p10Render();
+}
+// αποσύνδεση: η συσκευή βγαίνει από τις ειδοποιήσεις, για να μην παίρνει ο επόμενος τις ειδοποιήσεις του προηγούμενου
+function p10Out(){
+ const on=store.get(PUK,null);lsDel(PUK);lsDel(PUK+'.key');P10.key=null;P10.srv=null;P10.prefs=null;P10.devs=null;
+ const tok=SBS&&SBS.at;
+ (async()=>{try{const reg=await p10Reg(),sub=await reg.pushManager.getSubscription();
+  if(sub){if(tok)sbFetch('/functions/v1/push',{method:'POST',headers:sbH(tok,{'Content-Type':'application/json'}),body:JSON.stringify({op:'unsub',endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
+  P10.sub=null;p10Render()}catch(e){}})();
+ return on;
+}
+function p10Boot(){
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-p10]');if(!b)return;
+  const a=b.dataset.p10;
+  if(a==='on')p10Enable();else if(a==='off')p10Disable();else if(a==='test')p10Test();
+  else if(a==='later'){store.set(PUL,Date.now());p10Render()}
+ });
+ document.addEventListener('change',e=>{const i=e.target.closest('[data-p10k]');if(i)p10Pref(i.dataset.p10k,i.checked)});
+ $('pfPushD').addEventListener('toggle',()=>{if($('pfPushD').open){p10Prefs().then(p10Render);p10Devs();P10.chk=0;p10Check()}});
+ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
+  const d=e.data||{};
+  if(d.type==='nav'&&d.url){try{const u=new URL(d.url,location.href);if(u.hash&&u.hash!==location.hash)location.hash=u.hash}catch(x){}}
+  if((d.type==='push'||d.type==='nav')&&E.mode==='sb'&&SBS)sbSyncNow().catch(()=>{});
+ });
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)p10Check()});
+ setTimeout(p10Check,2500);
+}
+
+eSetKind('todo');eInit();sbBoot();vBoot();v9Boot();p10Boot();
 if(window.fetch)fetch('equipment.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&(Array.isArray(d.studies)||Array.isArray(d.library))){EQ.data=d;renderStudies();renderLib()}}).catch(()=>{});
 route();mInit();
 }
