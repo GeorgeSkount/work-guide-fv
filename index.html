@@ -9,10 +9,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Work Guide">
-<title>Work Guide ΦΒ</title>
-<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="apple-mobile-web-app-title" content="BT Energy">
+<title>BT Energy</title>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="bg-1600.jpg" as="image" imagesrcset="bg-1100.jpg 1100w, bg-1600.jpg 1600w, bg-2400.jpg 2400w" imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw">
 <style>
 /* VOICE work tool for a PV engineer: calm, premium, dense where it matters
@@ -87,16 +87,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <header class="wrap" style="padding:0 max(16px,3vw)">
  <div class="top glass">
-  <a class="brand" href="#home" aria-label="Work Guide ΦΒ, αρχική">
-   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="21" cy="11" r="4" fill="currentColor"/><path d="M6 23l5-8h13l-5 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 19h11M15 15l-2.6 8M19.6 15L17 23" stroke="currentColor" stroke-width="1.2"/></svg>
-   <span>Work Guide ΦΒ</span>
-  </a>
+  <a class="avi anon" id="hAvi" href="#profil" aria-label="Προφίλ και ρυθμίσεις"><span id="hAviT"></span><i id="hAviDot" hidden></i></a>
+  <a class="brand9" href="#home">BT Energy</a>
   <nav class="nav" aria-label="Ενότητες">
    <a href="#home" data-nav="home">Πίνακας</a><a href="#erga" data-nav="erga">Έργα</a><a href="#map" data-nav="map">Χάρτης</a><a href="#fakelos" data-nav="meleti">Μελέτη</a>
   </nav>
   <span class="date" id="today"></span>
-  <button class="gotop" id="goTop" type="button" aria-label="Άφιξη σε έργο"><span class="gol">Άφιξη</span></button>
-  <button class="bellbtn" id="aBell" type="button" aria-label="Τα νέα" aria-controls="aPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg><i class="badge" id="aBadge" hidden></i></button>
+  <button class="gotop" id="goTop" type="button" aria-label="Check-in σε έργο"><span class="gol">Check-in</span></button>
+  <button class="bellbtn" id="aBell" type="button" aria-label="Τα νέα: νομοθεσία, επιδοτήσεις, προθεσμίες" aria-controls="aPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 01-2-2z"/><path d="M17 9h3v8a2 2 0 01-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg><i class="badge" id="aBadge" hidden></i></button>
+  <button class="bellbtn" id="nBell" type="button" aria-label="Ειδοποιήσεις ομάδας" aria-controls="nPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg><i class="badge" id="nBadge" hidden></i></button>
  </div>
 </header>
 
@@ -145,11 +144,17 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="afoot"><span id="aChecked"></span><a href="#n-epidotiseis-2027">Σύνοψη επιδοτήσεων 2027</a></div></div>
   <button class="agrab" id="aGrab" type="button" aria-label="Κλείσιμο νέων"><span></span></button>
  </div>
+ <div class="glass ap np" id="nPanel" hidden>
+  <div class="aph"><h2>Ειδοποιήσεις</h2></div>
+  <div class="nseg" id="n9Seg" role="group" aria-label="Ποιες ειδοποιήσεις"></div>
+  <div class="ascr" id="n9Scr"><ul id="n9List"></ul></div>
+  <button class="agrab" id="nGrab" type="button" aria-label="Κλείσιμο ειδοποιήσεων"><span></span></button>
+ </div>
 </section>
 <nav class="tabbar glass" aria-label="Ενότητες">
  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-5H9v5H5a1 1 0 01-1-1z"/></svg>Πίνακας</a>
  <a href="#erga" data-nav="erga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 15a8 8 0 0116 0"/><path d="M10 7.5V5h4v2.5"/><path d="M3 15h18v2.5H3z"/><path d="M8 20h8"/></svg>Έργα</a>
- <button class="tabgo" id="goBtn" type="button" aria-label="Άφιξη σε έργο"><span class="gocirc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.4-6.5 11-6.5 11z"/><path d="M9.5 10.2l1.8 1.8 3.4-3.6"/></svg></span><span class="gol">Άφιξη</span></button>
+ <button class="tabgo" id="goBtn" type="button" aria-label="Check-in σε έργο"><span class="gocirc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.4-6.5 11-6.5 11z"/><path d="M9.5 10.2l1.8 1.8 3.4-3.6"/></svg></span><span class="gol">Check-in</span></button>
  <a href="#map" data-nav="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Χάρτης</a>
  <a href="#fakelos" data-nav="meleti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 12h1M11.5 12h1M14.5 12h1M8.5 16h1M11.5 16h1M14.5 16h1"/></svg>Μελέτη</a>
 </nav>
@@ -276,10 +281,46 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
 .ghset>summary{cursor:pointer;font-weight:500;font-size:17px}
 </style>
 <section class="view wrap" id="v-home" aria-labelledby="hT">
- <div class="home2">
+ <h1 class="sr9" id="hT">Πίνακας</h1>
+ <div class="h9" id="h9">
+  <div id="h9Mig"><section class="glass panel sbmig" id="sbMig" hidden aria-live="polite">
+   <h2 id="sbMigT"></h2>
+   <p class="lead" id="sbMigL"></p>
+   <div class="bar"><button class="btn cr" type="button" id="sbMigGo">Μεταφορά στην ομάδα</button><button class="btn" type="button" id="sbMigNo">Δεν χρειάζεται</button></div>
+   <p class="msg" id="sbMigMsg" aria-live="polite"></p>
+  </section>
+  </div>
+  <div id="h9MineTop" hidden></div>
+  <div id="h9Live" hidden></div>
+  <section class="h9cal" id="h9Cal" aria-label="Ημερολόγιο ομάδας">
+   <div class="calhd"><button class="calm" id="h9Mon" type="button" aria-label="Σήμερα">Μήνας</button><span class="calsp"></span><button class="calplus" id="h9Plan" type="button">+ Πρόγραμμα</button></div>
+   <div class="calsub"><span class="calwk" id="h9Wk"></span><span class="calsp"></span><button class="calnav" id="h9Prev" type="button" aria-label="Προηγούμενη εβδομάδα">‹</button><button class="calnav" id="h9Next" type="button" aria-label="Επόμενη εβδομάδα">›</button></div>
+   <div class="calstrip" id="h9Strip" role="group" aria-label="Μέρες της εβδομάδας"></div>
+   <div class="calgrid" id="h9Grid" aria-label="Η εβδομάδα της ομάδας"></div>
+  </section>
+  <div class="h9seg" id="h9Seg" role="group" aria-label="Ποιανού"><button type="button" data-who="all" aria-pressed="true">Όλη η ομάδα</button><button type="button" data-who="me" aria-pressed="false">Εγώ</button></div>
+  <section class="glass h9day" id="h9Day" aria-live="polite"></section>
+  <details class="glass h9row" id="h9For" hidden><summary id="h9ForS"></summary><div id="h9ForB"></div></details>
+  <details class="glass h9row" id="h9Nx" hidden><summary id="h9NxS"></summary><div id="h9NxB"></div></details>
+  <button class="glass h9mb" id="h9MineBtn" type="button"></button>
+  <article class="glass card" id="hTodoC" aria-labelledby="hTodoT">
+    <header><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4 10-10"/></svg></span><h3 id="hTodoT">Εκκρεμότητες</h3><span class="prog" id="hTodoN"></span></header>
+    <div class="sbminew sbonly sbteamonly"><span class="sbmine" id="hMine" role="group" aria-label="Ποιες εκκρεμότητες"><button type="button" data-mine="0" aria-pressed="true">Όλες</button><button type="button" data-mine="1" aria-pressed="false">Δικές μου</button></span></div>
+    <div id="hTodo"></div>
+    <div class="cardfoot"><a class="btn" href="#erga" data-qk="todo">Νέα εκκρεμότητα</a><a class="lnk" href="#erga">Όλα τα έργα</a></div>
+   </article>
+  <article class="glass card" id="hOrdC" aria-labelledby="hOrdT">
+    <header><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h2l2 10h10l2-7H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></span><h3 id="hOrdT">Για παραγγελία</h3><span class="prog" id="hOrdN"></span></header>
+    <div id="hOrd"></div>
+    <div class="cardfoot"><button class="btn" type="button" id="hOrdCopy">Αντιγραφή λίστας</button><a class="lnk" href="#erga" data-qk="order">Νέα παραγγελία</a></div>
+    <p class="msg" id="hOrdMsg" aria-live="polite"></p>
+    <textarea class="cp" id="hOrdTxt" hidden readonly aria-label="Λίστα παραγγελίας"></textarea>
+   </article>
+ </div>
+ <div hidden><div class="home2">
   <div class="hti">
     <p class="eyebrow">Τα νέα της ημέρας, οι εκκρεμότητες και οι παραγγελίες</p>
-    <h1 class="h1" id="hT">Πίνακας εργασίας</h1>
+    <p>Πίνακας εργασίας</p>
     <ol class="hstats" aria-label="Με μια ματιά"><li><a href="#home" data-go="alerts"><span class="k">01</span><b id="hsNew">0</b><span class="l">Νέα</span></a></li><li><a href="#home" data-go="hTodoC"><span class="k">02</span><b id="hsTodo">0</b><span class="l">Εκκρεμότητες</span></a></li><li><a href="#home" data-go="hOrdC"><span class="k">03</span><b id="hsOrd">0</b><span class="l">Για παραγγελία</span></a></li></ol>
     <form class="search" id="hSearch" role="search"><input id="hq" type="search" placeholder="Αναζήτηση στις σημειώσεις" aria-label="Αναζήτηση στις σημειώσεις"><button class="btn cr" type="submit">Βρες</button></form>
   </div>
@@ -293,19 +334,8 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
     <ul class="hlist hnew" id="hNew"></ul>
     <div class="cardfoot"><span class="prog" id="hChecked"></span><button class="lnk" type="button" id="hAllA">Όλα τα νέα</button></div>
    </article>
-   <article class="glass card" id="hTodoC" aria-labelledby="hTodoT">
-    <header><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4 10-10"/></svg></span><h3 id="hTodoT">Εκκρεμότητες</h3><span class="prog" id="hTodoN"></span></header>
-    <div class="sbminew sbonly sbteamonly"><span class="sbmine" id="hMine" role="group" aria-label="Ποιες εκκρεμότητες"><button type="button" data-mine="0" aria-pressed="true">Όλες</button><button type="button" data-mine="1" aria-pressed="false">Δικές μου</button></span></div>
-    <div id="hTodo"></div>
-    <div class="cardfoot"><a class="btn" href="#erga" data-qk="todo">Νέα εκκρεμότητα</a><a class="lnk" href="#erga">Όλα τα έργα</a></div>
-   </article>
-   <article class="glass card" id="hOrdC" aria-labelledby="hOrdT">
-    <header><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h2l2 10h10l2-7H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></span><h3 id="hOrdT">Για παραγγελία</h3><span class="prog" id="hOrdN"></span></header>
-    <div id="hOrd"></div>
-    <div class="cardfoot"><button class="btn" type="button" id="hOrdCopy">Αντιγραφή λίστας</button><a class="lnk" href="#erga" data-qk="order">Νέα παραγγελία</a></div>
-    <p class="msg" id="hOrdMsg" aria-live="polite"></p>
-    <textarea class="cp" id="hOrdTxt" hidden readonly aria-label="Λίστα παραγγελίας"></textarea>
-   </article>
+   
+   
    <article class="glass card" id="hVisC" aria-labelledby="hVisT" hidden>
     <header><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><h3 id="hVisT">Τελευταίες επισκέψεις</h3></header>
     <ul class="hlist" id="hVis"></ul>
@@ -313,56 +343,30 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
    </article>
   </div>
  </div>
+</div>
 </section>
 
 <section class="view wrap" id="v-erga" hidden aria-labelledby="eT">
  <div id="eListV">
-  <div class="ehead">
-   <div><p class="eyebrow">Οι παραγγελίες σε μία λίστα, οι εκκρεμότητες σε κάθε έργο</p><h1 class="h1" id="eT">Έργα</h1></div>
-   <button class="sync" id="eSync" type="button" title="Ρυθμίσεις συγχρονισμού"></button>
-  </div>
-  <div class="etabs" id="eTabs" role="group" aria-label="Προβολή" hidden><button type="button" data-etab="p" aria-pressed="true">Έργα</button><button type="button" data-etab="d" aria-pressed="false">Ημερολόγιο</button><button type="button" data-etab="m" aria-pressed="false">Η μέρα μου</button></div>
-  <div id="vDiaryV" hidden>
-   <div class="vdyf"><label for="vdyF" class="prog">Ποιος</label><select id="vdyF"><option value="">Όλοι</option></select></div>
-   <div id="vdyL"></div>
-  </div>
-  <div id="vMineV" hidden>
-   <form class="glass panel" id="vMineF">
-    <div class="ph"><h2>Τι έκανα σήμερα</h2><span class="prog" id="vmSaved"></span></div>
-    <p class="lead" style="font-size:14.5px">Το βλέπεις μόνο εσύ. Τσέκαρε όσα ισχύουν από τις επισκέψεις σου και γράψε ό,τι άλλο θες.</p>
-    <label class="fld" style="max-width:240px"><span>Ημέρα</span><input type="date" id="vmD"></label>
-    <div id="vmS"></div>
-    <label class="fld wide" style="margin-top:12px"><span>Δικά σου</span><textarea id="vmX" maxlength="8000" rows="4" placeholder="Τι έκανες, τι έμαθες, τι κράτησες για αύριο"></textarea></label>
-    <div class="bar"><button class="btn cr" type="submit">Αποθήκευση</button><button class="btn" type="button" id="vmCopy">Αντιγραφή</button></div>
-   </form>
-   <div id="vmPast"></div>
-  </div>
-  <section class="glass panel sbmig" id="sbMig" hidden aria-live="polite">
-   <h2 id="sbMigT"></h2>
-   <p class="lead" id="sbMigL"></p>
-   <div class="bar"><button class="btn cr" type="button" id="sbMigGo">Μεταφορά στην ομάδα</button><button class="btn" type="button" id="sbMigNo">Δεν χρειάζεται</button></div>
-   <p class="msg" id="sbMigMsg" aria-live="polite"></p>
-  </section>
-  <section class="glass panel sbnote" id="sbNote" hidden aria-live="polite"></section>
-  <details class="glass panel ghset" id="sbSet">
-   <summary id="sbSum">Ομάδα</summary>
-   <div id="sbBody"></div>
-  </details>
-  <details class="glass panel ghset" id="ghSet">
-   <summary>Συγχρονισμός με GitHub</summary>
-   <p class="lead" style="margin-top:8px">Τα έργα, οι εκκρεμότητες και οι παραγγελίες γράφονται στο ιδιωτικό σου repo, ώστε να τα βλέπεις σε κινητό και υπολογιστή. Τα στοιχεία μπαίνουν μία φορά σε κάθε συσκευή.</p>
-   <form id="ghF">
+  <div class="ehead e9h"><h1 class="h1" id="eT">Έργα</h1><button class="btn cr" type="button" id="pNewBtn" aria-expanded="false" aria-controls="pNew">+ Νέο έργο</button></div>
+  <div class="e9bar"><div class="e9seg" id="e9Seg" role="group" aria-label="Ποια έργα"></div><label class="e9q glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input id="e9Q" type="search" placeholder="Αναζήτηση έργου ή περιοχής" aria-label="Αναζήτηση έργου" autocomplete="off"></label></div>
+  <section class="eprojs" aria-labelledby="pT">
+   <div class="ph"><h2 id="pT" class="sr9">Έργα</h2></div>
+   <form class="glass panel pform" id="pNew" hidden>
     <div class="fields">
-     <label class="fld"><span>Λογαριασμός GitHub (προαιρετικό)</span><input id="ghOwner" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="π.χ. GeorgeSkount, χωρίς @"></label>
-     <label class="fld"><span>Repo δεδομένων</span><input id="ghRepo" autocapitalize="off" spellcheck="false" maxlength="140" placeholder="work-guide-data"></label>
-     <label class="fld wide"><span>Κλειδί (fine-grained token)</span><input id="ghTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+     <label class="fld wide"><span>Όνομα έργου</span><input id="pnName" required maxlength="120" placeholder="π.χ. Παπαδόπουλος, ΦΒ 10 kWp"></label>
+     <label class="fld"><span>Τοποθεσία</span><input id="pnPlace" maxlength="120" placeholder="π.χ. Τρίπολη"></label>
+     <label class="fld"><span>Επόμενη επίσκεψη</span><input id="pnNext" type="date"></label>
+     <label class="fld wide"><span>Σύντομη περιγραφή</span><input id="pnDesc" maxlength="240" placeholder="π.χ. Στέγη, net-billing, μπαταρία 10 kWh"></label>
+     <label class="fld wide"><span>Ετικέτα στον χάρτη (προαιρετικά)</span><input id="pnLabel" maxlength="60" placeholder="αν μείνει κενή, γράφει το όνομα"></label>
     </div>
-    <p class="lead" style="margin:4px 0 12px;font-size:13.5px">Αρκούν το repo και το κλειδί. Τον λογαριασμό τον βρίσκει μόνη της η εφαρμογή από το κλειδί.</p>
-    <div class="bar"><button class="btn cr" type="submit">Σύνδεση</button><button class="btn" type="button" id="ghOff" hidden>Αποσύνδεση από αυτή τη συσκευή</button><button class="btn" type="button" id="ghCopy" hidden>Αντιγραφή κλειδιού</button></div>
-    <p class="msg" id="ghMsg" aria-live="polite"></p>
-    <p class="lead" id="ghWhy" style="font-size:14px;color:var(--rose)" hidden></p>
+    <div class="pnloc"><button class="btn" type="button" id="pnLocB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Θέση στον χάρτη</span></button><span class="chip" id="pnLocC" hidden></span><button class="ibtn" type="button" id="pnLocX" hidden>Αφαίρεση θέσης</button></div>
+    <div class="bar"><button class="btn cr" type="submit">Αποθήκευση</button><button class="btn" type="button" id="pnCancel">Άκυρο</button></div>
    </form>
-  </details>
+   <div class="pcards" id="pList"></div>
+   <details class="pdone" id="pDoneW" hidden><summary><span>Ολοκληρωμένα έργα (<span id="pDoneN">0</span>)</span></summary><div class="pcards" id="pDone"></div></details>
+   
+  </section>
   <div class="egrid">
    <div id="qHomeL"></div>
    <section class="glass panel" aria-labelledby="oT">
@@ -383,23 +387,14 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
     <textarea class="cp" id="oTxt" hidden readonly aria-label="Λίστα παραγγελίας"></textarea>
    </section>
   </div>
-  <section class="eprojs" aria-labelledby="pT">
-   <div class="ph"><h2 id="pT">Έργα σε εξέλιξη</h2><button class="btn cr" type="button" id="pNewBtn" aria-expanded="false" aria-controls="pNew">Νέο έργο</button></div>
-   <form class="glass panel pform" id="pNew" hidden>
-    <div class="fields">
-     <label class="fld wide"><span>Όνομα έργου</span><input id="pnName" required maxlength="120" placeholder="π.χ. Παπαδόπουλος, ΦΒ 10 kWp"></label>
-     <label class="fld"><span>Τοποθεσία</span><input id="pnPlace" maxlength="120" placeholder="π.χ. Τρίπολη"></label>
-     <label class="fld"><span>Επόμενη επίσκεψη</span><input id="pnNext" type="date"></label>
-     <label class="fld wide"><span>Σύντομη περιγραφή</span><input id="pnDesc" maxlength="240" placeholder="π.χ. Στέγη, net-billing, μπαταρία 10 kWh"></label>
-     <label class="fld wide"><span>Ετικέτα στον χάρτη (προαιρετικά)</span><input id="pnLabel" maxlength="60" placeholder="αν μείνει κενή, γράφει το όνομα"></label>
-    </div>
-    <div class="pnloc"><button class="btn" type="button" id="pnLocB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Θέση στον χάρτη</span></button><span class="chip" id="pnLocC" hidden></span><button class="ibtn" type="button" id="pnLocX" hidden>Αφαίρεση θέσης</button></div>
-    <div class="bar"><button class="btn cr" type="submit">Αποθήκευση</button><button class="btn" type="button" id="pnCancel">Άκυρο</button></div>
-   </form>
-   <div class="pcards" id="pList"></div>
-   <details class="pdone" id="pDoneW" hidden><summary><span>Ολοκληρωμένα έργα (<span id="pDoneN">0</span>)</span></summary><div class="pcards" id="pDone"></div></details>
-   <details class="pdone" id="sbTrash" hidden><summary><span>Κάδος (<span id="sbTrashN">0</span>)</span></summary><span class="sbth" id="sbTrashH"></span><ul class="ilist" id="sbTrashL"></ul></details>
-  </section>
+  
+  <div hidden><div class="etabs" id="eTabs" role="group" aria-label="Προβολή" hidden><button type="button" data-etab="p" aria-pressed="true">Έργα</button><button type="button" data-etab="d" aria-pressed="false">Ημερολόγιο</button><button type="button" data-etab="m" aria-pressed="false">Η μέρα μου</button></div>
+  <div id="vDiaryV" hidden>
+   <div class="vdyf"><label for="vdyF" class="prog">Ποιος</label><select id="vdyF"><option value="">Όλοι</option></select></div>
+   <div id="vdyL"></div>
+  </div>
+  </div>
+  
  </div>
 
  <div id="eDetV" hidden>
@@ -515,6 +510,42 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
 .msg{font-size:14px;font-weight:500;margin:8px 0 0;min-height:1.4em}
 textarea.cp{width:100%;min-height:140px;margin-top:8px;border-radius:16px;border:1px solid var(--edge);background:var(--in);font-size:14px;padding:10px}
 </style>
+<section class="view wrap" id="v-profil" hidden aria-labelledby="pfT">
+ <div class="pfw">
+  <div class="pfhd"><a class="pfx" href="#home" aria-label="Κλείσιμο">×</a><h1 id="pfT">Προφίλ</h1></div>
+  <section class="glass pfcard" id="pfCard"></section>
+  <section class="glass panel sbnote" id="sbNote" hidden aria-live="polite"></section>
+  
+  <details class="glass h9row pfrow" id="pfTeamD"><summary><span>Η ομάδα μου</span><em id="pfTeamN"></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div id="pfTeamBody"><div id="pfTeam" hidden></div></div></details>
+  <details class="glass h9row pfrow" id="pfSetD"><summary><span>Ρυθμίσεις εφαρμογής</span><em>Συγχρονισμός, αντίγραφα, κάδος</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div id="pfSetBody">
+  <div class="pfst" id="pfSt"><span>Κατάσταση</span><button class="sync" id="eSync" type="button" title="Ρυθμίσεις συγχρονισμού"></button></div>
+  <details class="glass panel ghset" id="sbSet" open>
+   <summary id="sbSum">Ομάδα</summary>
+   <div id="sbBody"></div>
+  </details>
+  
+  <details class="glass panel ghset" id="ghSet">
+   <summary>Τοποθεσίες από το Google Maps (Συντόμευση iPhone)</summary>
+   <p class="lead" style="margin-top:8px">Η Συντόμευση «Στο Work Guide» του iPhone γράφει τις τοποθεσίες στο ιδιωτικό repo. Το κλειδί μπαίνει μία φορά σε κάθε συσκευή. Πριν από την ομάδα, εδώ γινόταν και ο συγχρονισμός των έργων.</p>
+   <form id="ghF">
+    <div class="fields">
+     <label class="fld"><span>Λογαριασμός GitHub (προαιρετικό)</span><input id="ghOwner" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="π.χ. GeorgeSkount, χωρίς @"></label>
+     <label class="fld"><span>Repo δεδομένων</span><input id="ghRepo" autocapitalize="off" spellcheck="false" maxlength="140" placeholder="work-guide-data"></label>
+     <label class="fld wide"><span>Κλειδί (fine-grained token)</span><input id="ghTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    </div>
+    <p class="lead" style="margin:4px 0 12px;font-size:13.5px">Αρκούν το repo και το κλειδί. Τον λογαριασμό τον βρίσκει μόνη της η εφαρμογή από το κλειδί.</p>
+    <div class="bar"><button class="btn cr" type="submit">Σύνδεση</button><button class="btn" type="button" id="ghOff" hidden>Αποσύνδεση από αυτή τη συσκευή</button><button class="btn" type="button" id="ghCopy" hidden>Αντιγραφή κλειδιού</button></div>
+    <p class="msg" id="ghMsg" aria-live="polite"></p>
+    <p class="lead" id="ghWhy" style="font-size:14px;color:var(--rose)" hidden></p>
+   </form>
+  </details>
+  
+  <details class="pdone" id="sbTrash" hidden><summary><span>Κάδος (<span id="sbTrashN">0</span>)</span></summary><span class="sbth" id="sbTrashH"></span><ul class="ilist" id="sbTrashL"></ul></details>
+  </div></details>
+  <p class="pfver">BT Energy · v0.9</p>
+ </div>
+</section>
+
 <section class="view wrap" id="v-fakelos" hidden aria-labelledby="wT">
  <p class="eyebrow">Ποια διαδικασία ακολουθεί η μελέτη και τι χρειάζεται</p>
  <h1 class="h1" id="wT">Οδηγός φακέλου</h1>
@@ -959,10 +990,41 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
   <p class="msg" id="sbFirstMsg" aria-live="polite"></p>
  </form>
 </dialog>
+<dialog class="ldlg sbd vd" id="vPlan" aria-labelledby="vpH">
+ <form class="lsheet" id="vPlanF" novalidate>
+  <div class="lgrab" aria-hidden="true"></div>
+  <div class="lhead"><div><p class="eyebrow">Πρόγραμμα ομάδας</p><h2 id="vpH">Νέο πρόγραμμα</h2></div><button class="ibtn" type="button" id="vpX">Κλείσιμο</button></div>
+  <div class="vp2"><label class="fld"><span>Ημέρα</span><input type="date" id="vpD" required></label><label class="fld"><span>Ώρα (αν υπάρχει)</span><input type="time" id="vpTm"></label></div>
+  <label class="fld wide"><span>Έργο</span><select id="vpP"></select></label>
+  <p class="vh">Ποιοι πάνε</p>
+  <div class="vchips" id="vpC"></div>
+  <label class="fld wide"><span>Τι θα γίνει</span><input id="vpN" maxlength="500" placeholder="π.χ. Παράδοση πάνελ, έλεγχος inverter"></label>
+  <p class="msg" id="vpMsg" aria-live="polite"></p>
+  <div class="bar"><button class="btn cr" type="submit" id="vpB">Αποθήκευση</button><button class="ibtn sbx" type="button" id="vpDel" hidden>Διαγραφή</button></div>
+ </form>
+</dialog>
+<dialog class="ldlg sbd vd" id="vMineDlg" aria-labelledby="vmH">
+ <div class="lsheet">
+  <div class="lgrab" aria-hidden="true"></div>
+  <div class="lhead"><div><p class="eyebrow">Το βλέπεις μόνο εσύ</p><h2 id="vmH">Η μέρα μου</h2></div><button class="ibtn" type="button" id="vmX9">Κλείσιμο</button></div>
+  <div id="vMineV">
+   <form class="glass panel" id="vMineF">
+    <div class="ph"><h2>Τι έκανα σήμερα</h2><span class="prog" id="vmSaved"></span></div>
+    <p class="lead" style="font-size:14.5px">Το βλέπεις μόνο εσύ. Τσέκαρε όσα ισχύουν από τις επισκέψεις σου και γράψε ό,τι άλλο θες.</p>
+    <label class="fld" style="max-width:240px"><span>Ημέρα</span><input type="date" id="vmD"></label>
+    <div id="vmS"></div>
+    <label class="fld wide" style="margin-top:12px"><span>Δικά σου</span><textarea id="vmX" maxlength="8000" rows="4" placeholder="Τι έκανες, τι έμαθες, τι κράτησες για αύριο"></textarea></label>
+    <div class="bar"><button class="btn cr" type="submit">Αποθήκευση</button><button class="btn" type="button" id="vmCopy">Αντιγραφή</button></div>
+   </form>
+   <div id="vmPast"></div>
+  </div>
+  
+ </div>
+</dialog>
 <dialog class="ldlg sbd vd" id="vArr" aria-labelledby="vArrT">
  <form class="lsheet" id="vArrF" novalidate>
   <div class="lgrab" aria-hidden="true"></div>
-  <div class="lhead"><div><p class="eyebrow">Επίσκεψη</p><h2 id="vArrT">Άφιξη</h2></div><button class="ibtn" type="button" id="vaX">Κλείσιμο</button></div>
+  <div class="lhead"><div><p class="eyebrow">Επίσκεψη</p><h2 id="vArrT">Check-in</h2></div><button class="ibtn" type="button" id="vaX">Κλείσιμο</button></div>
   <div id="vaS1">
    <input class="vin" id="vaQ" type="search" placeholder="Αναζήτηση έργου" aria-label="Αναζήτηση έργου" autocomplete="off" style="width:100%">
    <div id="vaL"></div>
@@ -974,8 +1036,8 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
    <p class="vh">Ποιοι ήρθατε</p>
    <div class="vchips" id="vaC"></div>
    <p class="vwarn" id="vaW"></p>
-   <label class="fld" style="max-width:200px"><span>Ώρα άφιξης</span><input type="time" id="vaT"></label>
-   <div class="bar"><button class="btn cr" type="submit" id="vaB">Άφιξη</button><button class="btn" type="button" id="vaBack">Άλλο έργο</button></div>
+   <label class="fld" style="max-width:200px"><span>Ώρα</span><input type="time" id="vaT"></label>
+   <div class="bar"><button class="btn cr" type="submit" id="vaB">Check-in</button><button class="btn" type="button" id="vaBack">Άλλο έργο</button></div>
   </div>
   <p class="msg" id="vaMsg" aria-live="polite"></p>
  </form>
@@ -983,7 +1045,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 <dialog class="ldlg sbd vd" id="vDep" aria-labelledby="vdT">
  <form class="lsheet" id="vDepF" novalidate>
   <div class="lgrab" aria-hidden="true"></div>
-  <div class="lhead"><div><p class="eyebrow">Αναχώρηση</p><h2 id="vdT"></h2></div><button class="ibtn" type="button" id="vdXc">Άκυρο</button></div>
+  <div class="lhead"><div><p class="eyebrow">Check-out</p><h2 id="vdT"></h2></div><button class="ibtn" type="button" id="vdXc">Άκυρο</button></div>
   <p class="vh">Ποιοι φεύγουν</p>
   <div class="vchips" id="vdC"></div>
   <p class="vwarn" id="vdOld"></p>
@@ -1010,7 +1072,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
   <p class="msg" id="vfMsg" aria-live="polite"></p>
  </form>
 </dialog>
-<footer class="wrap foot"><p>Έκδοση v0.8 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
+<footer class="wrap foot"><p>BT Energy · έκδοση v0.9 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
 
 <style id="v3">
 /* ===== v0.3 · καθαρή εμφάνιση πάνω στη φωτογραφία, κίνηση τύπου iPhone ===== */
@@ -1632,6 +1694,261 @@ html:not(.sbon) .sbonly,html:not(.sbmany) .sbteamonly{display:none!important}
 @media(max-width:560px){.sbtra{grid-column:1/-1;grid-row:auto;justify-content:flex-start}}
 .ibtn.sbx{color:var(--rose);border-color:color-mix(in srgb,var(--rose) 45%,transparent)}
 </style>
+<style id="v9">
+/* ===== v0.9 · BT Energy: Inter, γυαλί, διαβαθμίσεις ===== */
+@font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-greek.woff2) format('woff2-variations'),url(fonts/inter-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext.woff2) format('woff2-variations'),url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin.woff2) format('woff2-variations'),url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:dark;--font:"Inter Variable",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+ --ink:#f2f4f8;--mute:#a9b2c1;--soft:#cfd5df;--line:rgba(255,255,255,.1);--edge:rgba(255,255,255,.16);--in:rgba(255,255,255,.07);
+ --glass:rgba(24,29,40,.36);--vio:#c58bff;--vio2:#e2c4ff;--org:#ef7a35;--amb:#ffb547}
+html,body,button,input,select,textarea{font-family:var(--font)}
+body{font-feature-settings:"cv05","ss03";letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto}
+b,strong{font-weight:600}
+/* γυαλί: πιο θολό, πιο ανοιχτό, με λεπτή γυαλάδα από πάνω */
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035) 46%,rgba(255,255,255,.02)),rgba(22,27,38,.32);-webkit-backdrop-filter:blur(36px) saturate(185%);backdrop-filter:blur(36px) saturate(185%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.03),0 30px 60px -34px rgba(0,0,0,.85)}
+.sky::before{background:linear-gradient(180deg,rgba(6,11,21,.55) 0%,rgba(6,11,21,.12) 30%,rgba(6,11,21,.18) 55%,rgba(2,4,9,.7) 100%)}
+/* τίτλοι: απλοί, χωρίς κεφαλαία και αριθμούς */
+.view .h1{text-transform:none;font-weight:650;letter-spacing:-.04em;line-height:1.02;font-size:clamp(34px,5vw,54px);padding-bottom:0;margin-bottom:0}
+.view .h1::after,.view .h1::before{content:none!important}
+.card>header h3,.ph>h2,.fh>h2,#qT{font-size:17px!important;font-weight:620!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--ink)!important;line-height:1.3}
+.card>header h3::before,.ph>h2::before,.fh>h2::before,#qT::before{content:none!important}
+.eyebrow{letter-spacing:.02em!important;text-transform:none!important;font-weight:500!important;font-size:13px!important;color:var(--mute)!important}
+.btn{font-weight:560;letter-spacing:-.01em;border-radius:999px}
+.btn.cr{background:#f6f2ea;color:#14161c;border-color:#f6f2ea;box-shadow:0 10px 26px -14px rgba(255,255,255,.45)}
+.chip{font-weight:560;letter-spacing:-.005em}
+.sr9{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- πάνω μπάρα ---------- */
+.top{gap:8px;padding:6px 6px 6px 6px!important;border-radius:28px!important}
+.brand{display:none!important}
+.avi{position:relative;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f6f2ea;color:#14161c;font-weight:700;font-size:14.5px;letter-spacing:-.01em;text-decoration:none;box-shadow:0 6px 18px -8px rgba(255,255,255,.5)}
+.avi.anon{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;border:1px solid var(--edge)}
+.avi.anon #hAviT:empty::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0116 0'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0116 0'/%3E%3C/svg%3E") center/contain no-repeat;display:block}
+.avi[aria-current=page]{outline:2px solid rgba(255,255,255,.7);outline-offset:2px}
+#hAviDot{position:absolute;top:-1px;right:-1px;width:12px;height:12px;border-radius:50%;background:var(--amb);border:2px solid #141a26}
+#hAviDot.warn{background:#ff6b81}
+.brand9{flex:1;min-width:0;font-weight:700;font-size:19px;letter-spacing:-.03em;color:var(--ink);text-decoration:none;white-space:nowrap;padding-left:4px}
+.top .nav{margin-inline:auto}
+@media(min-width:821px){.brand9{flex:0 0 auto;margin-right:8px}}
+.bellbtn{width:42px;height:42px;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.12)!important}
+.bellbtn[aria-expanded=true]{background:#f6f2ea!important;color:#14161c!important;border-color:#f6f2ea!important}
+#aBell .badge{min-width:0;width:10px;height:10px;padding:0;top:7px;right:8px;font-size:0;background:var(--amb);box-shadow:0 0 0 2px #1a2030}
+#nBell .badge{top:-3px;right:-3px}
+.gotop{background:var(--amb)!important;color:#1b1205!important;font-weight:650;letter-spacing:-.01em}
+.gotop.on{background:#f6f2ea!important;color:#14161c!important}
+/* η λωρίδα με τα νέα φεύγει από τις σελίδες: τα νέα ανοίγουν από το κουμπί πάνω δεξιά */
+.alerts{margin:0!important;height:0}
+.alerts .ab{display:none!important}
+/* ειδοποιήσεις ομάδας */
+#nPanel{position:fixed;z-index:9;margin:0;display:flex;flex-direction:column;padding:16px 16px 0;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.5);transition:transform .26s var(--ease),opacity .26s ease;will-change:transform;border-radius:30px}
+#nPanel[hidden]{display:none}
+#nPanel.adrag{transition:none}
+#nPanel.aout{transform:translateY(-48px)!important;opacity:0}
+#nPanel .aph{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#nPanel .aph h2,#aPanel .aph h2{margin:0;font-size:22px;font-weight:650;letter-spacing:-.03em}
+#n9Scr{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.nseg,.h9seg,.e9seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.nseg{margin:14px 0 6px}
+.nseg button,.h9seg button,.e9seg button{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:inherit;font-size:14.5px;font-weight:560;cursor:pointer;letter-spacing:-.01em;transition:background-color .3s,color .3s}
+.nseg button[aria-pressed=true],.h9seg button[aria-pressed=true],.e9seg button[aria-pressed=true]{background:#f6f2ea;color:#14161c;box-shadow:0 6px 18px -10px rgba(255,255,255,.6)}
+#n9List{list-style:none;margin:0;padding:0}
+.nh9{font-size:12px;font-weight:650;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;padding:12px 4px 4px}
+.n9{display:flex;gap:12px;align-items:flex-start;padding:11px 6px;border-top:1px solid var(--line);color:inherit;text-decoration:none;border-radius:14px}
+.n9:hover{background:rgba(255,255,255,.04)}
+.n9 .n9a{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--c);color:#12141a;font-size:12.5px;font-weight:700}
+.n9 .n9b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.n9 .n9b b{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.n9 .n9b small{font-size:13px;color:var(--mute);line-height:1.35}
+.n9 time{flex:none;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:2px}
+.n9.new .n9b b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amb);margin-left:7px;vertical-align:2px}
+.empty9{color:var(--mute);font-size:14.5px;margin:10px 0;padding:6px 4px;list-style:none}
+
+/* ---------- κοινά ---------- */
+.av9s{display:inline-flex;flex:none}
+.av9{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--c,#a9bcff);color:#12141a;font-size:10.5px;font-weight:700;letter-spacing:-.02em;border:2px solid rgba(20,16,30,.9);flex:none}
+.av9+.av9{margin-left:-8px}
+.av9.more{background:#3b4457;color:#f2f4f8}
+.tg9{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tg9.live{background:#e4c3ff;color:#2a0f3d}
+.tg9.plan{background:rgba(255,181,71,.16);color:#ffd28a;border:1px solid rgba(255,181,71,.35)}
+.tg9.done{background:rgba(255,255,255,.08);color:var(--soft)}
+.tg9.adm{background:#ffd27a;color:#2a1a05;margin-top:6px}
+.tg9.mem{background:rgba(255,255,255,.1);color:var(--soft);margin-top:6px}
+
+/* ---------- Πίνακας ---------- */
+#v-home .home2{display:none!important}
+.h9{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"mig" "mine" "live" "cal" "seg" "day" "for" "nx" "mbtn" "todo" "ord";align-items:start}
+#h9Mig{grid-area:mig}#h9Mig:empty{display:none}#h9MineTop{grid-area:mine}#h9Live{grid-area:live}#h9Cal{grid-area:cal}#h9Seg{grid-area:seg}#h9Day{grid-area:day}#h9For{grid-area:for}#h9Nx{grid-area:nx}#h9MineBtn{grid-area:mbtn}#v-home #hTodoC{grid-area:todo}#v-home #hOrdC{grid-area:ord}
+.h9 [hidden]{display:none!important}
+#h9Live{display:grid;gap:10px}
+.lv9{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:32px;color:#fbefff;text-decoration:none;position:relative;overflow:hidden;
+ background:radial-gradient(140% 120% at 50% 50%,#1a0a21 38%,#3b1144 70%,#9b2f86 100%);box-shadow:inset 0 0 0 1px rgba(255,190,240,.32),inset 0 1px 0 rgba(255,220,250,.35),0 18px 44px -18px rgba(200,70,200,.75)}
+.lv9::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 90% at 0% 0%,rgba(255,120,210,.28),transparent 60%);pointer-events:none}
+.lvd{flex:none;width:12px;height:12px;border-radius:50%;background:#86efac;box-shadow:0 0 0 5px rgba(134,239,172,.2);animation:lvp 2.2s ease-in-out infinite}
+@keyframes lvp{50%{box-shadow:0 0 0 9px rgba(134,239,172,.06)}}
+.lvb{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.lvh{font-size:17px;font-weight:620;letter-spacing:-.02em}
+.lvs{display:flex;align-items:center;gap:8px;font-size:13px;color:#e3cdf3;min-width:0}.lvs>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lvt{flex:none;text-align:right;display:flex;flex-direction:column}.lvt b{font-size:22px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.lvt small{font-size:12px;color:#e3cdf3}
+/* ημερολόγιο: πορτοκαλί προς λευκό */
+.h9cal{border-radius:34px;padding:18px 16px 14px;color:#fff;position:relative;overflow:hidden;
+ background:linear-gradient(152deg,rgba(236,104,40,.96) 0%,rgba(238,120,58,.94) 34%,rgba(242,160,112,.9) 62%,rgba(246,208,184,.86) 86%,rgba(244,232,226,.82) 100%);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.22),0 24px 50px -24px rgba(236,104,40,.75)}
+.calhd,.calsub{display:flex;align-items:center;gap:6px;padding:0 4px}
+.calsub{margin-top:4px}
+.calm{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#fff;font:inherit;font-size:30px;font-weight:400;letter-spacing:-.04em;cursor:pointer;padding:0;text-shadow:0 1px 14px rgba(150,50,0,.25)}
+.calm::after{content:"";width:9px;height:9px;border-right:2px solid rgba(255,255,255,.85);border-bottom:2px solid rgba(255,255,255,.85);transform:rotate(45deg) translateY(-3px);margin-left:4px}
+.calwk{font-size:13.5px;font-weight:550;color:rgba(255,255,255,.95);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(140,50,0,.3)}
+.calsp{flex:1}
+.calnav{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font:inherit;font-size:18px;font-weight:600;cursor:pointer;display:grid;place-items:center;line-height:1}
+.calplus{height:36px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#b64a16;font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;white-space:nowrap;margin-left:2px;box-shadow:0 8px 20px -10px rgba(120,40,0,.6)}
+.calstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:14px}
+.cd9{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;color:#fff;font:inherit;cursor:pointer;padding:2px 0;-webkit-tap-highlight-color:transparent}
+.cdw{font-size:12.5px;font-weight:550;color:rgba(255,255,255,.95);text-shadow:0 1px 8px rgba(140,50,0,.3)}
+.cdn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:550;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 1px 10px rgba(140,50,0,.3);transition:background-color .3s,color .3s,transform .4s var(--spring)}
+.cd9.td:not(.on) .cdn{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}
+.cd9.on .cdn{background:#fff;color:#c2531f;text-shadow:none;box-shadow:0 8px 18px -8px rgba(120,40,0,.55)}
+.cd9:active .cdn{transform:scale(.92)}
+.cd9.we .cdw,.cd9.we .cdn{opacity:.78}
+.cdd{display:flex;gap:3px;height:6px}.cdd i{width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(140,50,0,.3)}
+.calgrid{display:none}
+.h9seg{grid-area:seg}
+/* μέρα */
+.h9day{border-radius:30px;padding:16px 16px 8px}
+.dh9{display:flex;align-items:baseline;gap:10px}
+.dh9 h2{margin:0;font-size:18px;font-weight:620;letter-spacing:-.025em;flex:1}
+.dn9{font-size:13px;color:var(--mute)}
+.lnk9{border:0;background:none;color:#ffc27a;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 0;white-space:nowrap}
+.rl9{list-style:none;margin:8px 0 0;padding:0}
+.r9{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);position:relative}
+.r9t{flex:none;width:46px;font-size:14px;font-weight:620;color:#ffd28a;font-variant-numeric:tabular-nums;padding-top:1px}
+.r9.live .r9t{color:var(--vio2)}
+.r9b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;color:inherit;text-decoration:none}
+.r9h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.r9h b{font-size:15.5px;font-weight:600;letter-spacing:-.015em}
+.r9s{font-size:13.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r9w{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);min-width:0}.r9w>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r9e{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.05);color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.r9e svg{width:16px;height:16px}
+.r9.planned .r9h b{color:#fff3e3}
+/* γραμμές που ανοίγουν */
+.h9row{border-radius:26px;padding:0}
+.h9row>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:15px 18px;cursor:pointer;min-height:56px;box-sizing:border-box}
+.h9row>summary::-webkit-details-marker{display:none}
+.h9row>summary>span{font-size:15.5px;font-weight:600;letter-spacing:-.015em}
+.h9row>summary>em{flex:1;min-width:0;text-align:right;font-style:normal;font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h9row>summary>svg{width:16px;height:16px;color:var(--mute);transition:transform .35s var(--spring)}
+.h9row[open]>summary>svg{transform:rotate(180deg)}
+.h9row>div{padding:0 16px 12px}
+.h9row .ilist{margin-top:4px}
+/* η μέρα μου */
+.h9mb{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:26px;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.mb9i{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:rgba(255,200,120,.15);color:#ffcf86}
+.mb9i svg,.mt9i svg{width:20px;height:20px}
+.mb9b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.mb9b b{font-size:16px;font-weight:620;letter-spacing:-.02em}.mb9b small{font-size:13px;color:var(--mute)}
+.h9mb>svg{width:18px;height:18px;color:var(--mute);flex:none}
+.mt9{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:32px;border:0;color:#eef0ff;text-align:left;font:inherit;cursor:pointer;
+ background:radial-gradient(130% 120% at 50% 0%,#4a4fe0 0%,#262a9a 38%,#10123d 78%,#0a0b26 100%);box-shadow:inset 0 0 0 1px rgba(170,180,255,.3),inset 0 1px 0 rgba(210,215,255,.35),0 20px 44px -20px rgba(80,90,240,.75)}
+.mt9i{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff}
+.mt9b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.mt9b b{font-size:17px;font-weight:620;letter-spacing:-.02em}.mt9b small{font-size:13px;color:#c9ccf5}
+.mt9g{flex:none;padding:9px 16px;border-radius:999px;background:#fff;color:#1d2080;font-weight:650;font-size:14px}
+/* εκκρεμότητες και παραγγελίες στον Πίνακα */
+#v-home #hTodoC{background:radial-gradient(120% 90% at 100% 0%,rgba(80,100,220,.28),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(22,27,38,.34)}
+#v-home #hOrdC{background:radial-gradient(130% 80% at 50% 118%,rgba(244,96,44,.55),rgba(244,96,44,0) 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(22,27,38,.34)}
+#v-home .card{border-radius:30px}
+/* υπολογιστής */
+@media(min-width:1080px){
+ .h9{grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"mig mig" "mine mine" "live live" "cal seg" "cal day" "cal for" "cal nx" "todo mbtn" "todo ord";column-gap:18px;row-gap:16px}
+ #h9Live{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+ .h9cal{padding:20px 20px 16px;align-self:stretch;display:flex;flex-direction:column}
+ .calstrip{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+ .cd9{flex-direction:row;justify-content:center;gap:8px}
+ .cdd{display:none}
+ .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px -10px -10px;padding:10px;border-radius:26px;background:rgba(16,20,30,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);flex:1;min-height:320px;align-content:start}
+ .gc9{display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:18px;min-height:100%;cursor:pointer}
+ .gc9.on{background:rgba(255,255,255,.07)}
+ .gb9{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;padding:8px 8px 9px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.05);color:#c4ccd8;font:inherit;cursor:pointer}
+ .gb9 .gbt{font-size:11.5px;font-weight:650;color:#8f99aa;font-variant-numeric:tabular-nums}
+ .gb9 .gbn{font-size:12.5px;font-weight:600;color:#eef1f6;letter-spacing:-.02em;overflow-wrap:break-word;hyphens:auto}
+ .gb9 .gbw{font-size:11.5px;color:#9aa3b2}
+ .gb9.live{background:radial-gradient(140% 120% at 50% 50%,#2a0f33 40%,#5a1d6b 100%);border-color:rgba(214,160,255,.6);box-shadow:0 10px 24px -14px rgba(190,80,230,.8)}
+ .gb9.live .gbt{color:#e4c3ff}.gb9.live .gbn{color:#fff}
+ .gb9.plan{background:rgba(255,181,71,.1);border-color:rgba(255,181,71,.42)}.gb9.plan .gbt{color:#ffd28a}.gb9.plan .gbn{color:#fff1dc}
+ .gb9e{font-size:12px;color:#6f7a8c;text-align:center;padding-top:8px}
+ #v-home #hTodoC .ilist{columns:2;column-gap:18px}
+}
+
+/* ---------- Έργα ---------- */
+.e9h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.e9h .btn.cr{background:var(--amb);border-color:var(--amb);color:#1b1205;min-height:46px;padding:6px 20px;font-weight:650;box-shadow:0 12px 28px -14px rgba(255,181,71,.8);width:auto;flex:none}
+.e9bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.e9seg{flex:0 1 380px}
+.e9q{flex:1 1 220px;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;color:var(--mute)}
+.e9q svg{width:18px;height:18px;flex:none}
+.e9q input{flex:1;min-width:0;border:0;outline:none;background:transparent;color:var(--ink);font:inherit;font-size:15.5px}
+.eprojs{margin-top:6px}
+.eprojs>.ph{display:none}
+#pDoneW.e9d>summary{display:none}
+.pc{border-radius:28px!important}
+.pc h3{font-weight:620;letter-spacing:-.025em}
+.pc.live9{background:radial-gradient(130% 120% at 50% 40%,rgba(40,14,52,.6) 30%,rgba(110,38,130,.55) 100%),rgba(22,27,38,.34)!important;box-shadow:0 0 0 2px #c58bff,0 16px 40px -14px rgba(180,80,230,.75)!important;border-color:transparent!important}
+.lv9c{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.lvcw{font-size:12.5px;color:#e3cdf3}
+.egrid{margin-top:22px}
+#v-erga .egrid{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- προφίλ ---------- */
+.pfw{max-width:720px;margin:0 auto;display:grid;gap:14px}
+.pfhd{display:flex;align-items:center;gap:12px}
+.pfx{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--edge);color:var(--ink);text-decoration:none;font-size:20px;flex:none}
+.pfhd h1{margin:0;font-size:30px;font-weight:650;letter-spacing:-.04em}
+.pfcard{display:flex;align-items:center;gap:16px;padding:20px;border-radius:30px}
+.pfa{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--c,#f6f2ea);color:#14161c;font-size:23px;font-weight:700;letter-spacing:-.02em}
+.pfa.anon{background:rgba(255,255,255,.1);color:var(--ink);font-size:16px}
+.pfb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.pfb b{font-size:19px;font-weight:650;letter-spacing:-.025em}.pfb small{font-size:13.5px;color:var(--mute);overflow-wrap:anywhere}
+.pfh{margin:10px 6px -4px;font-size:12.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.pfst{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:24px}
+.pfst>span{font-size:14.5px;font-weight:560;flex:1}
+#v-profil #sbSet>summary{display:none}
+#v-profil #sbSet,#v-profil #ghSet,#v-profil #sbTrash,#v-profil #pfTeam{border-radius:26px;margin:0}
+#v-profil .sbwho{display:none}
+#v-profil #sbTrash{padding:14px 18px}
+.pft9{list-style:none;margin:0;padding:6px 16px}
+.pft9 li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.pft9 li:first-child{border-top:0}
+.pft9 .av9{width:34px;height:34px;font-size:12px;border:0}
+.pft9 b{display:block;font-size:15px;font-weight:600}.pft9 small{font-size:12.5px;color:var(--mute)}
+.pfver{text-align:center;font-size:12.5px;color:var(--mute);margin:4px 0 0}
+
+/* ---------- φύλλα: πρόγραμμα, η μέρα μου ---------- */
+#vPlan .lsheet,#vMineDlg .lsheet{gap:12px}
+#vPlan .fld select,#vPlan .fld input{width:100%}
+.vp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#vMineDlg #vMineF{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#vMineDlg #vMineF .ph{display:none}
+#vMineDlg #vMineV{margin-top:0}
+.vpick.plan{border-color:rgba(255,181,71,.5);background:rgba(255,181,71,.08)}
+
+/* ---------- κάτω μπάρα ---------- */
+.tabbar{border-radius:32px!important}
+.tabgo .gocirc{background:var(--amb)!important;color:#1b1205!important;box-shadow:0 10px 24px -8px rgba(255,181,71,.75)}
+.tabgo.on .gocirc{background:#f6f2ea!important;color:#14161c!important;box-shadow:0 10px 24px -8px rgba(255,255,255,.6)}
+.tabgo .gol{font-weight:650;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){.lvd{animation:none}#nPanel{transition:none}}
+
+.top .date{display:none!important}
+#v-home{padding-top:14px}
+#v-erga .egrid>#qHomeL{order:2}
+#vMineDlg #vMineF>.lead{display:none}
+.pfrow>div{padding:0 12px 14px}
+.pfrow #sbSet,.pfrow #ghSet,.pfrow #sbTrash{background:rgba(255,255,255,.04)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin-top:10px}
+#pfTeamBody>*:not(#pfTeam){margin-left:4px;margin-right:4px}
+#pfTeamBody .sbteam{margin-top:4px}
+.pfst{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 4px}
+.pfst>span{flex:none;font-size:14px;color:var(--mute)}
+.pfst .sync{position:static;margin:0}
+
+</style>
+
 <script>
 {
 const WZ=(()=>{
@@ -4498,6 +4815,7 @@ function eRenderList(){
  $('oCount').textContent=cnt('need')?`${cnt('need')} για παραγγελία`:'';
  $('oList').innerHTML=list.length?`<ul class="ilist">${list.map(liOrder).join('')}</ul>`:`<p class="empty" style="margin-top:12px">${E.ofil==='need'?'Τίποτα για παραγγελία.':'Καμία εδώ.'}</p>`;
  $('oCopy').disabled=!list.length;
+ if(typeof v9ErgaPost==='function')v9ErgaPost();
 }
 function eRenderDet(){
  mapDet();
@@ -4855,11 +5173,12 @@ function mInit(){
 }
 
 /* ---------- router ---------- */
-const VIEWS=['home','erga','map','fakelos','calc','cables','prot','notes','docs'];
+const VIEWS=['home','erga','map','fakelos','calc','cables','prot','notes','docs','profil'];
 const GROUP={fakelos:'meleti',calc:'meleti',cables:'meleti',prot:'meleti',docs:'meleti'};
 function route(){
  E.itEdit=null;
  if(A.open)aOpen(false);
+ if(typeof V9!=='undefined'&&V9.nOpen)nOpen(false);
  let h=location.hash.slice(1),note=null;
  if(h.startsWith('n-')){note=h.slice(2);h='notes'}
  if(h.startsWith('map-add')){mapAddHash(h);h='map'}
@@ -4873,6 +5192,8 @@ function route(){
  document.querySelectorAll('[data-sub]').forEach(a=>{if(a.dataset.sub===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(h==='erga'){E.vAll=null;E.etab=E.etabNext||'p';E.etabNext=null;E.edit=false;$('dEdit').hidden=true;$('dTxt').hidden=true;$('eListV').hidden=!!E.sel;$('eDetV').hidden=!E.sel;eQuickPlace();if(E.sel)eRenderDet();else eRenderList();if(typeof vTabs==='function')vTabs()}
  if(h==='home')renderHome();
+ if(h==='profil'&&typeof v9Profile==='function'){v9Profile();sbPanel()}
+ if($('hAvi'))$('hAvi').toggleAttribute('aria-current',h==='profil');
  if(h==='docs')renderReqs();
  if(h==='map')mapShow();
  if(note){const d=$('note-'+note);if(d){d.hidden=false;d.open=true;setTimeout(()=>d.scrollIntoView({block:'start',behavior:'smooth'}),30)}}
@@ -4907,7 +5228,7 @@ wRender(false);
 cBuildForm();cRender();
 buildDocs();renderStudies();renderLib();
 /* ===== v0.7 · ομάδα: είσοδος με email και κωδικό, συγχρονισμός μέσω Supabase =====
-   Τα έργα, οι εκκρεμότητες, οι σημειώσεις και οι παραγγελίες της ομάδας ζουν στη βάση Supabase (Φρανκφούρτη).
+   Τα έργα, οι εκκρεμότητες, οι σημειώσεις και οι παραγγελίες της ομάδας ζουν στη βάση Supabase (Ιρλανδία, ΕΕ).
    Κάθε συσκευή κρατά αντίγραφο και ουρά αλλαγών (outbox): γράφεις και χωρίς σήμα, ανεβαίνουν μόλις βρεθεί σύνδεση.
    Το publishable key είναι δημόσιο από σχεδιασμό: χωρίς είσοδο χρήστη η βάση δεν δίνει τίποτα (κανόνες RLS).
    Το σβήσιμο πάει σε κάδο 30 ημερών· έργα σβήνει και επαναφέρει μόνο ο διαχειριστής. */
@@ -4918,7 +5239,7 @@ let SBS=(()=>{const s=store.get(SBK,null);return s&&s.rt&&s.uid?s:null})();
 const SM0=()=>({dsince:null,dmx:0,dOk:false,since:'',mx:0,full:0,me:null,team:{},teamAt:0,hb:'',hbAt:0,exp:0,exp0:0,snooze:0,migr:null,ghOff:false,purge:0,mine:false,pwDone:'',email:''});
 const SM=Object.assign(SM0(),store.get(SBMK,{}));
 const smSave=()=>store.set(SBMK,SM);
-const sbEmpty=()=>({P:{},I:{},TP:{},TI:{},V:{},S:{},W:{},L:{},J:{}});
+const sbEmpty=()=>({P:{},I:{},TP:{},TI:{},V:{},S:{},W:{},L:{},J:{},PL:{}});
 E.sbB=(()=>{const b=store.get(SBBK,null);return b&&b.P&&b.I?{...sbEmpty(),...b}:sbEmpty()})();
 E.T={P:{},I:{}};
 
@@ -5148,7 +5469,7 @@ async function sbAll(tbl,since){
 async function sbPull(full){
  const since=full?'':SM.since;
  const pr=await sbAll('projects',since),ir=await sbAll('items',since);
- const B=full?sbEmpty():{P:{...E.sbB.P},I:{...E.sbB.I},TP:{...E.sbB.TP},TI:{...E.sbB.TI},V:{...E.sbB.V},S:{...E.sbB.S},W:{...E.sbB.W},L:{...E.sbB.L},J:{...E.sbB.J}};
+ const B=full?sbEmpty():{P:{...E.sbB.P},I:{...E.sbB.I},TP:{...E.sbB.TP},TI:{...E.sbB.TI},V:{...E.sbB.V},S:{...E.sbB.S},W:{...E.sbB.W},L:{...E.sbB.L},J:{...E.sbB.J},PL:{...(E.sbB.PL||{})}};
  let mx=full?0:(SM.mx||0);
  const put=(L,T,id,o,del)=>{if(del){T[id]=o;delete L[id]}else{L[id]=o;delete T[id]}};
  for(const r of pr){put(B.P,B.TP,r.id,sbP(r),!!r.deleted_at);mx=Math.max(mx,Date.parse(r.updated_at)||0)}
@@ -5291,7 +5612,7 @@ async function sbEnter(){
  E.sbErr='';
  if(E.mode==='sb'){sbClasses();sbSync(true)}else sbStart();
  const pre=store.get(SBPK,null);
- if(pre&&(Object.keys(pre.P||{}).length||Object.keys(pre.I||{}).length))toast('Μπήκες στην ομάδα. Για όσα είχες σε αυτή τη συσκευή, πάτα «Μεταφορά στην ομάδα» στα Έργα.','#erga','Έργα');
+ if(pre&&(Object.keys(pre.P||{}).length||Object.keys(pre.I||{}).length))toast('Μπήκες στην ομάδα. Για όσα είχες σε αυτή τη συσκευή, πάτα «Μεταφορά στην ομάδα» στον Πίνακα.','#home','Πίνακας');
  else toast('Μπήκες στην ομάδα. Τα δεδομένα συγχρονίζονται.');
 }
 const sbOutArm={t:0};
@@ -5490,7 +5811,7 @@ function sbNotes(){
 function sbCsv(rows){return '\ufeff'+rows.map(r=>r.map(x=>{const s=String(x==null?'':x);return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n')}
 async function sbExport(){
  const day=todayIso(),who=SM.me?sbFullName(SM.me):'',nm=id=>id?sbFullName(SM.team[id])||'':'',d=s=>s?new Date(s).toLocaleString('el-GR'):'';
- const data={app:'Work Guide ΦΒ',version:'v0.7',exported:new Date().toISOString(),by:who,mode:E.mode,projects:E.P,items:E.I,trash:E.T,pending:E.out,rejected:store.get(SBFK,[]),team:Object.entries(SM.team||{}).map(([id,t])=>({id,name:sbFullName(t),email:t.email,role:t.role,active:t.active}))};
+ const data={app:'BT Energy',version:'v0.9',exported:new Date().toISOString(),by:who,mode:E.mode,projects:E.P,items:E.I,trash:E.T,pending:E.out,rejected:store.get(SBFK,[]),team:Object.entries(SM.team||{}).map(([id,t])=>({id,name:sbFullName(t),email:t.email,role:t.role,active:t.active}))};
  const ST={open:'Ανοιχτή',done:'Έγινε',need:'Για παραγγελία',ord:'Παραγγέλθηκε',here:'Ήρθε'};
  const pr=[['Έργο','Τοποθεσία','Περιγραφή','Κατάσταση','Επόμενη επίσκεψη','Πλάτος','Μήκος','Δημιουργία','Από']];
  for(const [,p] of Object.entries(E.P).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name),'el')))pr.push([p.name,p.place,p.desc,p.status==='done'?'Ολοκληρωμένο':'Σε εξέλιξη',p.next,p.lat??'',p.lng??'',d(p.created),nm(p._by)]);
@@ -5498,7 +5819,7 @@ async function sbExport(){
  for(const [,v] of Object.entries(E.I).sort((a,b)=>String(a[1].created).localeCompare(String(b[1].created))))ir.push([v.kind==='order'?'':pName(v.erg),KN[v.kind]||v.kind,v.text,v.qty,v.unit,ST[v.st]||'',v.due,nm(v.asg),d(v.created),nm(v._by),d(v.closed)]);
  const files=[new File([JSON.stringify(data,null,1)],`work-guide-${day}.json`,{type:'application/json'}),new File([sbCsv(pr)],`work-guide-erga-${day}.csv`,{type:'text/csv'}),new File([sbCsv(ir)],`work-guide-eggrafes-${day}.csv`,{type:'text/csv'})];
  let done=false;
- try{if(navigator.canShare&&navigator.canShare({files})&&/iP(hone|ad|od)|Android/i.test(navigator.userAgent)){await navigator.share({files,title:'Work Guide ΦΒ · αντίγραφο '+day});done=true}}catch(e){if(e&&e.name==='AbortError')return}
+ try{if(navigator.canShare&&navigator.canShare({files})&&/iP(hone|ad|od)|Android/i.test(navigator.userAgent)){await navigator.share({files,title:'BT Energy · αντίγραφο '+day});done=true}}catch(e){if(e&&e.name==='AbortError')return}
  if(!done)for(const f of files){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);await new Promise(r=>setTimeout(r,250))}
  SM.exp=Date.now();smSave();sbNotes();sbPanel();
  toast(done?'Το αντίγραφο είναι έτοιμο. Διάλεξε «Αποθήκευση στα Αρχεία».':'Κατέβηκαν 3 αρχεία: JSON και δύο CSV.');
@@ -5526,23 +5847,24 @@ function sbPanel(force){
  if(f.length)h+=`<details class="sbrej"><summary>Απορρίφθηκαν ${f.length} ${f.length===1?'αλλαγή':'αλλαγές'} · κρατήθηκαν εδώ</summary><ul>${f.slice(-20).reverse().map(x=>{const t=x.data||x.row||{};return `<li>${esc(String(t.text||t.name||x.id).slice(0,80))} <span class="prog">${esc(x.err||'')}</span></li>`}).join('')}</ul><div class="bar"><button class="btn" type="button" data-sbexp>Κατέβασμα (μαζί με αυτές)</button><button class="ibtn x" type="button" data-sbrejclr>Καθάρισμα λίστας</button></div></details>`;
  if(adm){
   h+=`<h3 class="sbh">Ομάδα</h3>`;
-  if(d!=null)h+=`<p class="prog${d>4?' sbbad':''}">Supabase «ζωντανό»: τελευταία φορά ${esc(new Date(SM.hb).toLocaleDateString('el-GR',{day:'numeric',month:'short'}))}${d>4?' · έλεγξε τη Φάση 3':''}</p>`;
+  if(d!=null)h+=`<p class="prog${d>4?' sbbad':''}">Supabase «ζωντανό»: τελευταία φορά ${esc(new Date(SM.hb).toLocaleDateString('el-GR',{day:'numeric',month:'short'}))}${d>4?' · έλεγξε τη Φάση 4':''}</p>`;
   h+=`<ul class="sbteam">${Object.entries(SM.team||{}).map(([id,t])=>{const self=id===SBS.uid;return `<li class="${t.active?'':'off'}"><div><span class="sbn">${esc(sbFullName(t)||'—')}</span>${t.role==='admin'?' <span class="chip">Διαχειριστής</span>':''}${t.active?'':' <span class="chip late">Ανενεργός</span>'}${t.mcp&&t.active?' <span class="chip wait">Δεν έχει μπει ακόμη</span>':''}<div class="prog">${esc(t.email)}</div></div>${self?'<span class="prog">εσύ</span>':`<span class="acts"><button class="ibtn" type="button" data-sbreset="${esc(id)}">Νέος προσωρινός κωδικός</button><button class="ibtn" type="button" data-sbact="${esc(id)}">${t.active?'Απενεργοποίηση':'Ενεργοποίηση'}</button><button class="ibtn" type="button" data-sbrole="${esc(id)}">${t.role==='admin'?'Κάνε μέλος':'Κάνε διαχειριστή'}</button></span>`}</li>`}).join('')}</ul>`;
   h+=`<form id="sbAddF" class="sbadd" novalidate><p class="sbh2">Νέο μέλος</p><div class="fields"><label class="fld"><span>Όνομα</span><input id="sbAFn" maxlength="40" autocomplete="off" required></label><label class="fld"><span>Επώνυμο</span><input id="sbALn" maxlength="40" autocomplete="off" required></label><label class="fld wide"><span>Email (εταιρικό, αν έχει)</span><input id="sbAEm" type="email" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="off" required></label></div><div class="bar"><button class="btn cr" type="submit" id="sbAddB">Προσθήκη</button></div></form><div id="sbAddOut" aria-live="polite"></div>`;
  }
  h+=sbHelp();
  const open=[...w.querySelectorAll('details[open]')].map(x=>x.className);
- const keep=w.querySelector('#sbAddF')?{fn:$('sbAFn').value,ln:$('sbALn').value,em:$('sbAEm').value,out:$('sbAddOut').innerHTML,foc:document.activeElement&&w.contains(document.activeElement)?document.activeElement.id:''}:null;
+ const keep=$('sbAddF')?{fn:$('sbAFn').value,ln:$('sbALn').value,em:$('sbAEm').value,out:$('sbAddOut').innerHTML,foc:document.activeElement&&(w.contains(document.activeElement)||($('pfTeamBody')&&$('pfTeamBody').contains(document.activeElement)))?document.activeElement.id:''}:null;
  if(!force&&keep&&/^sbA(Fn|Ln|Em)$/.test(keep.foc))return;   // μην πειράζεις τη φόρμα ενώ γράφει
  w.innerHTML=h;
  for(const c of open){const x=w.querySelector('details.'+c.split(' ')[0]);if(x)x.open=true}
  if(keep&&$('sbAFn')){$('sbAFn').value=keep.fn;$('sbALn').value=keep.ln;$('sbAEm').value=keep.em;$('sbAddOut').innerHTML=keep.out}
+ if(typeof v9Split==='function')v9Split();
 }
 function sbHelp(){
  return `<details class="sbhelp"><summary>Πώς δουλεύει</summary><ul>
-<li>Γράφεις και χωρίς σήμα. Οι αλλαγές μένουν στο κινητό και ανεβαίνουν μόνες τους μόλις βρεθεί internet. Η ένδειξη πάνω δεξιά στα Έργα λέει αν κάτι περιμένει.</li>
+<li>Γράφεις και χωρίς σήμα. Οι αλλαγές μένουν στο κινητό και ανεβαίνουν μόνες τους μόλις βρεθεί internet. Η ένδειξη «Κατάσταση» στο Προφίλ λέει αν κάτι περιμένει· αν κάτι περιμένει, φαίνεται και μια τελεία στο εικονίδιο του προφίλ.</li>
 <li>Μην αποσυνδέεσαι όσο υπάρχουν αλλαγές σε αναμονή.</li>
-<li>Ό,τι σβήνεις πάει στον Κάδο (κάτω στα Έργα) για 30 μέρες. Έργα σβήνει και επαναφέρει μόνο ο διαχειριστής.</li>
+<li>Ό,τι σβήνεις πάει στον Κάδο (Προφίλ → Κάδος) για 30 μέρες. Έργα σβήνει και επαναφέρει μόνο ο διαχειριστής.</li>
 <li>Δίπλα σε κάθε εγγραφή φαίνεται ποιος την έγραψε. Μια εκκρεμότητα μπορεί να ανατεθεί σε κάποιον· στον Πίνακα το «Δικές μου» δείχνει όσες είναι για σένα.</li>
 <li>Android: άνοιξε τη σελίδα στο Chrome → ⋮ → «Προσθήκη στην αρχική οθόνη» (ή «Εγκατάσταση εφαρμογής») και από εκεί και πέρα άνοιγε το εικονίδιο. iPhone: Safari → Κοινοποίηση → «Προσθήκη στην οθόνη Αφετηρίας».</li>
 <li>Ξέχασες τον κωδικό; Ζήτα νέο προσωρινό από τον διαχειριστή.</li></ul></details>`;
@@ -5635,9 +5957,10 @@ const VX={
  visits:{t:'visits',k:'V',f:['id','project_id','day']},
  pres:{t:'presence',k:'S',f:['id','visit_id','user_id','arrived_at','left_at']},
  posts:{t:'visit_posts',k:'W',f:['id','visit_id','kind','text','edited_at']},
- jour:{t:'journal',k:'J',f:['id','day','text','picks']}
+ jour:{t:'journal',k:'J',f:['id','day','text','picks']},
+ plans:{t:'plans',k:'PL',f:['id','day','project_id','people','at_time','note']}
 };
-E.V={};E.S={};E.W={};E.L={};E.J={};E.etab='p';
+E.V={};E.S={};E.W={};E.L={};E.J={};E.PL={};E.etab='p';
 const vMe=()=>SBS?SBS.uid:'';
 const vNow=()=>new Date().toISOString();
 const vHM=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit',hour12:false})};
@@ -5670,10 +5993,11 @@ async function vxPush(){
 function vReject(o,e){
  sbDone([o]);E.sbFull=true;
  const f=store.get(SBFK,[]);f.push({...o,err:`${e.code||e.status||''} ${e.msg||''}`.trim(),failed:vNow()});store.set(SBFK,f.slice(-100));
- toast(e.code==='42P01'||e.status===404?'Οι επισκέψεις δεν έχουν ενεργοποιηθεί ακόμη στη βάση (03_visits.sql).':'Η βάση δεν δέχτηκε μια αλλαγή στην επίσκεψη. Κρατήθηκε: Ομάδα → Απορρίφθηκαν.');
+ const pl=o.col==='plans';
+ toast(e.code==='42P01'||e.code==='PGRST205'||e.status===404?(pl?'Το πρόγραμμα δεν έχει ενεργοποιηθεί ακόμη στη βάση (04_schedule.sql).':'Οι επισκέψεις δεν έχουν ενεργοποιηθεί ακόμη στη βάση (03_visits.sql).'):`Η βάση δεν δέχτηκε μια αλλαγή ${pl?'στο πρόγραμμα':'στην επίσκεψη'}. Κρατήθηκε: Προφίλ → Απορρίφθηκαν.`);
 }
 async function vxPull(B,full){
- for(const k of ['V','S','W','L','J'])B[k]=B[k]||{};
+ for(const k of ['V','S','W','L','J','PL'])B[k]=B[k]||{};
  if(E.dNo&&!full&&Date.now()-(E.dNoAt||0)<300000)return;
  const r=await sbReq('POST','/rest/v1/rpc/diary_changes',{p_since:full?null:(SM.dsince||null)});
  if(r.status===404){E.dNo=true;E.dNoAt=Date.now();SM.dOk=false;smSave();return}
@@ -5683,13 +6007,14 @@ async function vxPull(B,full){
  let mx=full?0:(SM.dmx||0);
  const put=(k,rows)=>{for(const x of Array.isArray(rows)?rows:[]){if(x.deleted_at)delete B[k][x.id];else B[k][x.id]=x;mx=Math.max(mx,Date.parse(x.updated_at||x.changed_at)||0)}};
  put('V',j.visits);put('S',j.presence);put('W',j.posts);put('L',j.log);put('J',j.journal);
+ if(Array.isArray(j.plans)){put('PL',j.plans);SM.plOk=true}else SM.plOk=false;
  SM.dmx=mx;SM.dsince=mx?new Date(mx-120000).toISOString():null;smSave();
 }
 function vxShow(B){
- const X={V:{...(B.V||{})},S:{...(B.S||{})},W:{...(B.W||{})},J:{...(B.J||{})}};
+ const X={V:{...(B.V||{})},S:{...(B.S||{})},W:{...(B.W||{})},J:{...(B.J||{})},PL:{...(B.PL||{})}};
  for(const o of E.out){const x=VX[o.col];if(!x)continue;const M=X[x.k];
   if(o.row)M[o.id]={...(M[o.id]||{}),...o.row};else if(o.del)delete M[o.id]}
- E.V=X.V;E.S=X.S;E.W=X.W;E.J=X.J;E.L=B.L||{};
+ E.V=X.V;E.S=X.S;E.W=X.W;E.J=X.J;E.PL=X.PL;E.L=B.L||{};
  return X;
 }
 
@@ -5717,12 +6042,12 @@ function vBtn(){
  for(const id of ['goBtn','goTop']){const b=$(id);if(!b)continue;
   b.classList.toggle('on',!!m);
   const l=b.querySelector('.gol')||b;
-  if(m){const p=E.V[m.visit_id]?E.P[E.V[m.visit_id].project_id]:null;l.textContent=id==='goTop'?`Αναχώρηση · ${vDur(Date.now()-Date.parse(m.arrived_at)).replace(' ώρες','ω').replace(' ώρα','ω')}`:'Αναχώρηση';b.setAttribute('aria-label',`Αναχώρηση από ${p?p.name:'το έργο'}`)}
-  else{l.textContent='Άφιξη';b.setAttribute('aria-label','Άφιξη σε έργο')}
+  if(m){const p=E.V[m.visit_id]?E.P[E.V[m.visit_id].project_id]:null;l.textContent=id==='goTop'?`Check-out · ${vDur(Date.now()-Date.parse(m.arrived_at)).replace(' ώρες','ω').replace(' ώρα','ω')}`:'Check-out';b.setAttribute('aria-label',`Check-out από ${p?p.name:'το έργο'}`)}
+  else{l.textContent='Check-in';b.setAttribute('aria-label','Check-in σε έργο')}
  }
 }
 function vGo(){
- if(E.mode!=='sb'){sbLogOpen('Οι επισκέψεις γράφονται για όλη την ομάδα: μπες για να πατάς Άφιξη και Αναχώρηση.');return}
+ if(E.mode!=='sb'){sbLogOpen('Οι επισκέψεις γράφονται για όλη την ομάδα: μπες για να κάνεις Check-in και Check-out.');return}
  if(E.dNo&&!SM.dOk){toast(sbAdmin()?'Για τις επισκέψεις τρέξε μία φορά το 03_visits.sql στο Supabase (μπούσουλας, v0.8).':'Οι επισκέψεις ενεργοποιούνται σύντομα. Ρώτα τον διαχειριστή.');return}
  const m=vMine();if(m)vDepOpen(m.visit_id);else vArrOpen();
 }
@@ -5748,8 +6073,10 @@ function vArrList(){
  }else{
   const now=[...here.entries()].map(([id,ss])=>({id,p:E.P[id]||{name:'Έργο'},ss})).filter(x=>E.P[x.id]);
   if(now.length)h+=`<p class="vh">Τώρα σε έργο</p><ul class="vpl">${now.map(x=>row(x,`Εκεί: ${[...new Set(x.ss.map(s=>vNm(s.user_id)))].join(', ')} από ${vHM(Math.min(...x.ss.map(s=>Date.parse(s.arrived_at))))}`,'live')).join('')}</ul>`;
-  const nx=act.filter(({id,p})=>p.next===today&&!here.has(id));
-  if(nx.length)h+=`<p class="vh">Επόμενη επίσκεψη σήμερα</p><ul class="vpl">${nx.map(x=>row(x)).join('')}</ul>`;
+  const plT=(E.PL?Object.values(E.PL):[]).filter(x=>x.day===today&&x.project_id);
+  const plOf=id=>plT.filter(x=>x.project_id===id);
+  const nx=act.filter(({id,p})=>(plOf(id).length||p.next===today)&&!here.has(id)).sort((a,b)=>{const ma=plOf(a.id).some(x=>(x.people||[]).includes(me)),mb=plOf(b.id).some(x=>(x.people||[]).includes(me));return (mb-ma)||String((plOf(a.id)[0]||{}).at_time||'99').localeCompare(String((plOf(b.id)[0]||{}).at_time||'99'))});
+  if(nx.length)h+=`<p class="vh">Στο πρόγραμμα σήμερα</p><ul class="vpl">${nx.map(x=>{const q=plOf(x.id)[0];return row(x,q?[q.at_time,(q.people||[]).map(vNm).join(', '),q.note].filter(Boolean).join(' · '):x.p.place,'plan')}).join('')}</ul>`;
   const used=new Set([...here.keys(),...nx.map(x=>x.id)]);
   const rec=act.filter(({id})=>!used.has(id)).map(x=>({...x,l:vLast(x.id)})).sort((a,b)=>(b.l?b.l.sp.from:0)-(a.l?a.l.sp.from:0)||String(a.p.next||'9').localeCompare(String(b.p.next||'9'))).slice(0,8);
   if(rec.length)h+=`<p class="vh">Πρόσφατα</p><ul class="vpl">${rec.map(x=>row(x,x.l?`Τελευταία επίσκεψη ${dshort(x.l.v.day)}`:x.p.place)).join('')}</ul>`;
@@ -5767,6 +6094,7 @@ function vArrPick(pid){
  const lg=E.vLastGroup;
  if(lg&&Date.now()-lg.t<5*3600e3)lg.ids.forEach(i=>pre.add(i));
  else{const l=vLast(pid);if(l&&!here.size)l.sp.people.forEach(i=>pre.add(i))}
+ {const pl=(E.PL?Object.values(E.PL):[]).find(x=>x.day===isoDay(new Date())&&x.project_id===pid&&(x.people||[]).length);if(pl)pre=new Set([me,...pl.people].filter(i=>SM.team&&SM.team[i]))}
  for(const i of here)pre.delete(i);
  if(here.has(me))pre=new Set();
  vChips($('vaC'),ids.filter(i=>!here.has(i)),pre);
@@ -5777,7 +6105,7 @@ function vArrWarn(){
  const pid=E.va&&E.va.pid,ids=vPicked($('vaC'));
  const away=vOpen().filter(s=>ids.includes(s.user_id)&&E.V[s.visit_id]&&E.V[s.visit_id].project_id!==pid);
  $('vaW').textContent=away.length?`${away.map(s=>`${vNm(s.user_id)}: φεύγει από ${pName(E.V[s.visit_id].project_id)} (εκεί από ${vHM(s.arrived_at)})`).join(' · ')}`:'';
- const n=ids.length;$('vaB').textContent=n?`Άφιξη · ${n} ${n===1?'άτομο':'άτομα'}`:'Διάλεξε ποιοι ήρθατε';$('vaB').disabled=!n;
+ const n=ids.length;$('vaB').textContent=n?`Check-in · ${n} ${n===1?'άτομο':'άτομα'}`:'Διάλεξε ποιοι ήρθατε';$('vaB').disabled=!n;
 }
 function vAt(hm,dayIso){
  const [h,m]=String(hm||'').split(':').map(Number);const d=dayIso?new Date(dayIso+'T00:00'):new Date();
@@ -5796,7 +6124,7 @@ function vArrive(e){
  for(const u of ids)if(!here.has(u))vPut('pres',{id:eId(),visit_id:vid,user_id:u,arrived_at:t,left_at:null});
  E.vLastGroup=null;
  dlgShut($('vArr'));sbKick();
- toast(`Άφιξη: ${E.P[pid].name} · ${vHM(t)} · ${ids.length} ${ids.length===1?'άτομο':'άτομα'}`,'#e-'+encodeURIComponent(pid),'Άνοιγμα');
+ toast(`Check-in: ${E.P[pid].name} · ${vHM(t)} · ${ids.length} ${ids.length===1?'άτομο':'άτομα'}`,'#e-'+encodeURIComponent(pid),'Άνοιγμα');
 }
 
 /* ---------- Αναχώρηση ---------- */
@@ -5810,12 +6138,12 @@ function vDepOpen(vid){
  const first=Math.min(...open.map(s=>Date.parse(s.arrived_at))),old=isoDay(new Date(first))!==isoDay(new Date());
  $('vdDW').hidden=!old;$('vdD').value=isoDay(new Date(first));
  $('vdTm').value=old?'17:00':vHM(Date.now());
- $('vdOld').textContent=old?`Η άφιξη ήταν ${dshort(isoDay(new Date(first)))} ${vHM(first)}. Βάλε την ώρα που φύγατε εκείνη τη μέρα.`:'';
+ $('vdOld').textContent=old?`Το check-in ήταν ${dshort(isoDay(new Date(first)))} ${vHM(first)}. Βάλε την ώρα που φύγατε εκείνη τη μέρα.`:'';
  $('vdK').innerHTML=VQK.map(k=>`<button type="button" class="vchip" data-k="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join('');
  $('vdX').value='';$('vdN').value='';$('vdNL').innerHTML='';$('vdNext').value=p&&p.next&&p.next>isoDay(new Date())?p.next:'';
  $('vdMsg').textContent='';vDepLbl();sbDlgOpen($('vDep'));
 }
-function vDepLbl(){const all=$('vdC').querySelectorAll('.vchip').length,n=vPicked($('vdC')).length;$('vdB').textContent=!n?'Διάλεξε ποιοι φεύγουν':n===all?'Αναχώρηση':`Φεύγουν ${n}`;$('vdB').disabled=!n}
+function vDepLbl(){const all=$('vdC').querySelectorAll('.vchip').length,n=vPicked($('vdC')).length;$('vdB').textContent=!n?'Διάλεξε ποιοι φεύγουν':n===all?'Check-out':`Check-out · ${n} ${n===1?'άτομο':'άτομα'}`;$('vdB').disabled=!n}
 function vDepart(e){
  e.preventDefault();
  const d=E.vd;if(!d)return;const v=E.V[d.vid];if(!v)return;
@@ -5831,7 +6159,7 @@ function vDepart(e){
  if(ids.includes(vMe()))E.vLastGroup={t:Date.now(),ids:ids.filter(i=>i!==vMe())};
  dlgShut($('vDep'));sbKick();
  const left=vSegs(d.vid).filter(s=>!s.left_at&&!ids.includes(s.user_id)).length;
- toast(`Αναχώρηση ${vHM(t)}${left?` · μένουν ${left}`:''}${d.next.length?` · ${d.next.length} για την επόμενη φορά`:''}`);
+ toast(`Check-out ${vHM(t)}${left?` · μένουν ${left}`:''}${d.next.length?` · ${d.next.length} για την επόμενη φορά`:''}`);
 }
 
 /* ---------- κάρτα επίσκεψης ---------- */
@@ -5846,7 +6174,7 @@ function vCard(vid,o){
  const late=ss.filter(s=>s.created_at&&s.arrived_at&&Date.parse(s.created_at)-Date.parse(s.arrived_at)>15*6e4);
  const its=eItems(x=>x.vis===vid);
  const logs=Object.values(E.L).filter(l=>l.visit_id===vid).sort((a,b)=>String(b.changed_at).localeCompare(String(a.changed_at)));
- const fld={arrived_at:'Άφιξη',left_at:'Αναχώρηση',deleted:'Αφαίρεση',text:'Κείμενο'};
+ const fld={arrived_at:'Check-in',left_at:'Check-out',deleted:'Αφαίρεση',text:'Κείμενο'};
  const lv=x=>x&&/^\d{4}-\d\d-\d\dT|^\d{4}-\d\d-\d\d \d/.test(x)?vHM(x.replace(' ','T')):x;
  return `<article class="vcard${sp&&sp.open?' live':''}" data-vid="${esc(vid)}">
 <header><div>${o.proj?`<a class="vproj" href="#e-${esc(v.project_id)}">${esc(p?p.name:'Έργο')}</a>`:''}<b>${esc(dshort(v.day))}</b> <span class="vtime">${sp?`${vHM(sp.from)}–${sp.open?'τώρα':vHM(sp.to)}`:''}</span></div>${sp?`<span class="chip${sp.open?' wait':''}">${sp.open?'Σε εξέλιξη':vDur(sp.tot)}</span>`:''}</header>
@@ -5856,7 +6184,7 @@ ${ps.length?`<ul class="vposts">${ps.map(w=>`<li data-wid="${esc(w.id)}"><span c
 ${its.length?`<p class="vnx"><b>Για την επόμενη φορά:</b> ${its.map(x=>`${x.st==='done'?'<s>':''}${esc(x.text)}${x.st==='done'?'</s>':''}`).join(' · ')}</p>`:''}
 ${late.length?`<p class="prog">Ώρες γραμμένες εκ των υστέρων: ${[...new Map(late.map(s=>[s.created_by+vHM(s.created_at),`${vNm(s.created_by)}, ${dshort(dayOf(s.created_at))} ${vHM(s.created_at)}`])).values()].map(esc).join(' · ')}</p>`:''}
 <form class="vadd" data-vadd="${esc(vid)}"><input maxlength="2000" placeholder="Πρόσθεσε τι έγινε" aria-label="Πρόσθεσε τι έγινε"><button class="btn" type="submit">Προσθήκη</button></form>
-<div class="vfoot">${sp&&sp.open?`<button class="btn cr" type="button" data-vdep="${esc(vid)}">Αναχώρηση</button>`:''}<button class="lnk" type="button" data-vfix="${esc(vid)}">Διόρθωση ωρών και ατόμων</button>${logs.length?`<details class="vlog"><summary>Ιστορικό αλλαγών (${logs.length})</summary><ul>${logs.map(l=>`<li>${esc(vNm(l.changed_by))} · ${esc(dshort(dayOf(l.changed_at)))} ${esc(vHM(l.changed_at))}: ${esc(fld[l.field]||l.field)}${l.tbl==='presence'&&l.who?` ${esc(sbShort(l.who)||'')}`:''} ${l.field==='deleted'?'':`${esc(lv(l.old_val)||'—')} → ${esc(lv(l.new_val)||'—')}`}</li>`).join('')}</ul></details>`:''}</div>
+<div class="vfoot">${sp&&sp.open?`<button class="btn cr" type="button" data-vdep="${esc(vid)}">Check-out</button>`:''}<button class="lnk" type="button" data-vfix="${esc(vid)}">Διόρθωση ωρών και ατόμων</button>${logs.length?`<details class="vlog"><summary>Ιστορικό αλλαγών (${logs.length})</summary><ul>${logs.map(l=>`<li>${esc(vNm(l.changed_by))} · ${esc(dshort(dayOf(l.changed_at)))} ${esc(vHM(l.changed_at))}: ${esc(fld[l.field]||l.field)}${l.tbl==='presence'&&l.who?` ${esc(sbShort(l.who)||'')}`:''} ${l.field==='deleted'?'':`${esc(lv(l.old_val)||'—')} → ${esc(lv(l.new_val)||'—')}`}</li>`).join('')}</ul></details>`:''}</div>
 </article>`;
 }
 
@@ -5870,26 +6198,19 @@ function vRenderDet(pid){
  $('dDiaryN').textContent=vs.length?`${vs.length} ${vs.length===1?'επίσκεψη':'επισκέψεις'} · ${vDur(tot)}`:'';
  const lim=E.vAll===pid?999:4;
  const live=vs.find(x=>x.sp.open);
- $('dDiary').innerHTML=(live?'':`<div class="bar"><button class="btn cr" type="button" data-varr="${esc(pid)}">Άφιξη εδώ</button>${vs.length?`<button class="btn" type="button" data-vpdf="${esc(pid)}">Αναφορά για το γραφείο</button>`:''}</div>`)+
-  (vs.length?vs.slice(0,lim).map(x=>vCard(x.v.id)).join('')+(vs.length>lim?`<button class="lnk" type="button" data-vall="${esc(pid)}">Όλες οι επισκέψεις (${vs.length})</button>`:''):'<p class="empty">Καμία επίσκεψη ακόμη. Την επόμενη φορά πατήστε Άφιξη.</p>');
+ $('dDiary').innerHTML=(live?'':`<div class="bar"><button class="btn cr" type="button" data-varr="${esc(pid)}">Check-in εδώ</button>${vs.length?`<button class="btn" type="button" data-vpdf="${esc(pid)}">Αναφορά για το γραφείο</button>`:''}</div>`)+
+  (vs.length?vs.slice(0,lim).map(x=>vCard(x.v.id)).join('')+(vs.length>lim?`<button class="lnk" type="button" data-vall="${esc(pid)}">Όλες οι επισκέψεις (${vs.length})</button>`:''):'<p class="empty">Καμία επίσκεψη ακόμη. Την επόμενη φορά πατήστε Check-in.</p>');
 }
 
 /* ---------- κοινό ημερολόγιο και «Η μέρα μου» ---------- */
-function vTabs(){
- const t=E.mode==='sb'?E.etab:'p';
- document.querySelectorAll('#eTabs [data-etab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.etab===t)));
- $('eTabs').hidden=E.mode!=='sb';
- const g=document.querySelector('#eListV .egrid');if(g)g.hidden=t!=='p';
- $('vDiaryV').hidden=t!=='d';$('vMineV').hidden=t!=='m';
- if(t==='d')vRenderDiary();if(t==='m')vRenderMine();
-}
+function vTabs(){const t=$('eTabs');if(t)t.hidden=true;const g=document.querySelector('#eListV .egrid');if(g)g.hidden=false}
 function vRenderDiary(){
  const f=E.vfil||'';
  const sel=$('vdyF');if(sel&&document.activeElement!==sel){sel.innerHTML=`<option value="">Όλοι</option>`+Object.entries(SM.team||{}).map(([id,t])=>`<option value="${esc(id)}"${id===f?' selected':''}>${esc(sbFullName(t))}</option>`).join('')}
  const vs=Object.values(E.V).map(v=>({v,sp:vSpan(v.id)})).filter(x=>x.sp&&(!f||x.sp.people.includes(f))).sort((a,b)=>b.sp.from-a.sp.from);
  const lim=E.vdyAll?9999:40;
  const days=new Map();for(const x of vs.slice(0,lim)){const d=x.v.day;if(!days.has(d))days.set(d,[]);days.get(d).push(x)}
- $('vdyL').innerHTML=vs.length?[...days.entries()].map(([d,xs])=>`<section class="vday"><h3>${esc(dshort(d))}</h3>${xs.map(x=>vCard(x.v.id,{proj:true})).join('')}</section>`).join('')+(vs.length>lim?`<button class="lnk" type="button" id="vdyMore">Παλαιότερες (${vs.length-lim})</button>`:''):'<p class="empty">Δεν υπάρχουν επισκέψεις ακόμη. Πατήστε Άφιξη όταν φτάνετε σε έργο.</p>';
+ $('vdyL').innerHTML=vs.length?[...days.entries()].map(([d,xs])=>`<section class="vday"><h3>${esc(dshort(d))}</h3>${xs.map(x=>vCard(x.v.id,{proj:true})).join('')}</section>`).join('')+(vs.length>lim?`<button class="lnk" type="button" id="vdyMore">Παλαιότερες (${vs.length-lim})</button>`:''):'<p class="empty">Δεν υπάρχουν επισκέψεις ακόμη. Πατήστε Check-in όταν φτάνετε σε έργο.</p>';
 }
 function vMineSug(day){
  const me=vMe(),L=[];
@@ -5934,28 +6255,7 @@ function vMineCopy(){
 }
 
 /* ---------- Πίνακας: «Σήμερα» και «Τελευταίες επισκέψεις» ---------- */
-function vRenderHome(){
- const c=$('hTodayC'),r=$('hVisC');if(!c)return;
- if(E.mode!=='sb'){c.hidden=true;if(r)r.hidden=true;return}
- c.hidden=false;
- const m=vMine(),today=isoDay(new Date());
- let h='';
- if(E.dNo&&!SM.dOk)h=`<p class="lead">${sbAdmin()?'Για να ανοίξουν οι επισκέψεις, τρέξε μία φορά το <b>03_visits.sql</b> στο Supabase (μπούσουλας, v0.8).':'Οι επισκέψεις ενεργοποιούνται σύντομα.'}</p>`;
- else if(m){const v=E.V[m.visit_id],p=v&&E.P[v.project_id],n=vSegs(m.visit_id).filter(s=>!s.left_at).length;
-  h=`<p class="vnow"><b>${esc(p?p.name:'Έργο')}</b><span>από ${esc(vHM(m.arrived_at))} · ${n} ${n===1?'άτομο':'άτομα'} · ${esc(vDur(Date.now()-Date.parse(m.arrived_at)))}</span></p><div class="bar"><button class="btn cr" type="button" data-vdep="${esc(m.visit_id)}">Αναχώρηση</button><a class="btn" href="#e-${esc(v?v.project_id:'')}">Τι κάναμε</a></div>`}
- else h=`<div class="bar"><button class="btn cr vbig" type="button" data-vgo>Άφιξη σε έργο</button></div>`;
- const others=vOpen().filter(s=>s.user_id!==vMe()||!m);
- const byP=new Map();for(const s of vOpen()){const v=E.V[s.visit_id];if(!v||(m&&s.visit_id===m.visit_id))continue;if(!byP.has(v.project_id))byP.set(v.project_id,[]);byP.get(v.project_id).push(s)}
- if(byP.size)h+=`<p class="vh">Τώρα σε έργα</p><ul class="vtoday">${[...byP.entries()].map(([pid,ss])=>`<li><a href="#e-${esc(pid)}">${esc(pName(pid))}</a> · ${esc([...new Set(ss.map(s=>vNm(s.user_id)))].join(', '))} από ${esc(vHM(Math.min(...ss.map(s=>Date.parse(s.arrived_at)))))}</li>`).join('')}</ul>`;
- const done=Object.values(E.V).filter(v=>v.day===today).map(v=>({v,sp:vSpan(v.id)})).filter(x=>x.sp&&!x.sp.open);
- if(done.length)h+=`<p class="vh">Σήμερα</p><ul class="vtoday">${done.map(x=>`<li><a href="#e-${esc(x.v.project_id)}">${esc(pName(x.v.project_id))}</a> · ${esc(vHM(x.sp.from))}–${esc(vHM(x.sp.to))} · ${x.sp.people.length} ${x.sp.people.length===1?'άτομο':'άτομα'}</li>`).join('')}</ul>`;
- const wasOut=Object.values(E.S).some(s=>s.user_id===vMe()&&isoDay(new Date(s.arrived_at))===today);
- if(wasOut&&!E.J[`j_${vMe()}_${today.replace(/-/g,'')}`])h+=`<p class="vh"><a href="#erga" data-etab-go="m">Γράψε τι έκανες σήμερα</a></p>`;
- $('hToday').innerHTML=h;
- if(r){const vs=Object.values(E.V).map(v=>({v,sp:vSpan(v.id)})).filter(x=>x.sp&&!x.sp.open).sort((a,b)=>b.sp.from-a.sp.from).slice(0,5);
-  r.hidden=!vs.length;
-  $('hVis').innerHTML=vs.map(x=>{const w=vPosts(x.v.id)[0];return `<li><a href="#e-${esc(x.v.project_id)}"><b>${esc(pName(x.v.project_id))}</b></a><div class="meta"><span>${esc(dshort(x.v.day))} · ${esc(vHM(x.sp.from))}–${esc(vHM(x.sp.to))}</span><span>${x.sp.people.length} ${x.sp.people.length===1?'άτομο':'άτομα'}</span>${w?`<span>${esc(w.text.slice(0,80))}</span>`:''}</div></li>`}).join('')}
-}
+function vRenderHome(){if(typeof v9Home==='function')v9Home()}
 
 /* ---------- διορθώσεις: ώρες, άτομα, κείμενα ---------- */
 function vFixOpen(vid){
@@ -6003,14 +6303,14 @@ td:nth-child(1),td:nth-child(2){white-space:nowrap}h2{font-size:13pt;margin:18px
 <p><span class="k"><b>Επισκέψεις:</b> ${vs.length}</span><span class="k"><b>Χρόνος ομάδας στο έργο:</b> ${esc(vDur(tot))}</span>${p.next?`<span class="k"><b>Επόμενη επίσκεψη:</b> ${esc(dshort(p.next))}</span>`:''}</p>
 <table><thead><tr><th>Ημέρα</th><th>Ώρες</th><th>Ομάδα</th><th>Τι έγινε</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Καμία επίσκεψη.</td></tr>'}</tbody></table>
 ${open.length?`<h2>Ανοιχτές εκκρεμότητες</h2><ul>${open.map(i=>`<li>${esc(i.text)}${i.due?` (έως ${esc(dshort(i.due))})`:''}</li>`).join('')}</ul>`:''}
-<footer>Work Guide ΦΒ · BT Energy · ${esc(new Date().toLocaleString('el-GR'))} · ${esc(SM.me?sbFullName(SM.me):'')}</footer></body></html>`;
+<footer>BT Energy · ${esc(new Date().toLocaleString('el-GR'))} · ${esc(SM.me?sbFullName(SM.me):'')}</footer></body></html>`;
  const w=window.open('','_blank');
  if(w){w.document.open();w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch(e){}},400)}
  else{const f=new File([html],`anafora-${(p.label||p.name).replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,40)}.html`,{type:'text/html'});const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 }
 
 /* ---------- συμβάντα ---------- */
-function vRenderAll(){vBtn();vRenderHome();vTabs();if(E.sel&&!$('v-erga').hidden&&E.sel!=='gen')vRenderDet(E.sel)}
+function vRenderAll(){vBtn();vRenderHome();vTabs();if(E.sel&&!$('v-erga').hidden&&E.sel!=='gen')vRenderDet(E.sel);if(typeof v9All==='function')v9All()}
 function vBoot(){
  for(const id of ['goBtn','goTop'])if($(id))$(id).addEventListener('click',vGo);
  $('vaQ').addEventListener('input',vArrList);
@@ -6040,9 +6340,9 @@ function vBoot(){
   if((b=t.closest('[data-vall]'))){E.vAll=b.dataset.vall;vRenderDet(E.vAll);return}
   if((b=t.closest('[data-vpdf]'))){vReport(b.dataset.vpdf);return}
   if((b=t.closest('[data-etab]'))){E.etab=b.dataset.etab;vTabs();return}
-  if((b=t.closest('[data-etab-go]'))){E.etabNext=b.dataset.etabGo;if(location.hash==='#erga'){E.etab=E.etabNext;E.etabNext=null;vTabs()}return}
+  if((b=t.closest('[data-etab-go]'))){if(b.dataset.etabGo==='m'&&typeof v9MineOpen==='function')v9MineOpen();else location.hash='#home';return}
   if((b=t.closest('#vdyMore'))){E.vdyAll=true;vRenderDiary();return}
-  if((b=t.closest('[data-vmday]'))){$('vmD').value=b.dataset.vmday;E.vmDay='';vRenderMine();window.scrollTo({top:0,behavior:'smooth'});return}
+  if((b=t.closest('[data-vmday]'))){$('vmD').value=b.dataset.vmday;E.vmDay='';vRenderMine();const f=$('vMineF');if(f)f.scrollIntoView({block:'start',behavior:'smooth'});return}
   if((b=t.closest('[data-wedit]'))){const w=E.W[b.dataset.wedit];if(!w)return;const li=b.closest('li');
    li.innerHTML=`<form class="vwed"><textarea maxlength="2000" rows="3">${esc(w.text)}</textarea><div class="bar"><button class="btn cr" type="submit">Αποθήκευση</button><button class="btn" type="button" data-wcancel>Άκυρο</button><button class="ibtn sbx" type="button" data-wdel>Διαγραφή</button></div></form>`;
    li.querySelector('textarea').focus();E.vEditing=w.id;return}
@@ -6063,7 +6363,346 @@ function vBoot(){
  vRenderAll();
 }
 
-eSetKind('todo');eInit();sbBoot();vBoot();
+/* ===== v0.9 · BT Energy: νέα διάταξη =====
+   Πάνω μπάρα: προφίλ αριστερά, «Τα νέα» και ειδοποιήσεις ομάδας χωριστά δεξιά.
+   Πίνακας: ποιος είναι πού τώρα, ημερολόγιο εβδομάδας με το πρόγραμμα της ομάδας, σήμερα, για σένα, επόμενη μέρα,
+   «Η μέρα μου» (ανεβαίνει πάνω όταν τελειώσει η μέρα), εκκρεμότητες, παραγγελίες.
+   Πρόγραμμα: πίνακας plans (04_schedule.sql). Ειδοποιήσεις: από τα δεδομένα της ομάδας, στη συσκευή. */
+const V9={who:'all',day:null,wk:null,nf:'',nOpen:false,pf:'act',q:''};
+const NSK='wg.notif.seen.v1',V9K='wg.v9.v1';
+const WD9=['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'];
+const WDL9=['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'];
+const MON9=['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος'];
+const d9=s=>new Date(s+'T12:00:00');
+const add9=(s,n)=>{const d=d9(s);d.setDate(d.getDate()+n);return isoDay(d)};
+const mon9=s=>{const d=d9(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return isoDay(d)};
+const work9=s=>{const w=d9(s).getDay();return w>=1&&w<=5};
+const today9=()=>isoDay(new Date());
+const hm2ms=(day,hm)=>{const m=/^(\d\d):(\d\d)$/.exec(hm||'');if(!m)return null;const d=new Date(day+'T00:00:00');d.setHours(+m[1],+m[2],0,0);return d.getTime()};
+const dur9=ms=>{const m=Math.max(0,Math.round(ms/6e4)),h=Math.floor(m/60);return h?`${h}ω${m%60?` ${m%60}'`:''}`:`${m}'`};
+const sb9=()=>E.mode==='sb'&&!!SBS;
+function ini9(id){const t=SM.team&&SM.team[id];if(!t)return '•';const f=(t.first||'').trim(),l=(t.last||'').trim();return ((f[0]||'')+(l[0]||'')).toUpperCase()||(t.email||'?')[0].toUpperCase()}
+const AVC9=['#a9bcff','#93e6c3','#ffd27a','#f9a8d4','#c4b5fd','#fdba74','#67e8f9','#bef264'];
+function avc9(id){if(id===vMe())return '#f4efe2';let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return AVC9[h%AVC9.length]}
+function avs9(ids,max){ids=[...new Set(ids||[])].filter(Boolean);max=max||4;const sh=ids.slice(0,max),more=ids.length-sh.length;
+ return `<span class="av9s">${sh.map(i=>`<span class="av9" style="--c:${avc9(i)}" title="${esc(sbFullName(SM.team&&SM.team[i])||'')}">${esc(ini9(i))}</span>`).join('')}${more>0?`<span class="av9 more">+${more}</span>`:''}</span>`}
+const names9=ids=>[...new Set(ids||[])].map(i=>i===vMe()?'Εσύ':((SM.team&&SM.team[i]&&SM.team[i].first)||sbShort(i)||'μέλος')).join(', ');
+function v9Save(){store.set(V9K,{who:V9.who})}
+
+/* ---------- πρόγραμμα ---------- */
+const pl9=()=>Object.values(E.PL||{}).filter(p=>p&&p.day);
+const plDay9=s=>pl9().filter(p=>p.day===s);
+const plName9=p=>p.project_id?(E.P[p.project_id]?E.P[p.project_id].name:'Έργο'):(p.note||'Χωρίς έργο');
+function rows9(day,who){
+ const M=new Map();
+ for(const v of Object.values(E.V)){if(v.day!==day)continue;const sp=vSpan(v.id);if(!sp)continue;
+  M.set(v.project_id,{pid:v.project_id,vid:v.id,sp,live:sp.open,people:sp.people,plan:null,t:sp.from})}
+ for(const p of plDay9(day)){const k=p.project_id||('pl:'+p.id),r=M.get(k);
+  if(r&&!r.plan)r.plan=p;else if(!r)M.set(k,{pid:p.project_id||'',plan:p,people:p.people||[],t:hm2ms(day,p.at_time)})}
+ let L=[...M.values()];
+ if(who&&who!=='all')L=L.filter(r=>(r.people||[]).includes(who)||(r.plan&&(r.plan.people||[]).includes(who)));
+ return L.sort((a,b)=>(a.t==null?9e15:a.t)-(b.t==null?9e15:b.t)||String(pName(a.pid)).localeCompare(String(pName(b.pid)),'el'));
+}
+function row9(r,o){
+ o=o||{};const p=r.pid?E.P[r.pid]:null,pl=r.plan;
+ const t=r.sp?vHM(r.sp.from):(pl&&pl.at_time)||'';
+ const st=r.live?'<span class="tg9 live">LIVE</span>':r.sp?`<span class="tg9 done">${esc(vHM(r.sp.from))}–${esc(vHM(r.sp.to))}</span>`:'<span class="tg9 plan">Πρόγραμμα</span>';
+ const w=r.vid?vPosts(r.vid)[0]:null;
+ const sub=[r.sp?null:pl&&pl.project_id&&pl.note,p&&p.place,w&&w.text].filter(Boolean)[0]||'';
+ const ppl=r.sp?r.sp.people:(pl&&pl.people)||[];
+ const href=r.pid?`#e-${encodeURIComponent(r.pid)}`:'';
+ return `<li class="r9${r.live?' live':''}${r.sp?'':' planned'}"><span class="r9t">${esc(t||'—')}</span><${href?`a href="${href}"`:'div'} class="r9b"><span class="r9h"><b>${esc(r.pid?pName(r.pid):plName9(pl))}</b>${st}</span>${sub?`<span class="r9s">${esc(sub)}</span>`:''}<span class="r9w">${ppl.length?avs9(ppl,5):''}<span>${esc(names9(ppl))}</span></span></${href?'a':'div'}>${pl&&!o.noEdit?`<button class="r9e" type="button" data-plan="${esc(pl.id)}" aria-label="Αλλαγή προγράμματος">${IC9.edit}</button>`:''}</li>`;
+}
+function v9PlanOpen(id,day,pid){
+ if(!sb9()){sbLogOpen('Το πρόγραμμα είναι κοινό για την ομάδα: μπες για να το βλέπεις και να το αλλάζεις.');return}
+ if(SM.dOk&&SM.plOk===false){toast(sbAdmin()?'Για το πρόγραμμα τρέξε μία φορά το 04_schedule.sql στο Supabase (μπούσουλας, v0.9).':'Το πρόγραμμα ενεργοποιείται σύντομα. Ρώτα τον διαχειριστή.');return}
+ const p=id?E.PL[id]:null;V9.pl={id:p?p.id:null};
+ $('vpH').textContent=p?'Αλλαγή προγράμματος':'Νέο πρόγραμμα';
+ $('vpD').value=p?p.day:(day||V9.day||today9());
+ const act=Object.entries(E.P).filter(([k,x])=>x.status!=='done'||(p&&p.project_id===k)).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name),'el'));
+ $('vpP').innerHTML=`<option value="">Χωρίς έργο (γραφείο, αποθήκη, άλλο)</option>`+act.map(([k,x])=>`<option value="${esc(k)}">${esc(x.name)}${x.place?' · '+esc(x.place):''}</option>`).join('');
+ $('vpP').value=p?(p.project_id||''):(pid||'');
+ $('vpTm').value=p&&p.at_time||'';
+ $('vpN').value=p?p.note||'':'';
+ vChips($('vpC'),sbMembers().map(([i])=>i),new Set(p?(p.people||[]):[]));
+ $('vpDel').hidden=!p;$('vpMsg').textContent='';
+ sbDlgOpen($('vPlan'));
+}
+function v9PlanSave(e){
+ e.preventDefault();
+ const day=$('vpD').value,pid=$('vpP').value,ppl=vPicked($('vpC')),tm=$('vpTm').value,note=$('vpN').value.trim().slice(0,500);
+ if(!day){$('vpMsg').textContent='Διάλεξε μέρα.';return}
+ if(!pid&&!note){$('vpMsg').textContent='Διάλεξε έργο ή γράψε τι θα γίνει.';return}
+ const id=V9.pl&&V9.pl.id||('pl_'+eId());
+ vPut('plans',{id,day,project_id:pid||null,people:ppl,at_time:/^\d\d:\d\d$/.test(tm)?tm:null,note});
+ dlgShut($('vPlan'));sbKick();V9.day=day;V9.wk=mon9(day);
+ toast(`Πρόγραμμα: ${dshort(day)} · ${pid?pName(pid):note}${ppl.length?` · ${names9(ppl)}`:''}`);
+ v9Home();
+}
+function v9PlanDel(){
+ const id=V9.pl&&V9.pl.id;if(!id)return;const b=$('vpDel');
+ if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Σίγουρα;';clearTimeout(b._t);b._t=setTimeout(()=>{delete b.dataset.arm;b.textContent='Διαγραφή'},3500);return}
+ delete b.dataset.arm;b.textContent='Διαγραφή';vDel('plans',id);dlgShut($('vPlan'));sbKick();toast('Βγήκε από το πρόγραμμα.');v9Home();
+}
+
+/* ---------- εικονίδια ---------- */
+const IC9={
+ edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>'
+};
+
+/* ---------- Πίνακας ---------- */
+function v9Week(){
+ const td=today9();V9.day=V9.day||td;V9.wk=V9.wk||mon9(V9.day);
+ const who=V9.who==='me'?vMe():'all',days=[...Array(7)].map((_,i)=>add9(V9.wk,i));
+ const sel=V9.day,m=d9(days.includes(sel)?sel:days[3]);
+ $('h9Mon').textContent=MON9[m.getMonth()]+(m.getFullYear()!==new Date().getFullYear()?' '+m.getFullYear():'');
+ const a=d9(days[0]),b=d9(days[6]);
+ $('h9Wk').textContent=a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()}`:`${a.getDate()} ${MON9[a.getMonth()].slice(0,3)} – ${b.getDate()} ${MON9[b.getMonth()].slice(0,3)}`;
+ $('h9Strip').innerHTML=days.map(d=>{const x=d9(d),n=sb9()?rows9(d,who).length:0;
+  return `<button type="button" class="cd9${d===sel?' on':''}${d===td?' td':''}${work9(d)?'':' we'}" data-day="${d}" aria-pressed="${d===sel}" aria-label="${esc(WDL9[x.getDay()])} ${x.getDate()}${n?`, ${n} στο ημερολόγιο`:''}"><span class="cdw">${WD9[x.getDay()]}</span><span class="cdn">${x.getDate()}</span><span class="cdd">${'<i></i>'.repeat(Math.min(3,n))}</span></button>`}).join('');
+ // υπολογιστής: όλη η εβδομάδα σε στήλες
+ $('h9Grid').innerHTML=days.map(d=>{const L=sb9()?rows9(d,who):[];
+  return `<div class="gc9${d===sel?' on':''}${d===td?' td':''}" data-day="${d}">${L.map(r=>{const p=r.pid?E.P[r.pid]:null,ppl=r.sp?r.sp.people:(r.plan&&r.plan.people)||[];
+   return `<button type="button" class="gb9${r.live?' live':r.sp?' done':' plan'}" ${r.plan&&!r.sp?`data-plan="${esc(r.plan.id)}"`:r.pid?`data-go9="${esc(r.pid)}"`:''}><span class="gbt">${esc(r.sp?vHM(r.sp.from)+(r.live?' · LIVE':''):(r.plan&&r.plan.at_time)||'Πρόγραμμα')}</span><span class="gbn">${esc(r.pid?pName(r.pid):plName9(r.plan))}</span><span class="gbw">${ppl.map(i=>esc(ini9(i))).join(' · ')}</span></button>`}).join('')||'<span class="gb9e">—</span>'}</div>`}).join('');
+}
+function v9Day(){
+ const w=$('h9Day');if(!w)return;
+ const td=today9(),d=V9.day||td,x=d9(d);
+ const head=`${d===td?'Σήμερα':d===add9(td,1)?'Αύριο':d===add9(td,-1)?'Χθες':WDL9[x.getDay()]} · ${WD9[x.getDay()]} ${x.getDate()} ${MON9[x.getMonth()].slice(0,3)}`;
+ if(!sb9()){w.innerHTML=`<div class="dh9"><h2>${esc(head)}</h2></div><p class="empty9">Μπες στην ομάδα για να βλέπεις το ημερολόγιο και το πρόγραμμα όλων.</p><div class="bar"><button class="btn cr" type="button" data-sblog9>Είσοδος στην ομάδα</button></div>`;return}
+ const L=rows9(d,V9.who==='me'?vMe():'all');
+ const need=E.dNo&&!SM.dOk?`<p class="empty9">${sbAdmin()?'Για τις επισκέψεις τρέξε μία φορά το <b>03_visits.sql</b> στο Supabase.':'Οι επισκέψεις ενεργοποιούνται σύντομα.'}</p>`:SM.dOk&&SM.plOk===false&&sbAdmin()?'<p class="empty9">Για το πρόγραμμα τρέξε μία φορά το <b>04_schedule.sql</b> στο Supabase (μπούσουλας, v0.9).</p>':'';
+ w.innerHTML=`<div class="dh9"><h2>${esc(head)}</h2><span class="dn9">${L.length?`${L.length} ${L.length===1?'έργο':'έργα'}`:''}</span><button class="lnk9" type="button" data-plnew="${esc(d)}">+ Πρόγραμμα</button></div>${need}${L.length?`<ul class="rl9">${L.map(r=>row9(r)).join('')}</ul>`:`<p class="empty9">${d<td?'Δεν γράφτηκε επίσκεψη αυτή τη μέρα.':'Τίποτα στο πρόγραμμα ακόμη.'}</p>`}`;
+}
+function v9Live(){
+ const w=$('h9Live');if(!w)return;
+ if(!sb9()){w.hidden=true;w.innerHTML='';return}
+ const by=new Map();for(const s of vOpen()){const v=E.V[s.visit_id];if(!v)continue;if(!by.has(v.id))by.set(v.id,[]);by.get(v.id).push(s)}
+ const L=[...by.entries()].map(([vid,ss])=>({vid,pid:E.V[vid].project_id,ss,from:Math.min(...ss.map(s=>Date.parse(s.arrived_at)))})).sort((a,b)=>a.from-b.from);
+ const mine=vMine();
+ w.hidden=!L.length;
+ w.innerHTML=L.slice(0,3).map(x=>{const ids=[...new Set(x.ss.map(s=>s.user_id))],me=mine&&mine.visit_id===x.vid;
+  return `<a class="lv9" href="#e-${encodeURIComponent(x.pid)}"><span class="lvd" aria-hidden="true"></span><span class="lvb"><span class="lvh">${me?'Είσαι στο':'Τώρα στο'} ${esc(pName(x.pid))}</span><span class="lvs">${avs9(ids,5)}<span>${esc(names9(ids))}</span></span></span><span class="lvt"><b>${esc(dur9(Date.now()-x.from))}</b><small>από ${esc(vHM(x.from))}</small></span></a>`}).join('');
+}
+function v9ForMe(){
+ const w=$('h9For');if(!w)return;
+ if(!sb9()){w.hidden=true;return}
+ const me=vMe(),td=today9();
+ const pl=rows9(td,me).filter(r=>!r.sp);
+ const todo=eItems(v=>v.kind==='todo'&&v.st!=='done'&&v.asg===me);
+ const due=todo.filter(v=>v.due&&v.due<=td);
+ const n=pl.length+todo.length;
+ w.hidden=false;
+ $('h9ForS').innerHTML=`<span>Για σένα</span><em>${n?[pl.length?`${pl.length} στο πρόγραμμα`:'',todo.length?`${todo.length} ${todo.length===1?'εκκρεμότητα':'εκκρεμότητες'}${due.length?` · ${due.length} για σήμερα`:''}`:''].filter(Boolean).join(' · '):'Τίποτα ανοιχτό'}</em>${IC9.down}`;
+ $('h9ForB').innerHTML=(pl.length?`<ul class="rl9">${pl.map(r=>row9(r)).join('')}</ul>`:'')+(todo.length?`<ul class="ilist">${todo.sort(todoSort).slice(0,12).map(v=>liTodo(v,true)).join('')}</ul>`:'')+(n?'':'<p class="empty9">Δεν σου έχει ανατεθεί κάτι.</p>');
+}
+function v9NextDay(){
+ const w=$('h9Nx');if(!w)return;
+ if(!sb9()){w.hidden=true;return}
+ const td=today9();let d=add9(td,1);if(!work9(d)&&!plDay9(d).length){while(!work9(d))d=add9(d,1)}
+ const L=rows9(d,V9.who==='me'?vMe():'all'),x=d9(d);
+ w.hidden=false;
+ $('h9NxS').innerHTML=`<span>${d===add9(td,1)?'Αύριο':WDL9[x.getDay()]} · ${WD9[x.getDay()]} ${x.getDate()}</span><em>${L.length?`${L.length} στο πρόγραμμα`:'Χωρίς πρόγραμμα'}</em>${IC9.down}`;
+ $('h9NxB').innerHTML=(L.length?`<ul class="rl9">${L.map(r=>row9(r)).join('')}</ul>`:'<p class="empty9">Δεν έχει μπει πρόγραμμα ακόμη.</p>')+`<div class="bar"><button class="btn" type="button" data-plnew="${esc(d)}">+ Πρόγραμμα για ${esc(WDL9[x.getDay()])}</button></div>`;
+}
+function v9DayDone(){
+ if(!sb9())return false;
+ const me=vMe(),td=today9();
+ const segs=Object.values(E.S).filter(s=>s.user_id===me&&E.V[s.visit_id]&&isoDay(new Date(s.arrived_at))===td);
+ if(!segs.length||vMine())return false;
+ const now=Date.now(),left=rows9(td,me).filter(r=>!r.sp&&(r.t==null||r.t>now-30*6e4));
+ return !left.length||new Date().getHours()>=16;
+}
+function v9Mine(){
+ const td=today9(),j=sb9()?E.J[`j_${vMe()}_${td.replace(/-/g,'')}`]:null;
+ const sug=sb9()?vMineSug(td).length:0,done=v9DayDone()&&!j;
+ const top=$('h9MineTop'),btn=$('h9MineBtn');
+ const sub=!sb9()?'Μπες στην ομάδα για να κρατάς τι έκανες κάθε μέρα':j?`Αποθηκεύτηκε ${vHM(j.updated_at||Date.now())} · το βλέπεις μόνο εσύ`:sug?`Τι έκανα σήμερα · ${sug} ${sug===1?'πρόταση':'προτάσεις'} από τις επισκέψεις`:'Τι έκανα σήμερα · το βλέπεις μόνο εσύ';
+ if(top){top.hidden=!done;top.innerHTML=done?`<button type="button" class="mt9" data-mine9><span class="mt9i">${IC9.pen}</span><span class="mt9b"><b>Τελείωσε η μέρα. Τι έκανες σήμερα;</b><small>${esc(sug?`${sug} ${sug===1?'πρόταση':'προτάσεις'} από τις επισκέψεις σου, τσέκαρε και γράψε ό,τι άλλο θες`:'Γράψε τι έκανες, το βλέπεις μόνο εσύ')}</small></span><span class="mt9g">Γράψε</span></button>`:''}
+ if(btn){btn.hidden=done;btn.innerHTML=`<span class="mb9i">${IC9.pen}</span><span class="mb9b"><b>Η μέρα μου</b><small>${esc(sub)}</small></span>${IC9.chev}`}
+}
+function v9MineOpen(){
+ if(!sb9()){sbLogOpen('«Η μέρα μου» κρατιέται στον λογαριασμό σου: μπες για να γράφεις τι έκανες.');return}
+ if(E.dNo&&!SM.dOk){toast('Η μέρα μου ενεργοποιείται μαζί με τις επισκέψεις (03_visits.sql).');return}
+ $('vmD').value=today9();E.vmDay='';vRenderMine();sbDlgOpen($('vMineDlg'));
+}
+function v9Mig(){const h=$('h9Mig'),m=$('sbMig');if(h&&m&&m.parentNode!==h)h.appendChild(m)}
+function v9Home(){
+ if(!$('h9'))return;
+ v9Mig();v9Live();v9Week();v9Day();v9ForMe();v9NextDay();v9Mine();
+ document.querySelectorAll('#h9Seg [data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===V9.who)));
+ $('h9Seg').hidden=!sb9();
+}
+
+/* ---------- Έργα: σε εξέλιξη / ολοκληρωμένα, αναζήτηση, ποιος είναι εκεί τώρα ---------- */
+function v9ErgaPost(){
+ const L=$('pList'),D=$('pDoneW');if(!L||!D)return;
+ const nAct=L.querySelectorAll('.pcw').length,nDone=$('pDone').querySelectorAll('.pcw').length;
+ const seg=$('e9Seg');if(seg)seg.innerHTML=`<button type="button" data-pf="act" aria-pressed="${V9.pf==='act'}">Σε εξέλιξη${nAct?` · ${nAct}`:''}</button><button type="button" data-pf="done" aria-pressed="${V9.pf==='done'}">Ολοκληρωμένα${nDone?` · ${nDone}`:''}</button>`;
+ const done=V9.pf==='done';L.hidden=done;if(done){D.hidden=false;D.open=true}else D.hidden=true;D.classList.add('e9d');
+ // ποιος είναι εκεί τώρα: περίγραμμα, ώρα και άτομα, και πρώτα στη λίστα
+ const by=new Map();if(sb9())for(const s of vOpen()){const v=E.V[s.visit_id];if(!v)continue;const k=v.project_id;if(!by.has(k))by.set(k,[]);by.get(k).push(s)}
+ const pl=sb9()?plDay9(today9()):[];
+ for(const w of L.querySelectorAll('.pcw')){const a=w.querySelector('a.pc');if(!a)continue;let id='';try{id=decodeURIComponent((a.getAttribute('href')||'').slice(3))}catch(e){}
+  const ss=by.get(id),old=a.querySelector('.lv9c');if(old)old.remove();a.classList.toggle('live9',!!ss);
+  if(ss)for(const ch of a.querySelectorAll('.cnt .chip'))if(ch.textContent.trim()==='Τώρα εκεί')ch.remove();
+  if(ss){const from=Math.min(...ss.map(s=>Date.parse(s.arrived_at))),ids=[...new Set(ss.map(s=>s.user_id))];
+   a.insertAdjacentHTML('afterbegin',`<span class="lv9c"><span class="tg9 live">LIVE · ${esc(dur9(Date.now()-from))}</span><span class="lvcw">από ${esc(vHM(from))}</span>${avs9(ids,5)}</span>`);L.prepend(w)}
+  else{const q=pl.find(x=>x.project_id===id);if(q)a.insertAdjacentHTML('afterbegin',`<span class="lv9c"><span class="tg9 plan">Σήμερα${q.at_time?' '+esc(q.at_time):''}</span>${(q.people||[]).length?avs9(q.people,5):''}</span>`)}}
+ v9ErgaFilter();
+}
+function v9ErgaFilter(){
+ const q=(V9.q||'').trim().toLowerCase();
+ for(const w of document.querySelectorAll('#pList .pcw,#pDone .pcw,#pList>a.pc')){w.hidden=!!q&&!w.textContent.toLowerCase().includes(q)}
+}
+
+/* ---------- ειδοποιήσεις ομάδας (καμπανάκι) ---------- */
+function n9Events(){
+ if(!sb9())return [];
+ const me=vMe(),since=Date.now()-7*864e5,L=[],G=new Map();
+ for(const s of Object.values(E.S)){const v=E.V[s.visit_id];if(!v)continue;
+  const a=Date.parse(s.arrived_at);
+  if(a>=since&&s.arrived_by&&s.arrived_by!==me){const k=`in|${s.visit_id}|${s.arrived_by}|${Math.round(a/12e4)}`;if(!G.has(k))G.set(k,{k:'in',vid:s.visit_id,pid:v.project_id,by:s.arrived_by,at:a,ids:[]});G.get(k).ids.push(s.user_id)}
+  const l=Date.parse(s.left_at);
+  if(s.left_at&&l>=since&&s.left_by&&s.left_by!==me){const k=`out|${s.visit_id}|${s.left_by}|${Math.round(l/12e4)}`;if(!G.has(k))G.set(k,{k:'out',vid:s.visit_id,pid:v.project_id,by:s.left_by,at:l,ids:[]});G.get(k).ids.push(s.user_id)}}
+ for(const g of G.values()){const n=g.ids.length;
+  if(g.k==='in')L.push({id:`n-${g.k}-${g.vid}-${g.at}`,at:g.at,by:g.by,t:`Check-in · ${pName(g.pid)}`,s:`${sbShort(g.by)||'μέλος'} · ${n} ${n===1?'άτομο':'άτομα'}: ${names9(g.ids)}`,href:`#e-${encodeURIComponent(g.pid)}`});
+  else{const w=vPosts(g.vid).filter(x=>x.created_by===g.by).slice(-1)[0];L.push({id:`n-${g.k}-${g.vid}-${g.at}`,at:g.at,by:g.by,t:`Check-out · ${pName(g.pid)}`,s:`${sbShort(g.by)||'μέλος'}${w?` · «${w.text.slice(0,90)}»`:` · ${names9(g.ids)}`}`,href:`#e-${encodeURIComponent(g.pid)}`})}}
+ for(const v of Object.values(E.I)){if(v.kind!=='order'||!v._by||v._by===me)continue;const a=Date.parse(v.created);if(!(a>=since))continue;
+  L.push({id:`n-o-${v.created}-${v.text}`,at:a,by:v._by,t:'Νέα παραγγελία',s:`${sbShort(v._by)||'μέλος'} · ${v.text}${v.qty?` · ${v.qty} ${v.unit||''}`:''}${v.erg?` · ${pName(v.erg)}`:''}`,href:'#erga'})}
+ for(const p of pl9()){const by=p.updated_by||p.created_by;if(!by||by===me)continue;const a=Date.parse(p.updated_at||p.created_at);if(!(a>=since))continue;
+  const nw=!p.updated_at||p.updated_at===p.created_at||Math.abs(Date.parse(p.updated_at)-Date.parse(p.created_at))<3e3;
+  L.push({id:`n-p-${p.id}-${p.updated_at}`,at:a,by,t:nw?'Νέο πρόγραμμα':'Αλλαγή προγράμματος',s:`${sbShort(by)||'μέλος'} · ${dshort(p.day)}${p.at_time?' '+p.at_time:''} · ${plName9(p)}${(p.people||[]).length?` · ${names9(p.people)}`:''}`,href:'#home',day:p.day})}
+ // πρωινή ενημέρωση: μόνο τις καθημερινές, 08:00
+ const td=today9(),t8=hm2ms(td,'08:00');
+ if(work9(td)&&Date.now()>=t8){const mine=rows9(td,me),all=rows9(td,'all');
+  if(all.length)L.push({id:`n-am-${td}`,at:t8,by:'',am:true,t:'Το σημερινό πρόγραμμα',s:mine.length?`Εσύ: ${mine.map(r=>r.pid?pName(r.pid):plName9(r.plan)).join(', ')}${all.length>mine.length?` · όλη η ομάδα: ${all.length} έργα`:''}`:`Η ομάδα: ${all.map(r=>r.pid?pName(r.pid):plName9(r.plan)).join(', ')}`,href:'#home',day:td})}
+ return L.sort((a,b)=>b.at-a.at).slice(0,60);
+}
+function n9Render(){
+ const ev=n9Events(),seen=+store.get(NSK,0)||0,fresh=ev.filter(x=>x.at>seen);
+ const b=$('nBadge');if(b){b.hidden=!fresh.length;b.textContent=fresh.length>9?'9+':String(fresh.length)}
+ if(!$('n9List'))return;
+ const base=V9.nOpen&&V9.nSeen0!=null?V9.nSeen0:seen;
+ const show=V9.nf==='new'?ev.filter(x=>x.at>base):ev;
+ $('n9Seg').innerHTML=`<button type="button" data-nf="" aria-pressed="${!V9.nf}">Όλες</button><button type="button" data-nf="new" aria-pressed="${V9.nf==='new'}">Καινούργιες${(V9.nOpen?V9.nFresh:fresh.length)?` · ${V9.nOpen?V9.nFresh:fresh.length}`:''}</button>`;
+ const td=today9(),yd=add9(td,-1);let last='';
+ $('n9List').innerHTML=show.length?show.map(x=>{const d=isoDay(new Date(x.at)),h=d===td?'Σήμερα':d===yd?'Χθες':dshort(d);
+  const hd=h!==last?`<li class="nh9">${esc(h)}</li>`:'';last=h;
+  return `${hd}<li><a class="n9${x.at>base?' new':''}" href="${esc(x.href||'#home')}"${x.day?` data-nday="${esc(x.day)}"`:''}><span class="n9a${x.am?' am':''}" style="--c:${x.am?'#ffd27a':avc9(x.by)}">${x.am?'08':esc(ini9(x.by))}</span><span class="n9b"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><time>${esc(vHM(x.at))}</time></a></li>`}).join(''):`<li class="empty9">${!sb9()?'Μπες στην ομάδα για να βλέπεις check-in, check-out, παραγγελίες και αλλαγές στο πρόγραμμα.':V9.nf==='new'?'Τίποτα καινούργιο.':'Δεν υπάρχουν ειδοποιήσεις τις τελευταίες 7 μέρες.'}</li>`;
+}
+function n9Place(){
+ const p=$('nPanel'),t=document.querySelector('.top').getBoundingClientRect(),tb=document.querySelector('.tabbar');
+ const low=tb&&getComputedStyle(tb).position==='fixed'?tb.getBoundingClientRect().top-10:innerHeight-12;
+ const top=Math.max(8,t.bottom+8),w=innerWidth>=900?Math.min(480,t.width):t.width,left=innerWidth>=900?t.right-w:t.left;
+ Object.assign(p.style,{top:top+'px',left:left+'px',width:w+'px',maxHeight:Math.max(220,low-top-36)+'px'});
+}
+function nOpen(v){
+ v=!!v;const p=$('nPanel');if(!p)return;if(v===V9.nOpen&&v===!p.hidden)return;
+ if(v&&A.open)aOpen(false);
+ V9.nOpen=v;$('nBell').setAttribute('aria-expanded',v);
+ const sh=aShade();if(p.parentNode!==document.body)document.body.appendChild(p);
+ clearTimeout(nOpen.t);
+ if(v){const seen=+store.get(NSK,0)||0;V9.nSeen0=seen;V9.nFresh=n9Events().filter(x=>x.at>seen).length;store.set(NSK,Date.now());n9Render();
+  n9Place();p.classList.remove('aout');p.style.transform='';p.hidden=false;sh.hidden=false;document.documentElement.classList.add('aopen');requestAnimationFrame(()=>sh.classList.add('on'))}
+ else{if(p.hidden)return;p.classList.add('aout');sh.classList.remove('on');document.documentElement.classList.remove('aopen');V9.nSeen0=null;
+  nOpen.t=setTimeout(()=>{p.hidden=true;sh.hidden=true;p.classList.remove('aout');p.style.transform='';n9Render()},mRM()?0:260)}
+}
+
+/* ---------- προφίλ και ρυθμίσεις ---------- */
+function v9Avi(){
+ const a=$('hAviT');if(!a)return;
+ const me=sb9()&&SM.me;a.textContent=me?(((me.first||'').trim()[0]||'')+((me.last||'').trim()[0]||'')).toUpperCase()||'•':'';
+ $('hAvi').classList.toggle('anon',!me);
+ const st=$('eSync'),c=st?getComputedStyle(st).getPropertyValue('--c').trim():'';
+ const bad=!!c&&!/mint|mute/.test(st.style.getPropertyValue('--c'))&&E.mode!=='local'&&E.mode!=='wait';
+ const note=$('sbNote')&&!$('sbNote').hidden,mig=$('sbMig')&&!$('sbMig').hidden;
+ const dot=$('hAviDot');dot.hidden=!(bad||note);dot.classList.toggle('warn',/rose/.test(st&&st.style.getPropertyValue('--c')||''));
+ $('hAvi').setAttribute('aria-label',`Προφίλ και ρυθμίσεις${me?` · ${sbFullName(me)}`:''}${bad?` · ${st.textContent.trim()}`:''}${mig?' · εκκρεμεί μεταφορά':''}`);
+}
+/* η λίστα της ομάδας (διαχειριστής) πάει στη γραμμή «Η ομάδα μου»· οι ρυθμίσεις μένουν στις «Ρυθμίσεις» */
+function v9Split(){
+ const w=$('sbBody'),T=$('pfTeamBody');if(!w||!T)return;
+ for(const n of [...T.children])if(n.id!=='pfTeam')n.remove();
+ if(!sb9())return;
+ const h=w.querySelector('h3.sbh');if(!h)return;
+ const mv=[];for(let n=h;n;n=n.nextElementSibling){if(n.matches('details.sbhelp'))break;if(n.matches('p.prog')&&/ζωντανό/.test(n.textContent))continue;mv.push(n)}
+ for(const n of mv)if(!n.matches('h3.sbh'))T.appendChild(n);else n.remove();
+}
+function v9Profile(){
+ const c=$('pfCard');if(!c)return;
+ const me=sb9()&&SM.me;
+ c.innerHTML=me?`<span class="pfa" style="--c:#f4efe2">${esc(ini9(SBS.uid))}</span><span class="pfb"><b>${esc(sbFullName(me))}</b><small>${esc(me.email||SBS.email||'')}</small>${me.role==='admin'?'<span class="tg9 adm">Διαχειριστής</span>':'<span class="tg9 mem">Μέλος ομάδας</span>'}</span>`
+  :`<span class="pfa anon">BT</span><span class="pfb"><b>${E.mode==='gh'?'Συγχρονισμός μέσω GitHub':'Μόνο σε αυτή τη συσκευή'}</b><small>Μπες στην ομάδα με το email και τον κωδικό που σου έδωσε ο διαχειριστής.</small><span class="bar" style="margin-top:8px"><button class="btn cr" type="button" data-sblog9>Είσοδος στην ομάδα</button></span></span>`;
+ const t=$('pfTeam');
+ if(t){const show=me&&!sbAdmin();t.hidden=!show;
+  if(show)t.innerHTML=`<ul class="pft9">${sbMembers().map(([id,x])=>`<li><span class="av9" style="--c:${avc9(id)}">${esc(ini9(id))}</span><span><b>${esc(sbFullName(x))}</b><small>${x.role==='admin'?'Διαχειριστής':'Μέλος'}${id===SBS.uid?' · εσύ':''}</small></span></li>`).join('')}</ul>`}
+ const n=me?sbMembers().length:0,d=$('pfTeamD');
+ if(d){d.hidden=!me;$('pfTeamN').textContent=n?`${n} ${n===1?'μέλος':'μέλη'}${sbAdmin()?' · νέο μέλος, κωδικοί':''}`:''}
+ if($('pfSt'))$('pfSt').hidden=!!me;
+ v9Split();
+}
+
+/* ---------- όλα μαζί ---------- */
+function v9All(){
+ v9Avi();n9Render();
+ if(!$('v-home').hidden)v9Home();
+ if(!$('v-profil').hidden)v9Profile();
+ if(!$('v-erga').hidden&&!E.sel)v9ErgaPost();
+}
+function v9Boot(){
+ try{const s=store.get(V9K,{});if(s&&s.who==='me')V9.who='me'}catch(e){}
+ // ειδοποιήσεις
+ $('nBell').addEventListener('click',()=>nOpen(!V9.nOpen));
+ aShade().addEventListener('click',()=>nOpen(false));
+ $('nGrab').addEventListener('click',()=>nOpen(false));
+ $('n9Seg').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(!b)return;V9.nf=b.dataset.nf;n9Render()});
+ $('n9List').addEventListener('click',e=>{const a=e.target.closest('a.n9');if(!a)return;if(a.dataset.nday){V9.day=a.dataset.nday;V9.wk=mon9(V9.day)}nOpen(false)});
+ $('aBell').addEventListener('click',()=>{if(V9.nOpen)nOpen(false)},true);
+ {const p=$('nPanel'),L=$('n9Scr');let y0=0,dy=0,t0=0,on=false,ok=false;
+  p.addEventListener('touchstart',e=>{if(!V9.nOpen||e.touches.length>1){ok=false;return}const inL=L.contains(e.target);ok=!inL||L.scrollTop+L.clientHeight>=L.scrollHeight-2;y0=e.touches[0].clientY;dy=0;t0=Date.now();on=false},{passive:true});
+  p.addEventListener('touchmove',e=>{if(!ok)return;const d=e.touches[0].clientY-y0;if(!on){if(d<-8){on=true;p.classList.add('adrag')}else{if(d>8)ok=false;return}}dy=Math.min(0,d);p.style.transform=`translateY(${dy}px)`;e.preventDefault()},{passive:false});
+  const end=()=>{if(!on)return;on=false;p.classList.remove('adrag');const v=dy/Math.max(1,Date.now()-t0);if(dy<-70||v<-.5)nOpen(false);else p.style.transform=''};
+  p.addEventListener('touchend',end);p.addEventListener('touchcancel',()=>{dy=0;end()})}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V9.nOpen&&!document.querySelector('dialog[open]'))nOpen(false)});
+ addEventListener('resize',()=>{if(V9.nOpen)n9Place()});
+ document.querySelector('.tabbar').addEventListener('click',()=>{if(V9.nOpen)nOpen(false)});
+ addEventListener('hashchange',()=>{if(V9.nOpen)nOpen(false)});
+ // Πίνακας
+ $('h9Strip').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;V9.day=b.dataset.day;v9Week();v9Day()});
+ $('h9Grid').addEventListener('click',e=>{const p=e.target.closest('[data-plan]');if(p){v9PlanOpen(p.dataset.plan);return}const g=e.target.closest('[data-go9]');if(g){location.hash='#e-'+encodeURIComponent(g.dataset.go9);return}const c=e.target.closest('[data-day]');if(c){V9.day=c.dataset.day;v9Week();v9Day()}});
+ $('h9Prev').addEventListener('click',()=>{V9.wk=add9(V9.wk||mon9(today9()),-7);V9.day=add9(V9.day||today9(),-7);v9Week();v9Day()});
+ $('h9Next').addEventListener('click',()=>{V9.wk=add9(V9.wk||mon9(today9()),7);V9.day=add9(V9.day||today9(),7);v9Week();v9Day()});
+ $('h9Mon').addEventListener('click',()=>{V9.day=today9();V9.wk=mon9(V9.day);v9Week();v9Day()});
+ $('h9Plan').addEventListener('click',()=>v9PlanOpen(null,V9.day));
+ $('h9Seg').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;V9.who=b.dataset.who;v9Save();v9Home()});
+ $('h9MineBtn').addEventListener('click',v9MineOpen);
+ document.addEventListener('click',e=>{const t=e.target;let b;
+  if((b=t.closest('[data-plan]'))&&!t.closest('#h9Grid')){e.preventDefault();v9PlanOpen(b.dataset.plan);return}
+  if((b=t.closest('[data-plnew]'))){v9PlanOpen(null,b.dataset.plnew);return}
+  if((b=t.closest('[data-mine9]'))){v9MineOpen();return}
+  if((b=t.closest('[data-sblog9]'))){sbLogOpen();return}
+ });
+ $('vPlanF').addEventListener('submit',v9PlanSave);
+ $('vpX').addEventListener('click',()=>dlgShut($('vPlan')));
+ $('vpDel').addEventListener('click',v9PlanDel);
+ $('vpC').addEventListener('click',e=>{const b=e.target.closest('.vchip');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))});
+ $('vmX9').addEventListener('click',()=>dlgShut($('vMineDlg')));
+ $('pfTeamBody').addEventListener('click',sbTeamAct);$('pfTeamBody').addEventListener('submit',sbAddSubmit);
+ // Έργα
+ $('e9Seg').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;V9.pf=b.dataset.pf;v9ErgaPost()});
+ $('e9Q').addEventListener('input',e=>{V9.q=e.target.value;v9ErgaFilter()});
+ // κατάσταση συγχρονισμού και ειδοποιήσεις διαχειριστή → τελεία στο προφίλ
+ const mo=new MutationObserver(()=>v9Avi());
+ for(const id of ['eSync','sbNote','sbMig'])if($(id))mo.observe($(id),{attributes:true,childList:true,characterData:true,subtree:true});
+ setInterval(()=>{if(document.hidden)return;if(!$('v-home').hidden){v9Live();v9Mine()}n9Render();if(!$('v-erga').hidden&&!E.sel)v9ErgaPost()},30000);
+ v9All();
+}
+
+eSetKind('todo');eInit();sbBoot();vBoot();v9Boot();
 if(window.fetch)fetch('equipment.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&(Array.isArray(d.studies)||Array.isArray(d.library))){EQ.data=d;renderStudies();renderLib()}}).catch(()=>{});
 route();mInit();
 }
