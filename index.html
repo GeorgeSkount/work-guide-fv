@@ -544,7 +544,7 @@ textarea.cp{width:100%;min-height:140px;margin-top:8px;border-radius:16px;border
   
   <details class="pdone" id="sbTrash" hidden><summary><span>Κάδος (<span id="sbTrashN">0</span>)</span></summary><span class="sbth" id="sbTrashH"></span><ul class="ilist" id="sbTrashL"></ul></details>
   </div></details>
-  <p class="pfver">BT Energy · v0.10</p>
+  <p class="pfver">BT Energy · v0.10.1</p>
  </div>
 </section>
 
@@ -997,7 +997,15 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
   <div class="lgrab" aria-hidden="true"></div>
   <div class="lhead"><div><p class="eyebrow">Πρόγραμμα ομάδας</p><h2 id="vpH">Νέο πρόγραμμα</h2></div><button class="ibtn" type="button" id="vpX">Κλείσιμο</button></div>
   <div class="vp2"><label class="fld"><span>Ημέρα</span><input type="date" id="vpD" required></label><label class="fld"><span>Ώρα (αν υπάρχει)</span><input type="time" id="vpTm"></label></div>
-  <label class="fld wide"><span>Έργο</span><select id="vpP"></select></label>
+  <div class="vpp wide"><span class="vpplab" id="vpPl">Έργο</span><input type="hidden" id="vpP">
+   <div class="vpsel" id="vpPs" hidden><span class="vpsn" id="vpPn"></span><button class="lnk" type="button" id="vpPc">Αλλαγή</button></div>
+   <div id="vpPk"><input class="vin" id="vpQ" type="search" placeholder="Αναζήτηση έργου" aria-label="Αναζήτηση έργου" autocomplete="off" enterkeyhint="search"><div class="vppl" id="vpL" role="group" aria-labelledby="vpPl"></div></div>
+   <div class="vpnew" id="vpNew" hidden><p class="vh">Νέο έργο</p>
+    <input class="vin" id="vpNn" maxlength="120" placeholder="Όνομα (π.χ. Παπαδόπουλος 10 kW)" aria-label="Όνομα νέου έργου" autocomplete="off" enterkeyhint="done">
+    <input class="vin" id="vpNp" maxlength="120" placeholder="Περιοχή (προαιρετικά)" aria-label="Περιοχή" autocomplete="off" enterkeyhint="done">
+    <div class="bar"><button class="btn cr" type="button" id="vpNb">Προσθήκη έργου</button><button class="lnk" type="button" id="vpNx">Άκυρο</button></div>
+    <p class="msg" id="vpNm" aria-live="polite"></p></div>
+  </div>
   <p class="vh">Ποιοι πάνε</p>
   <div class="vchips" id="vpC"></div>
   <label class="fld wide"><span>Τι θα γίνει</span><input id="vpN" maxlength="500" placeholder="π.χ. Παράδοση πάνελ, έλεγχος inverter"></label>
@@ -1074,7 +1082,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
   <p class="msg" id="vfMsg" aria-live="polite"></p>
  </form>
 </dialog>
-<footer class="wrap foot"><p>BT Energy · έκδοση v0.10 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
+<footer class="wrap foot"><p>BT Energy · έκδοση v0.10.1 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
 
 <style id="v3">
 /* ===== v0.3 · καθαρή εμφάνιση πάνω στη φωτογραφία, κίνηση τύπου iPhone ===== */
@@ -1697,6 +1705,20 @@ html:not(.sbon) .sbonly,html:not(.sbmany) .sbteamonly{display:none!important}
 .ibtn.sbx{color:var(--rose);border-color:color-mix(in srgb,var(--rose) 45%,transparent)}
 </style>
 <style id="v9">
+/* v0.10.1 · έργο στο πρόγραμμα */
+.vpp{display:grid;gap:8px;min-width:0}
+.vpplab{font-size:13px;color:var(--mute);padding-left:4px}
+#vpPk{display:grid;gap:0;min-width:0}
+#vpQ,#vpNn,#vpNp{width:100%;box-sizing:border-box}
+.vppl{max-height:min(300px,38vh);overflow:auto;margin-top:8px;padding-right:2px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.vppl .vpl{margin:0}
+.vpick.on{border-color:rgba(255,181,71,.65);background:rgba(255,181,71,.12)}
+.vpadd{margin-top:8px;border-style:dashed}.vpadd b{color:var(--amb)}
+.vpsel{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;border:1px solid rgba(255,181,71,.5);background:rgba(255,181,71,.08)}
+.vpsn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.vpsn b{font-weight:600;font-size:16px}.vpsn span{font-size:13px;color:var(--mute)}
+.vpnew{display:grid;gap:8px;padding:12px;border-radius:18px;border:1px solid var(--edge);background:rgba(255,255,255,.04)}
+.vpnew .vh{margin:0}.vpnew .bar{margin-top:2px}.vpnew .msg:empty{display:none}
+
 /* ===== v0.10 · ειδοποιήσεις ===== */
 #pfPushBody{padding:0 18px 16px}
 .pp9st{margin:2px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
@@ -5316,6 +5338,9 @@ function sbRefresh(){
  if(sbRef)return sbRef;
  sbRef=(async()=>{
   if(!SBS||!SBS.rt)throw {sb:'auth'};
+  // στο παρασκήνιο το κινητό μπορεί να παγώσει το app ενώ περιμένει την απάντηση: ο server θα έχει ήδη
+  // αλλάξει το κλειδί ανανέωσης και η συσκευή θα κρατά το παλιό. Γι' αυτό ανανεώνει μόνο όταν φαίνεται.
+  if(document.hidden)throw {sb:'net',hidden:true};
   const used=SBS.rt,fresh=()=>{const c=store.get(SBK,null);return c&&c.rt&&c.rt!==used&&c.uid===SBS.uid&&c.exp>Date.now()+30000?c:null};
   let c=fresh();if(c){SBS=c;return}   // άλλη καρτέλα το ανανέωσε ήδη
   const r=await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:sbH(null,{'Content-Type':'application/json'}),body:JSON.stringify({refresh_token:used})});
@@ -5422,6 +5447,7 @@ function sbFail(e){
  const k=e&&e.sb;
  if(k==='auth'){E.sbErr='auth';sbLogOpen('Η σύνδεση έληξε. Βάλε ξανά τον κωδικό σου· οι αλλαγές σου έχουν κρατηθεί σε αυτή τη συσκευή.')}
  else if(k==='denied'){E.sbErr='denied';E.sbFull=true}
+ else if(e&&e.hidden){E.stale=true}   // ξανά μόλις ανοίξει (visibilitychange)
  else{E.stale=true;clearTimeout(E.retry);E.retry=setTimeout(()=>sbSync(),15000+Math.random()*5000)}
 }
 async function sbTeam(){
@@ -5836,7 +5862,7 @@ function sbNotes(){
 function sbCsv(rows){return '\ufeff'+rows.map(r=>r.map(x=>{const s=String(x==null?'':x);return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n')}
 async function sbExport(){
  const day=todayIso(),who=SM.me?sbFullName(SM.me):'',nm=id=>id?sbFullName(SM.team[id])||'':'',d=s=>s?new Date(s).toLocaleString('el-GR'):'';
- const data={app:'BT Energy',version:'v0.10',exported:new Date().toISOString(),by:who,mode:E.mode,projects:E.P,items:E.I,trash:E.T,pending:E.out,rejected:store.get(SBFK,[]),team:Object.entries(SM.team||{}).map(([id,t])=>({id,name:sbFullName(t),email:t.email,role:t.role,active:t.active}))};
+ const data={app:'BT Energy',version:'v0.10.1',exported:new Date().toISOString(),by:who,mode:E.mode,projects:E.P,items:E.I,trash:E.T,pending:E.out,rejected:store.get(SBFK,[]),team:Object.entries(SM.team||{}).map(([id,t])=>({id,name:sbFullName(t),email:t.email,role:t.role,active:t.active}))};
  const ST={open:'Ανοιχτή',done:'Έγινε',need:'Για παραγγελία',ord:'Παραγγέλθηκε',here:'Ήρθε'};
  const pr=[['Έργο','Τοποθεσία','Περιγραφή','Κατάσταση','Επόμενη επίσκεψη','Πλάτος','Μήκος','Δημιουργία','Από']];
  for(const [,p] of Object.entries(E.P).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name),'el')))pr.push([p.name,p.place,p.desc,p.status==='done'?'Ολοκληρωμένο':'Σε εξέλιξη',p.next,p.lat??'',p.lng??'',d(p.created),nm(p._by)]);
@@ -6444,9 +6470,9 @@ function v9PlanOpen(id,day,pid){
  const p=id?E.PL[id]:null;V9.pl={id:p?p.id:null};
  $('vpH').textContent=p?'Αλλαγή προγράμματος':'Νέο πρόγραμμα';
  $('vpD').value=p?p.day:(day||V9.day||today9());
- const act=Object.entries(E.P).filter(([k,x])=>x.status!=='done'||(p&&p.project_id===k)).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name),'el'));
- $('vpP').innerHTML=`<option value="">Χωρίς έργο (γραφείο, αποθήκη, άλλο)</option>`+act.map(([k,x])=>`<option value="${esc(k)}">${esc(x.name)}${x.place?' · '+esc(x.place):''}</option>`).join('');
- $('vpP').value=p?(p.project_id||''):(pid||'');
+ V9.plKeep=p?p.project_id:null;
+ $('vpP').value=p?(p.project_id||''):(pid&&E.P[pid]?pid:'');
+ vpInit(!!p||!!$('vpP').value);
  $('vpTm').value=p&&p.at_time||'';
  $('vpN').value=p?p.note||'':'';
  vChips($('vpC'),sbMembers().map(([i])=>i),new Set(p?(p.people||[]):[]));
@@ -6931,13 +6957,67 @@ function p10Boot(){
  if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
   const d=e.data||{};
   if(d.type==='nav'&&d.url){try{const u=new URL(d.url,location.href);if(u.hash&&u.hash!==location.hash)location.hash=u.hash}catch(x){}}
-  if((d.type==='push'||d.type==='nav')&&E.mode==='sb'&&SBS)sbSyncNow().catch(()=>{});
+  // όχι στο παρασκήνιο: εκεί το κινητό μπορεί να «παγώσει» το app στη μέση της ανανέωσης της σύνδεσης
+  // και να χαθεί το νέο κλειδί (→ «Η σύνδεση έληξε»). Συγχρονίζει μόλις ανοίξει (visibilitychange).
+  if((d.type==='push'||d.type==='nav')&&E.mode==='sb'&&SBS&&!document.hidden)sbSyncNow().catch(()=>{});
  });
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)p10Check()});
  setTimeout(p10Check,2500);
 }
 
-eSetKind('todo');eInit();sbBoot();vBoot();v9Boot();p10Boot();
+
+/* ===== v0.10.1 · Πρόγραμμα: αναζήτηση έργου και νέο έργο μέσα στο ίδιο φύλλο ===== */
+const vpRow=(id,name,sub,on)=>`<li><button type="button" class="vpick${on?' on':''}" data-vpp="${esc(id)}" aria-pressed="${!!on}"><b>${esc(name)}</b>${sub?`<span>${esc(sub)}</span>`:''}</button></li>`;
+function vpList(){
+ const raw=$('vpQ').value.trim(),q=raw.toLowerCase(),cur=$('vpP').value;
+ const all=Object.entries(E.P).filter(([k,x])=>x.status!=='done'||k===cur||k===V9.plKeep);
+ const hit=([,x])=>!q||`${x.name} ${x.place||''} ${x.label||''}`.toLowerCase().includes(q);
+ const last=id=>{try{const l=vLast(id);return l?l.sp.from:0}catch(e){return 0}};
+ const L=all.filter(hit).sort((a,b)=>q?(+!String(b[1].name).toLowerCase().startsWith(q))-(+!String(a[1].name).toLowerCase().startsWith(q))||String(a[1].name).localeCompare(String(b[1].name),'el')
+  :(last(b[0])-last(a[0]))||String(a[1].name).localeCompare(String(b[1].name),'el'));
+ const none=!q||'χωρίς έργο γραφείο αποθήκη άλλο'.includes(q);
+ $('vpL').innerHTML=`<ul class="vpl">${none?vpRow('','Χωρίς έργο','γραφείο, αποθήκη, άλλο',V9.plSet&&!cur):''}${L.map(([k,x])=>vpRow(k,x.name,[x.place,x.status==='done'?'ολοκληρωμένο':''].filter(Boolean).join(' · '),k===cur)).join('')}</ul>`
+  +(q&&!L.length?'<p class="empty">Δεν βρέθηκε έργο με αυτό το όνομα.</p>':'')
+  +`<button type="button" class="vpick vpadd" data-vpnew><b>+ Νέο έργο${raw?` «${esc(raw.slice(0,60))}»`:''}</b><span>Φτιάχνεται εδώ, χωρίς να φύγεις από το πρόγραμμα</span></button>`;
+}
+function vpShow(sel){
+ const id=$('vpP').value,p=id?E.P[id]:null;
+ $('vpPs').hidden=!sel;$('vpPk').hidden=sel;$('vpNew').hidden=true;
+ if(sel)$('vpPn').innerHTML=p?`<b>${esc(p.name)}</b>${p.place?`<span>${esc(p.place)}</span>`:''}`:'<b>Χωρίς έργο</b><span>γραφείο, αποθήκη, άλλο</span>';
+ else{vpList();setTimeout(()=>{if(!matchMedia('(pointer:coarse)').matches)try{$('vpQ').focus()}catch(e){}},280)}
+}
+function vpPick(id){$('vpP').value=id;V9.plSet=true;vpShow(true)}
+function vpInit(sel){$('vpQ').value='';V9.plSet=sel;vpShow(sel)}
+function vpNewOpen(){
+ $('vpNew').hidden=false;$('vpPk').hidden=true;$('vpPs').hidden=true;$('vpNm').textContent='';
+ $('vpNn').value=$('vpQ').value.trim().slice(0,120);$('vpNp').value='';
+ setTimeout(()=>{try{$('vpNn').focus()}catch(e){}},60);
+}
+function vpNewAdd(){
+ const name=$('vpNn').value.trim().slice(0,120),place=$('vpNp').value.trim().slice(0,120);
+ if(!name){$('vpNm').textContent='Γράψε όνομα έργου.';$('vpNn').focus();return}
+ const same=Object.entries(E.P).find(([,x])=>String(x.name).trim().toLowerCase()===name.toLowerCase()&&(!place||!x.place||String(x.place).toLowerCase()===place.toLowerCase()));
+ if(same){vpPick(same[0]);toast(`Υπάρχει ήδη το «${same[1].name}»· μπήκε αυτό στο πρόγραμμα.`);return}
+ const id=eId();
+ ePut('erga',id,{name,place,desc:'',next:'',status:'active',created:new Date().toISOString()});
+ vpPick(id);toast(`Νέο έργο: ${name}. Θέση και στοιχεία τα συμπληρώνεις αργότερα από τα Έργα.`);
+}
+function vpBoot(){
+ $('vpQ').addEventListener('input',vpList);
+ $('vpQ').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
+  const b=[...$('vpL').querySelectorAll('[data-vpp]')];const q=$('vpQ').value.trim();
+  if(q&&b.length===1)vpPick(b[0].dataset.vpp);else if(q&&!b.length)vpNewOpen()});
+ for(const i of ['vpNn','vpNp'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();vpNewAdd()}});
+ $('vPlan').addEventListener('click',e=>{
+  const p=e.target.closest('[data-vpp]');if(p){vpPick(p.dataset.vpp);return}
+  if(e.target.closest('[data-vpnew]')){vpNewOpen();return}
+  if(e.target.closest('#vpPc')){$('vpQ').value='';vpShow(false);return}
+  if(e.target.closest('#vpNb')){vpNewAdd();return}
+  if(e.target.closest('#vpNx')){vpShow(false)}
+ });
+}
+
+eSetKind('todo');eInit();sbBoot();vBoot();v9Boot();p10Boot();vpBoot();
 if(window.fetch)fetch('equipment.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&(Array.isArray(d.studies)||Array.isArray(d.library))){EQ.data=d;renderStudies();renderLib()}}).catch(()=>{});
 route();mInit();
 }
