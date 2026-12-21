@@ -1,4 +1,4 @@
-// Work Guide ΦΒ · Edge Function «team-admin»
+// BT Energy · Edge Function «team-admin»
 // Ο διαχειριστής φτιάχνει μέλη και δίνει νέους προσωρινούς κωδικούς από το app (Έργα → Ομάδα),
 // χωρίς το secret key να βγει ποτέ από το Supabase.
 // Στήσιμο: Supabase → Edge Functions → Deploy a new function → Via Editor → όνομα team-admin → επικόλληση → Deploy.
@@ -41,7 +41,8 @@ Deno.serve(async (req) => {
   if (!token) return json(401, { error: 'Χρειάζεται σύνδεση.' });
   const { data: who, error: whoErr } = await admin.auth.getUser(token);
   if (whoErr || !who?.user) return json(401, { error: 'Η σύνδεση έληξε. Μπες ξανά.' });
-  const { data: me } = await admin.from('profiles').select('role, active').eq('id', who.user.id).maybeSingle();
+  const { data: me, error: meErr } = await admin.from('profiles').select('role, active').eq('id', who.user.id).maybeSingle();
+  if (meErr) return json(500, { error: `Η function δεν διαβάζει τα μέλη (${meErr.message}). Τρέξε το 06_team_admin_grant.sql.` });
   if (!me || !me.active || me.role !== 'admin') return json(403, { error: 'Μόνο ο διαχειριστής διαχειρίζεται την ομάδα.' });
 
   let body: Record<string, unknown> = {};

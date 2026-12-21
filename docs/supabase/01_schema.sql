@@ -167,6 +167,7 @@ alter table public.items    enable row level security;
 revoke all on public.profiles, public.projects, public.items from anon;
 grant usage on schema public to authenticated;
 grant select, update on public.profiles to authenticated;
+grant select, update on public.profiles to service_role;   -- για τη function team-admin (νέα projects: χωρίς αυτόματα δικαιώματα)
 grant select, insert, update, delete on public.projects, public.items to authenticated;
 
 drop policy if exists "profiles_select" on public.profiles;
