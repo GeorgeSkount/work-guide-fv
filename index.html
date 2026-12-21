@@ -544,7 +544,7 @@ textarea.cp{width:100%;min-height:140px;margin-top:8px;border-radius:16px;border
   
   <details class="pdone" id="sbTrash" hidden><summary><span>Κάδος (<span id="sbTrashN">0</span>)</span></summary><span class="sbth" id="sbTrashH"></span><ul class="ilist" id="sbTrashL"></ul></details>
   </div></details>
-  <p class="pfver">BT Energy · v0.10.1</p>
+  <p class="pfver">BT Energy · v0.10.2</p>
  </div>
 </section>
 
@@ -962,7 +962,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 <dialog class="ldlg sbd" id="sbLog" aria-labelledby="sbLogT">
  <form class="lsheet" id="sbLogF" novalidate>
   <div class="lgrab" aria-hidden="true"></div>
-  <div class="lhead"><div><p class="eyebrow">BT Energy · Work Guide ΦΒ</p><h2 id="sbLogT">Είσοδος στην ομάδα</h2></div></div>
+  <div class="lhead"><div><p class="eyebrow">BT Energy</p><h2 id="sbLogT">Είσοδος στην ομάδα</h2></div></div>
   <p class="lead sbwhy" id="sbLogWhy"></p>
   <div class="fields sbf">
    <label class="fld wide"><span>Email</span><input id="sbEm" type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" enterkeyhint="next"></label>
@@ -1082,7 +1082,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
   <p class="msg" id="vfMsg" aria-live="polite"></p>
  </form>
 </dialog>
-<footer class="wrap foot"><p>BT Energy · έκδοση v0.10.1 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
+<footer class="wrap foot"><p>BT Energy · έκδοση v0.10.2 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
 
 <style id="v3">
 /* ===== v0.3 · καθαρή εμφάνιση πάνω στη φωτογραφία, κίνηση τύπου iPhone ===== */
@@ -1705,6 +1705,9 @@ html:not(.sbon) .sbonly,html:not(.sbmany) .sbteamonly{display:none!important}
 .ibtn.sbx{color:var(--rose);border-color:color-mix(in srgb,var(--rose) 45%,transparent)}
 </style>
 <style id="v9">
+/* v0.10.2: το κείμενο κάτω από τον προσωρινό κωδικό δεν βγαίνει έξω από την κάρτα */
+.sbtmp .prog{display:block;white-space:normal}.sbtmp p{overflow-wrap:anywhere}
+
 /* v0.10.1 · έργο στο πρόγραμμα */
 .vpp{display:grid;gap:8px;min-width:0}
 .vpplab{font-size:13px;color:var(--mute);padding-left:4px}
@@ -5862,7 +5865,7 @@ function sbNotes(){
 function sbCsv(rows){return '\ufeff'+rows.map(r=>r.map(x=>{const s=String(x==null?'':x);return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n')}
 async function sbExport(){
  const day=todayIso(),who=SM.me?sbFullName(SM.me):'',nm=id=>id?sbFullName(SM.team[id])||'':'',d=s=>s?new Date(s).toLocaleString('el-GR'):'';
- const data={app:'BT Energy',version:'v0.10.1',exported:new Date().toISOString(),by:who,mode:E.mode,projects:E.P,items:E.I,trash:E.T,pending:E.out,rejected:store.get(SBFK,[]),team:Object.entries(SM.team||{}).map(([id,t])=>({id,name:sbFullName(t),email:t.email,role:t.role,active:t.active}))};
+ const data={app:'BT Energy',version:'v0.10.2',exported:new Date().toISOString(),by:who,mode:E.mode,projects:E.P,items:E.I,trash:E.T,pending:E.out,rejected:store.get(SBFK,[]),team:Object.entries(SM.team||{}).map(([id,t])=>({id,name:sbFullName(t),email:t.email,role:t.role,active:t.active}))};
  const ST={open:'Ανοιχτή',done:'Έγινε',need:'Για παραγγελία',ord:'Παραγγέλθηκε',here:'Ήρθε'};
  const pr=[['Έργο','Τοποθεσία','Περιγραφή','Κατάσταση','Επόμενη επίσκεψη','Πλάτος','Μήκος','Δημιουργία','Από']];
  for(const [,p] of Object.entries(E.P).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name),'el')))pr.push([p.name,p.place,p.desc,p.status==='done'?'Ολοκληρωμένο':'Σε εξέλιξη',p.next,p.lat??'',p.lng??'',d(p.created),nm(p._by)]);
@@ -5949,7 +5952,7 @@ async function sbFunc(body,m){
   if(!r.ok||!j||!j.temp_password){say(`<p class="msg sbbad">${esc((j&&(j.error||sbMsg(j)))||'Δεν έγινε.')}</p>`);return}
   const em=j.email||body.email||(m&&m.email)||'';
   say(`<div class="sbtmp"><p>${body.action==='create'?'Έτοιμο το μέλος':'Νέος προσωρινός κωδικός'} για <b>${esc(em)}</b>:</p><p><code id="sbTmpPw">${esc(j.temp_password)}</code> <button class="ibtn" type="button" data-sbcopy>Αντιγραφή μηνύματος</button></p><p class="prog">Στείλ' του το link της εφαρμογής, το email και αυτόν τον κωδικό. Στην πρώτη είσοδο θα βάλει δικό του. Ο κωδικός δεν ξαναφαίνεται.</p></div>`);
-  E.sbMsgTxt=`Work Guide ΦΒ\n${location.origin+location.pathname}\nEmail: ${em}\nΠροσωρινός κωδικός: ${j.temp_password}\nΣτην πρώτη είσοδο θα σου ζητήσει δικό σου κωδικό.`;
+  E.sbMsgTxt=`BT Energy · η εφαρμογή της ομάδας\n${location.origin+location.pathname}\n\nEmail: ${em}\nΠροσωρινός κωδικός: ${j.temp_password}\n\n1. Άνοιξε το link στο Chrome (όχι μέσα από το Viber): πάτα παρατεταμένα → Άνοιγμα στο Chrome.\n2. Chrome → ⋮ → Εγκατάσταση εφαρμογής (ή Προσθήκη στην αρχική οθόνη).\n3. Άνοιξε το BT Energy από το εικονίδιο και μπες με το email και τον κωδικό. Θα σου ζητήσει να βάλεις δικό σου κωδικό (τουλάχιστον 10 χαρακτήρες).\n4. Στον Πίνακα πάτα «Ενεργοποίηση» για τις ειδοποιήσεις → Να επιτρέπεται.\nΣτο laptop: το ίδιο link σε Chrome ή Edge → εικονίδιο εγκατάστασης δεξιά στη γραμμή διεύθυνσης → Εγκατάσταση.`;
   if(body.action==='create'){$('sbAFn').value='';$('sbALn').value='';$('sbAEm').value=''}
   await sbTeam();const keep=out.innerHTML;sbPanel(true);if($('sbAddOut'))$('sbAddOut').innerHTML=keep;
  }catch(err){say(`<p class="msg sbbad">${err&&err.sb==='net'?'Δεν υπάρχει σύνδεση.':'Δεν έγινε.'}</p>`)}
