@@ -365,6 +365,7 @@ button.sync{cursor:pointer;color:inherit;font:inherit;font-size:14px}
     <div class="pnloc"><button class="btn" type="button" id="pnLocB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Θέση στον χάρτη</span></button><span class="chip" id="pnLocC" hidden></span><button class="ibtn" type="button" id="pnLocX" hidden>Αφαίρεση θέσης</button></div>
     <div class="bar"><button class="btn cr" type="submit">Αποθήκευση</button><button class="btn" type="button" id="pnCancel">Άκυρο</button></div>
    </form>
+   <p class="empty e9no" id="e9No" aria-live="polite" hidden></p>
    <div class="pcards" id="pList"></div>
    <details class="pdone" id="pDoneW" hidden><summary><span>Ολοκληρωμένα έργα (<span id="pDoneN">0</span>)</span></summary><div class="pcards" id="pDone"></div></details>
    
@@ -549,7 +550,7 @@ textarea.cp{width:100%;min-height:140px;margin-top:8px;border-radius:16px;border
   
   <details class="pdone" id="sbTrash" hidden><summary><span>Κάδος (<span id="sbTrashN">0</span>)</span></summary><span class="sbth" id="sbTrashH"></span><ul class="ilist" id="sbTrashL"></ul></details>
   </div></details>
-  <p class="pfver">BT Energy · v0.11</p>
+  <p class="pfver">BT Energy · v0.12</p>
  </div>
 </section>
 
@@ -1062,33 +1063,39 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
  <form class="lsheet" id="vDepF" novalidate>
   <div class="lgrab" aria-hidden="true"></div>
   <div class="lhead"><div><p class="eyebrow">Check-out</p><h2 id="vdT"></h2></div><button class="ibtn" type="button" id="vdXc">Άκυρο</button></div>
+  <div class="vdst" id="vdSt"><span class="vdd" aria-hidden="true"></span><p><b>Δεν έγινε ακόμη check-out.</b> Πάτα το κουμπί κάτω για να γραφτεί.</p></div>
   <p class="vh">Ποιοι φεύγουν</p>
   <div class="vchips" id="vdC"></div>
   <p class="vwarn" id="vdOld"></p>
   <div class="fields"><label class="fld" id="vdDW" hidden><span>Ημέρα</span><input type="date" id="vdD"></label><label class="fld"><span>Ώρα αναχώρησης</span><input type="time" id="vdTm"></label></div>
-  <p class="vh">Τι κάναμε</p>
-  <div class="vchips" id="vdK"></div>
-  <label class="fld wide"><span>Με λίγα λόγια</span><textarea id="vdX" maxlength="2000" rows="3" placeholder="π.χ. Βάσεις στη νότια πλευρά, μείναν 6 πάνελ"></textarea></label>
-  <p class="vh">Για την επόμενη φορά</p>
-  <div class="vrow"><input class="vin" id="vdN" maxlength="600" placeholder="Νέα εκκρεμότητα" aria-label="Νέα εκκρεμότητα"><button class="btn" type="button" id="vdNA">Προσθήκη</button></div>
-  <ul id="vdNL"></ul>
-  <label class="fld" style="max-width:240px"><span>Επόμενη επίσκεψη (προαιρετικά)</span><input type="date" id="vdNext"></label>
-  <div class="bar"><button class="btn cr" type="submit" id="vdB">Αναχώρηση</button></div>
+  <p class="vdhas" id="vdHas" hidden></p>
+  <details class="vdmore" id="vdMore" open><summary><span id="vdMoreT">Τι κάναμε και τι μένει (προαιρετικά)</span></summary>
+   <div class="vdmb">
+    <p class="vh">Τι κάναμε</p>
+    <div class="vchips" id="vdK"></div>
+    <label class="fld wide"><span>Με λίγα λόγια</span><textarea id="vdX" maxlength="2000" rows="3" placeholder="π.χ. Βάσεις στη νότια πλευρά, μείναν 6 πάνελ"></textarea></label>
+    <p class="vh">Για την επόμενη φορά</p>
+    <div class="vrow"><input class="vin" id="vdN" maxlength="600" placeholder="Νέα εκκρεμότητα" aria-label="Νέα εκκρεμότητα"><button class="btn" type="button" id="vdNA">Προσθήκη</button></div>
+    <ul id="vdNL"></ul>
+    <label class="fld" style="max-width:240px"><span>Επόμενη επίσκεψη (προαιρετικά)</span><input type="date" id="vdNext"></label>
+   </div>
+  </details>
   <p class="msg" id="vdMsg" aria-live="polite"></p>
+  <div class="vdbar"><button class="btn cr" type="submit" id="vdB">Check-out</button></div>
  </form>
 </dialog>
 <dialog class="ldlg sbd vd" id="vFix" aria-labelledby="vfT">
  <form class="lsheet" id="vFixF" novalidate>
   <div class="lgrab" aria-hidden="true"></div>
   <div class="lhead"><div><p class="eyebrow">Διόρθωση επίσκεψης</p><h2 id="vfT"></h2></div><button class="ibtn" type="button" id="vfX">Άκυρο</button></div>
-  <p class="prog">Η διόρθωση γράφεται με το όνομά σου και την ώρα, στο «Ιστορικό αλλαγών».</p>
+  <p class="prog">Η διόρθωση γράφεται με το όνομά σου και την ώρα. Το ιστορικό το βλέπουν μόνο οι διαχειριστές.</p>
   <ul id="vfL"></ul>
   <div class="vfadd2"><p class="vh">Πρόσθεσε άτομα</p><div class="vchips" id="vfAddC"></div><div class="wkadd" data-wkbox="vfAddC" hidden></div><div class="vfadd" id="vfAddT" hidden><label>Ήρθε<input type="time" id="vfA"></label><label>Έφυγε<input type="time" id="vfLv"></label></div><p class="prog" id="vfAddH"></p></div>
   <div class="bar"><button class="btn cr" type="submit">Αποθήκευση</button></div>
   <p class="msg" id="vfMsg" aria-live="polite"></p>
  </form>
 </dialog>
-<footer class="wrap foot"><p>BT Energy · έκδοση v0.11 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
+<footer class="wrap foot"><p>BT Energy · έκδοση v0.12 · φωτογραφία φόντου: Benjamin Peck, Unsplash · περιεχόμενο έως 11 Δεκεμβρίου 2026 · οι κανόνες βασίζονται κυρίως στον οδηγό του ΣΕΦ και πρέπει να επιβεβαιώνονται σε ΦΕΚ και ΔΕΔΔΗΕ πριν από υποβολή.</p></footer>
 
 <style id="v3">
 /* ===== v0.3 · καθαρή εμφάνιση πάνω στη φωτογραφία, κίνηση τύπου iPhone ===== */
@@ -1711,6 +1718,25 @@ html:not(.sbon) .sbonly,html:not(.sbmany) .sbteamonly{display:none!important}
 .ibtn.sbx{color:var(--rose);border-color:color-mix(in srgb,var(--rose) 45%,transparent)}
 </style>
 <style id="v9">
+/* ===== v0.12 ===== */
+.e9no{margin:10px 4px 12px}
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:60;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(14,21,35,.94);border:1px solid var(--edge);color:var(--mute);box-shadow:0 10px 30px -8px rgba(0,0,0,.7);pointer-events:none}
+#ptr[hidden]{display:none}#ptr svg{width:22px;height:22px}#ptr.go{color:var(--amber)}#ptr.spin svg{animation:ptrs .8s linear infinite}
+@keyframes ptrs{to{transform:rotate(360deg)}}
+.vdst{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:16px;background:color-mix(in srgb,var(--amber) 16%,transparent);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent)}
+.vdst p{margin:0;font-size:14.5px;line-height:1.4}.vdst .vdd{flex:none;width:9px;height:9px;border-radius:50%;background:var(--amber);margin-top:6px}
+.vdhas{margin:0;font-size:14.5px;line-height:1.45;color:var(--soft)}
+.vdmore>summary{cursor:pointer;font-weight:600;padding:8px 0;list-style-position:inside}.vdmb{display:grid;gap:12px;padding-top:4px}.vdmb .vh{margin:0}
+.vdbar{position:sticky;bottom:-20px;z-index:3;margin:0 -20px -20px;padding:12px 20px 18px;background:linear-gradient(to top,rgb(14,21,35) 72%,rgba(14,21,35,0))}
+.vdbar .btn{width:100%;min-height:54px;font-size:17px;font-weight:700;justify-content:center;text-align:center}
+@media(max-width:640px){.vdbar{bottom:calc(-18px - env(safe-area-inset-bottom,0px));margin:0 -16px calc(-18px - env(safe-area-inset-bottom,0px));padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+ html.kb .lsheet{bottom:var(--kbb);max-height:calc(var(--kbh) - 14px);padding-bottom:14px}
+ html.kb .vdbar{bottom:-14px;margin-bottom:-14px;padding-bottom:12px}html.kb .vdst{display:none}
+ html.kb #vaL,html.kb .vppl{max-height:none}}
+html.kb #eListV{min-height:calc(100vh + 260px)}
+html.kb .mres{max-height:max(130px,calc(var(--kbh) - 210px))}
+@media(max-width:820px){html.kb .tabbar{visibility:hidden}}
+
 /* ===== v0.11 ===== */
 .vchip.wk small{opacity:.7;font-weight:500}
 .wkadd{margin-top:8px}.wkadd .wkf{display:flex;gap:8px;align-items:center;margin-top:6px}.wkadd .wkf .vin{flex:1;min-width:0}
@@ -2472,8 +2498,8 @@ function buildNotes(){
  for(const n of NOTES)n.hay=fold(n.t+' '+n.lead+' '+n.body+' '+n.tags.join(' '));
 }
 function filterNotes(){
- const q=fold($('nq').value.trim());let shown=0;
- for(const n of NOTES){const vis=(!q||q.split(/\s+/).every(w=>n.hay.includes(w)))&&(!NS.tag||n.tags.includes(NS.tag));$('note-'+n.id).hidden=!vis;if(vis)shown++}
+ const raw=$('nq').value.trim(),q=fold(raw),T=sWords(raw);let shown=0;
+ for(const n of NOTES){const vis=(!q||q.split(/\s+/).every(w=>n.hay.includes(w))||(T.length>0&&T.every(t=>t.length>2&&(n.ws=n.ws||[...new Set(sWords(n.hay))]).some(w=>sTerm(t,w)>=3))))&&(!NS.tag||n.tags.includes(NS.tag));$('note-'+n.id).hidden=!vis;if(vis)shown++}
  $('nCount').textContent=`${shown} από ${NOTES.length}`;$('nEmpty').hidden=shown>0;
 }
 
@@ -4136,6 +4162,81 @@ function mapTodos(){const T={};for(const [id,v] of Object.entries(E.I))if(v.kind
 function mapState(p,id,T){if(p.status==='done')return 'done';const d=daysTo(p.next);if(d===0||d===1)return 'soon';return (T[id]||[]).length?'open':'ok'}
 function mapKm(a,b){const R=6371,r=Math.PI/180,dLa=(b.lat-a.lat)*r,dLo=(b.lng-a.lng)*r;const x=Math.sin(dLa/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(x)))}
 function fmtKm(km){if(km<1)return Math.round(km*100)*10+' m';return km.toLocaleString('el-GR',{maximumFractionDigits:km<10?1:0})+' km'}
+/* ===== v0.12 · αναζήτηση: κεφαλαία ή μικρά, με ή χωρίς τόνους, ελληνικά ή greeklish, και με ένα λάθος γράμμα =====
+   Κάθε λέξη γίνεται ένα μικρό σύνολο από «πώς ακούγεται» (π.χ. μανιάτης, maniaths, maniatis → maniatis).
+   Δύο λέξεις ταιριάζουν όταν συμπίπτει κάποια από τις εκδοχές τους. */
+const sFold=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
+const sNum=s=>sFold(s).replace(/[^0-9a-zα-ω]/g,'');
+const S_GR={'ου':['u','oi'],'αι':['e','ai'],'ει':['i','ei'],'οι':['i','oi'],'υι':['i'],'αυ':['av','af','ai'],'ευ':['ev','ef','ei'],'ηυ':['iv','if'],
+ 'μπ':['b','mp'],'ντ':['d','nt'],'γκ':['g','gk'],'γγ':['g','ng'],'γχ':['nh','gh'],
+ α:['a'],β:['v'],γ:['g'],δ:['d'],ε:['e'],ζ:['z'],η:['i'],θ:['q'],ι:['i'],κ:['k'],λ:['l'],μ:['m'],ν:['n'],ξ:['ks'],ο:['o'],π:['p'],ρ:['r'],σ:['s'],τ:['t'],υ:['i'],φ:['f'],χ:['h'],ψ:['ps'],ω:['o']};
+const S_LA={th:['q','ti'],ch:['h','ki'],kh:['h','ki'],ph:['f','pi'],dh:['d','di'],gh:['g','gi'],ou:['u','oi'],oy:['u','oi'],ai:['e','ai'],ei:['i','ei'],oi:['i','oi'],yi:['gi','i'],ui:['i'],ee:['i'],oo:['u','o'],
+ au:['av','af','ai'],ay:['av','af','ai'],eu:['ev','ef','ei'],ey:['ev','ef','ei'],mp:['b','mp'],mb:['b','mb'],nt:['d','nt'],nd:['d','nd'],gk:['g','gk'],gg:['g'],ng:['g','ng'],ck:['k'],
+ a:['a'],b:['v','b'],c:['k','s'],d:['d'],e:['e'],f:['f'],g:['g'],h:['i','h'],i:['i'],j:['tz','z','ks'],k:['k'],l:['l'],m:['m'],n:['n'],o:['o'],p:['p'],q:['q','k'],r:['r'],s:['s'],t:['t'],u:['i','u'],v:['v'],w:['o','v'],x:['h','ks'],y:['i'],z:['z']};
+const S_DG={'8':'q','9':'q','3':'ks','4':'ps'};
+const S_HOMO={a:'α',b:'β',e:'ε',z:'ζ',h:'η',i:'ι',k:'κ',m:'μ',n:'ν',o:'ο',p:'ρ',t:'τ',y:'υ',x:'χ',v:'ν',u:'υ'};
+const sMemo=new Map();
+function sSounds(w){
+ let r=sMemo.get(w);if(r)return r;
+ const gr=/[α-ω]/.test(w),la=/[a-z]/.test(w);
+ const x=gr&&la?w.replace(/[a-z]/g,c=>S_HOMO[c]||c):w;   // μπλεγμένα αλφάβητα στην ίδια λέξη (π.χ. λατινικό Κ μέσα σε ελληνικό όνομα)
+ let L=[''];
+ for(let i=0;i<x.length;){
+  const T=/[α-ω]/.test(x[i])?S_GR:S_LA,two=x.slice(i,i+2);let o,n=1;
+  if(T[two]){o=T[two];n=2}
+  else if(T[x[i]]){o=T[x[i]];if(i===0&&x[0]==='y'&&/[aoewu]/.test(x[1]||''))o=['gi','i']}
+  else if(la&&!gr&&S_DG[x[i]]&&(/[a-z]/.test(x[i-1]||'')||/[a-z]/.test(x[i+1]||'')))o=[x[i],S_DG[x[i]]];
+  else o=[x[i]];
+  const N=[];for(const p of L)for(const q of o){if(N.length>=96)break;N.push(p+q)}
+  L=N;i+=n;
+ }
+ r=[...new Set(L.map(s=>s.replace(/([a-z])\1+/g,'$1')))];
+ if(sMemo.size>6000)sMemo.clear();sMemo.set(w,r);return r;
+}
+const sWords=s=>sFold(s).split(/[^0-9a-zα-ω]+/).filter(Boolean);
+// πόσο καλά ταιριάζει ο όρος t με τη λέξη w: 4 ίδια αρχή, 3 ίδιος ήχος στην αρχή, 2 μέσα στη λέξη, 1 ίδιος ήχος μέσα στη λέξη
+function sTerm(t,w){
+ if(w.startsWith(t))return 4;
+ const A=sSounds(t),B=sSounds(w);
+ for(const a of A)for(const b of B)if(b.startsWith(a))return 3;
+ if(t.length<2)return 0;
+ if(w.includes(t))return 2;
+ if(t.length>=3)for(const a of A)if(a.length>=3)for(const b of B)if(b.includes(a))return 1;
+ return 0;
+}
+// ένα λάθος γράμμα (δύο σε μεγάλες λέξεις): μόνο όταν δεν βρέθηκε τίποτα αλλιώς
+function sNear(t,w){
+ if(t.length<4)return false;const mx=t.length>=8?2:1;
+ for(const a of sSounds(t).slice(0,8))for(const b of sSounds(w).slice(0,8)){
+  if(b.length<a.length-mx||a[0]!==b[0])continue;
+  let P=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){const C=[i];let m=i;for(let j=1;j<=b.length;j++){C[j]=Math.min(P[j]+1,C[j-1]+1,P[j-1]+(a[i-1]===b[j-1]?0:1));if(C[j]<m)m=C[j]}P=C;if(m>mx)break}
+  if(Math.min(...P)<=mx)return true;
+ }
+ return false;
+}
+function sScore(q,name,rest,near){
+ const T=sWords(q);if(!T.length)return 1;
+ const N=sWords(name),R=sWords(rest);let tot=0,all=true;
+ for(const t of T){let b=0;
+  for(const w of N){const k=near?(sNear(t,w)?3:0):sTerm(t,w)*3;if(k>b)b=k}
+  if(b<12)for(const w of R){const k=near?(sNear(t,w)?2:0):sTerm(t,w)*2;if(k>b)b=k}
+  if(!b){all=false;break}tot+=b}
+ if(all)return tot/T.length+(sFold(name).startsWith(sFold(q).trim())?10:0);
+ // ολόκληρο χωρίς κενά: «vitafarm», αριθμός παροχής με ή χωρίς παύλες
+ if(!near){const n=sNum(q);if(n.length>=3&&sNum(name+' '+(rest||'')).includes(n))return 2}
+ return 0;
+}
+// items: πίνακας· f(x) → [όνομα, υπόλοιπα]. Επιστρέφει τα ταιριαστά με σειρά, και αν χρειάστηκε «περίπου».
+function sFind(q,items,f){
+ for(const near of [false,true]){
+  const L=items.map((x,i)=>{const [a,b]=f(x);return {x,i,s:sScore(q,a,b,near)}}).filter(y=>y.s>0);
+  if(L.length)return {near,list:L.sort((a,b)=>b.s-a.s||a.i-b.i).map(y=>y.x)};
+ }
+ return {near:false,list:[]};
+}
+const sPrj=p=>[p.name||'',[p.place,p.label,p.desc,p.supply].filter(Boolean).join(' ')];
+
 const mNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
 
 /* βιβλιοθήκη χάρτη: φορτώνει μόνο όταν χρειαστεί */
@@ -4362,9 +4463,9 @@ function mapFocus(id){
 function mapSearch(){
  const q=mNorm($('mQ').value).trim(),box=$('mRes');
  if(!q){box.hidden=true;$('mQ').setAttribute('aria-expanded','false');MS.hits=[];return}
- const w=q.split(/\s+/),T=mapTodos();
- MS.hits=Object.entries(E.P).map(([id,p])=>({id,p,h:mNorm([p.name,p.label,p.place,p.desc].join(' '))})).filter(x=>w.every(t=>x.h.includes(t)))
-  .sort((a,b)=>(a.p.status==='done')-(b.p.status==='done')||(mNorm(a.p.name).startsWith(w[0])?0:1)-(mNorm(b.p.name).startsWith(w[0])?0:1)||String(a.p.name).localeCompare(String(b.p.name),'el')).slice(0,8);
+ const T=mapTodos();
+ MS.hits=sFind(q,Object.entries(E.P).map(([id,p])=>({id,p})).sort((a,b)=>String(a.p.name).localeCompare(String(b.p.name),'el')),x=>sPrj(x.p)).list
+  .sort((a,b)=>(a.p.status==='done')-(b.p.status==='done')).slice(0,8);
  if(MS.ri>=MS.hits.length)MS.ri=MS.hits.length-1;
  box.innerHTML=MS.hits.length?MS.hits.map((x,i)=>`<li role="option" id="mr${i}" data-pick="${esc(x.id)}" aria-selected="${i===MS.ri}"><i class="mdot s-${hasLL(x.p)?mapState(x.p,x.id,T):'none'}"></i><span><b>${esc(x.p.name)}</b><small>${esc([x.p.place,hasLL(x.p)?'':'χωρίς θέση· πάτα για να βάλεις',x.p.status==='done'?'ολοκληρωμένο':''].filter(Boolean).join(' · ')||' ')}</small></span></li>`).join(''):'<li class="none">Δεν βρέθηκε έργο.</li>';
  box.hidden=false;$('mQ').setAttribute('aria-expanded','true');
@@ -5498,6 +5599,7 @@ async function sbTeam(){
  const rows=await r.json(),team={};
  for(const p of Array.isArray(rows)?rows:[])team[p.id]={first:p.first_name||'',last:p.last_name||'',email:p.email||'',role:p.role==='admin'?'admin':'member',active:p.active!==false,mcp:!!p.must_change_pw};
  if(JSON.stringify(team)!==JSON.stringify(SM.team))E.sbSig='';   // άλλαξαν ονόματα: ξαναζωγράφισε
+ if(SM.me&&team[SBS.uid]&&SM.me.role!==team[SBS.uid].role){E.sbFull=true;E.sbSig=''}   // νέος ρόλος: ξαναφέρνει ό,τι του αναλογεί
  SM.team=team;SM.me=team[SBS.uid]||null;SM.teamAt=Date.now();
  if(SM.me&&!SM.me.mcp&&SM.pwDone)SM.pwDone='';
  smSave();sbClasses();
@@ -5595,7 +5697,7 @@ function sbStart(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&E.mode==='sb')sbSync()});
   addEventListener('storage',e=>{if(e.key===SBK&&E.mode==='sb'){const s=store.get(SBK,null);if(s&&s.uid===(SBS&&SBS.uid))SBS=s}});
  }
- sbSync(true);
+ sbSync(true).then(()=>rtOn());
 }
 function sbKick(){sbShow();clearTimeout(E.sbT);E.sbT=setTimeout(()=>sbSync(),600)}
 
@@ -5605,7 +5707,7 @@ const sbCanDelP=()=>E.mode!=='sb'||sbAdmin();
 function sbFullName(t){return t?(`${t.first} ${t.last}`.trim()||t.email.split('@')[0]):''}
 function sbShort(id){if(vIsW(id))return wkShort(id);const t=SM.team&&SM.team[id];if(!t)return '';const f=t.first.trim(),l=t.last.trim();return f?(l?`${f} ${l[0]}.`:f):t.email.split('@')[0]}
 function sbBy(v){
- const ed=v.edited?' · διορθώθηκε':'';
+ const ed=v.edited&&(E.mode!=='sb'||sbAdmin())?' · διορθώθηκε':'';
  if(E.mode!=='sb'||!v._by)return ed;
  const a=sbShort(v._by);return (a?' · '+(v._by===SBS.uid?'εσύ':a):'')+ed;
 }
@@ -5904,7 +6006,7 @@ function sbNotes(){
 function sbCsv(rows){return '\ufeff'+rows.map(r=>r.map(x=>{const s=String(x==null?'':x);return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n')}
 async function sbExport(){
  const day=todayIso(),who=SM.me?sbFullName(SM.me):'',nm=id=>id?sbFullName(SM.team[id])||'':'',d=s=>s?new Date(s).toLocaleString('el-GR'):'';
- const data={app:'BT Energy',version:'v0.11',exported:new Date().toISOString(),by:who,mode:E.mode,projects:E.P,items:E.I,trash:E.T,pending:E.out,rejected:store.get(SBFK,[]),team:Object.entries(SM.team||{}).map(([id,t])=>({id,name:sbFullName(t),email:t.email,role:t.role,active:t.active}))};
+ const data={app:'BT Energy',version:'v0.12',exported:new Date().toISOString(),by:who,mode:E.mode,projects:E.P,items:E.I,trash:E.T,pending:E.out,rejected:store.get(SBFK,[]),team:Object.entries(SM.team||{}).map(([id,t])=>({id,name:sbFullName(t),email:t.email,role:t.role,active:t.active}))};
  const ST={open:'Ανοιχτή',done:'Έγινε',need:'Για παραγγελία',ord:'Παραγγέλθηκε',here:'Ήρθε'};
  const pr=[['Έργο','Τοποθεσία','Περιγραφή','Κατάσταση','Επόμενη επίσκεψη','Πλάτος','Μήκος','Δημιουργία','Από']];
  for(const [,p] of Object.entries(E.P).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name),'el')))pr.push([p.name,p.place,p.desc,p.status==='done'?'Ολοκληρωμένο':'Σε εξέλιξη',p.next,p.lat??'',p.lng??'',d(p.created),nm(p._by)]);
@@ -5934,6 +6036,7 @@ function sbPanel(force){
  let h=`<p class="sbwho">Συνδεδεμένος ως <b>${esc(me?sbFullName(me):SBS.email)}</b> · ${esc(SBS.email)}${me&&me.role==='admin'?' · <span class="chip">Διαχειριστής</span>':''}</p>`;
  h+=`<p class="sbst"><span>${esc(st)}</span>${SM.full?`<span class="prog">Τελευταίος πλήρης έλεγχος ${esc(new Date(SM.full).toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'}))}</span>`:''}</p>`;
  h+=`<div class="bar"><button class="btn" type="button" data-sbnow>Συγχρονισμός τώρα</button><button class="btn" type="button" data-sbexp>Κατέβασμα αντιγράφου</button><button class="btn" type="button" data-sbpw>Αλλαγή κωδικού</button><button class="btn${sbOutArm.t?' sbarm':''}" type="button" data-sbout>${esc(sbOutLbl())}</button></div>`;
+ h+=`<p class="prog">${RT.ok?'Ζωντανές αλλαγές ✓ · ό,τι γράφει άλλος έρχεται αμέσως':'Αλλαγές των άλλων: έλεγχος κάθε 30 δευτερόλεπτα'}</p>`;
  h+=`<p class="prog">Αντίγραφο στη συσκευή: ${E.sbIdb?'IndexedDB ✓':'localStorage (το IndexedDB δεν απάντησε)'}</p>`;
  if(SM.exp)h+=`<p class="prog">Τελευταίο αντίγραφο από αυτή τη συσκευή: ${esc(new Date(SM.exp).toLocaleDateString('el-GR',{day:'numeric',month:'short'}))}</p>`;
  if(SM.migr)h+=`<p class="prog">Μεταφορά στην ομάδα: ${esc(new Date(SM.migr.at).toLocaleDateString('el-GR',{day:'numeric',month:'short'}))} · ${SM.migr.P} έργα, ${SM.migr.I} εγγραφές ✓</p>`;
@@ -5956,6 +6059,8 @@ function sbPanel(force){
 function sbHelp(){
  return `<details class="sbhelp"><summary>Πώς δουλεύει</summary><ul>
 <li>Γράφεις και χωρίς σήμα. Οι αλλαγές μένουν στο κινητό και ανεβαίνουν μόνες τους μόλις βρεθεί internet. Η ένδειξη «Κατάσταση» στο Προφίλ λέει αν κάτι περιμένει· αν κάτι περιμένει, φαίνεται και μια τελεία στο εικονίδιο του προφίλ.</li>
+<li>Όσο το app είναι ανοιχτό, ό,τι γράφει άλλος εμφανίζεται μόνο του. Για ανανέωση τράβα τη σελίδα προς τα κάτω από την κορυφή.</li>
+<li>Η αναζήτηση βρίσκει το ίδιο με κεφαλαία ή μικρά, με ή χωρίς τόνους, στα ελληνικά ή σε greeklish.</li>
 <li>Μην αποσυνδέεσαι όσο υπάρχουν αλλαγές σε αναμονή.</li>
 <li>Ό,τι σβήνεις πάει στον Κάδο (Προφίλ → Κάδος) για 30 μέρες. Έργα σβήνει και επαναφέρει μόνο ο διαχειριστής.</li>
 <li>Δίπλα σε κάθε εγγραφή φαίνεται ποιος την έγραψε. Μια εκκρεμότητα μπορεί να ανατεθεί σε κάποιον· στον Πίνακα το «Δικές μου» δείχνει όσες είναι για σένα.</li>
@@ -6101,6 +6206,7 @@ async function vxPull(B,full){
  let mx=full?0:(SM.dmx||0);
  const put=(k,rows)=>{for(const x of Array.isArray(rows)?rows:[]){if(x.deleted_at)delete B[k][x.id];else B[k][x.id]=x;mx=Math.max(mx,Date.parse(x.updated_at||x.changed_at)||0)}};
  put('V',j.visits);put('S',j.presence);put('W',j.posts);put('L',j.log);put('J',j.journal);
+ if(!sbAdmin())B.L={};
  if(Array.isArray(j.plans)){put('PL',j.plans);SM.plOk=true}else SM.plOk=false;
  if(Array.isArray(j.workers))put('WK',j.workers);SM.v7=(+j.v||0)>=7;store.set('wg.v7',SM.v7);
  SM.dmx=mx;SM.dsince=mx?new Date(mx-120000).toISOString():null;smSave();
@@ -6130,7 +6236,7 @@ function vSpan(vid){
  return {from:Math.min(...a),to:open?null:Math.max(...l),open,tot,people:[...new Set(ss.map(s=>vPk(s)))]};
 }
 function vLast(pid){let b=null;for(const v of vVisitsOf(pid)){const sp=vSpan(v.id);if(sp&&(!b||sp.from>b.sp.from))b={v,sp}}return b}
-function vLastChip(pid){if(E.mode!=='sb')return '';const l=vLast(pid);return l?`<span class="chip">${l.sp.open?'Τώρα εκεί':'Τελευταία επίσκεψη '+esc(dshort(l.v.day))}</span>`:''}
+function vLastChip(pid){if(E.mode!=='sb')return '';const l=vLast(pid);return l?`<span class="chip">${vLiveNow(l.v,l.sp)?'Τώρα εκεί':'Τελευταία επίσκεψη '+esc(dshort(l.v.day))}</span>`:''}
 
 /* ---------- το κουμπί στη μέση ---------- */
 function vBtn(){
@@ -6158,14 +6264,14 @@ function vArrOpen(pid){
  if(pid)vArrPick(pid);else setTimeout(()=>{if(!matchMedia('(pointer:coarse)').matches)try{$('vaQ').focus()}catch(e){}},320);
 }
 function vArrList(){
- const q=$('vaQ').value.trim().toLowerCase(),me=vMe(),today=isoDay(new Date());
+ const q=$('vaQ').value.trim(),me=vMe(),today=isoDay(new Date());
  const act=Object.entries(E.P).filter(([,p])=>p.status!=='done').map(([id,p])=>({id,p}));
  const here=new Map();for(const s of vOpen()){const v=E.V[s.visit_id];if(!v)continue;if(!here.has(v.project_id))here.set(v.project_id,[]);here.get(v.project_id).push(s)}
  const row=({id,p},sub,cls)=>`<li><button type="button" class="vpick${cls?' '+cls:''}" data-vp="${esc(id)}"><b>${esc(p.name)}</b><span>${esc(sub||p.place||'')}</span></button></li>`;
  let h='';
  if(q){
-  const L=act.filter(({p})=>(p.name+' '+(p.place||'')+' '+(p.label||'')).toLowerCase().includes(q)).slice(0,30);
-  h=L.length?`<ul class="vpl">${L.map(x=>row(x)).join('')}</ul>`:'<p class="empty">Δεν βρέθηκε έργο. Φτιάξε το από τα Έργα → Νέο έργο.</p>';
+  const r=sFind(q,act,x=>sPrj(x.p)),L=r.list.slice(0,30);
+  h=L.length?`${r.near?'<p class="vh">Μήπως εννοείς</p>':''}<ul class="vpl">${L.map(x=>here.has(x.id)?row(x,`Εκεί: ${[...new Set(here.get(x.id).map(s=>vNm(vPk(s))))].join(', ')}`,'live'):row(x)).join('')}</ul>`:'<p class="empty">Δεν βρέθηκε έργο. Φτιάξε το από τα Έργα → Νέο έργο.</p>';
  }else{
   const now=[...here.entries()].map(([id,ss])=>({id,p:E.P[id]||{name:'Έργο'},ss})).filter(x=>E.P[x.id]);
   if(now.length)h+=`<p class="vh">Τώρα σε έργο</p><ul class="vpl">${now.map(x=>row(x,`Εκεί: ${[...new Set(x.ss.map(s=>vNm(vPk(s))))].join(', ')} από ${vHM(Math.min(...x.ss.map(s=>Date.parse(s.arrived_at))))}`,'live')).join('')}</ul>`;
@@ -6225,7 +6331,7 @@ function vArrive(e){
 
 /* ---------- Αναχώρηση ---------- */
 const VQK=['Βάσεις','Πάνελ','Καλωδιώσεις','Inverter','Γειώσεις','Πίνακας','Μετρήσεις','Αυτοψία','Παράδοση υλικών'];
-function vDepOpen(vid){
+function vDepOpen(vid,at){
  const v=E.V[vid];if(!v)return;const p=E.P[v.project_id];
  E.vd={vid,next:[]};
  const open=vSegs(vid).filter(s=>!s.left_at),ids=[...new Set(open.map(s=>vPk(s)))];
@@ -6237,9 +6343,9 @@ function vDepOpen(vid){
  $('vdOld').textContent=old?`Το check-in ήταν ${dshort(isoDay(new Date(first)))} ${vHM(first)}. Βάλε την ώρα που φύγατε εκείνη τη μέρα.`:'';
  $('vdK').innerHTML=VQK.map(k=>`<button type="button" class="vchip" data-k="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join('');
  $('vdX').value='';$('vdN').value='';$('vdNL').innerHTML='';$('vdNext').value=p&&p.next&&p.next>isoDay(new Date())?p.next:'';
- $('vdMsg').textContent='';vDepLbl();sbDlgOpen($('vDep'));
+ $('vdMsg').textContent='';vDepPrep(vid,at);sbDlgOpen($('vDep'));$('vDepF').scrollTop=0;
 }
-function vDepLbl(){const all=$('vdC').querySelectorAll('.vchip').length,n=vPicked($('vdC')).length;$('vdB').textContent=!n?'Διάλεξε ποιοι φεύγουν':n===all?'Check-out':`Check-out · ${n} ${n===1?'άτομο':'άτομα'}`;$('vdB').disabled=!n}
+function vDepLbl(){const all=$('vdC').querySelectorAll('.vchip').length,n=vPicked($('vdC')).length;$('vdB').textContent=!n?'Διάλεξε ποιοι φεύγουν':`Κάνε check-out${$('vdTm').value?' · '+$('vdTm').value:''}${n===all?'':` · ${n} ${n===1?'άτομο':'άτομα'}`}`;$('vdB').disabled=!n}
 function vDepart(e){
  e.preventDefault();
  const d=E.vd;if(!d)return;const v=E.V[d.vid];if(!v)return;
@@ -6253,9 +6359,9 @@ function vDepart(e){
  const nx=$('vdNext').value,p=E.P[v.project_id];
  if(p&&nx&&nx!==p.next)ePut('erga',v.project_id,{...p,next:nx});
  if(ids.includes(vMe()))E.vLastGroup={t:Date.now(),ids:ids.filter(i=>i!==vMe())};
- dlgShut($('vDep'));sbKick();
+ E.vdDone=true;store.set(COK,null);dlgShut($('vDep'));sbKick();
  const left=vSegs(d.vid).filter(s=>!s.left_at&&!ids.includes(vPk(s))).length;
- toast(`Check-out ${vHM(t)}${left?` · μένουν ${left}`:''}${d.next.length?` · ${d.next.length} για την επόμενη φορά`:''}`);
+ toast(`✓ Έγινε check-out ${vHM(t)}${left?` · μένουν ${left}`:''}${d.next.length?` · ${d.next.length} για την επόμενη φορά`:''}`);
 }
 
 /* ---------- κάρτα επίσκεψης ---------- */
@@ -6269,16 +6375,16 @@ function vCard(vid,o){
  const crew=[...per.keys()].map(u=>sbShort(u)||'μέλος').join(', ');
  const late=ss.filter(s=>s.created_at&&s.arrived_at&&Date.parse(s.created_at)-Date.parse(s.arrived_at)>15*6e4);
  const its=eItems(x=>x.vis===vid);
- const logs=Object.values(E.L).filter(l=>l.visit_id===vid).sort((a,b)=>String(b.changed_at).localeCompare(String(a.changed_at)));
+ const adm=sbAdmin(),logs=!adm?[]:Object.values(E.L).filter(l=>l.visit_id===vid).sort((a,b)=>String(b.changed_at).localeCompare(String(a.changed_at)));
  const fld={arrived_at:'Check-in',left_at:'Check-out',deleted:'Αφαίρεση',text:'Κείμενο'};
  const lv=x=>x&&/^\d{4}-\d\d-\d\dT|^\d{4}-\d\d-\d\d \d/.test(x)?vHM(x.replace(' ','T')):x;
  return `<article class="vcard${sp&&sp.open?' live':''}" data-vid="${esc(vid)}">
-<header><div>${o.proj?`<a class="vproj" href="#e-${esc(v.project_id)}">${esc(p?p.name:'Έργο')}</a>`:''}<b>${esc(dshort(v.day))}</b> <span class="vtime">${sp?`${vHM(sp.from)}–${sp.open?'τώρα':vHM(sp.to)}`:''}</span></div>${sp?`<span class="chip${sp.open?' wait':''}">${sp.open?'Σε εξέλιξη':vDur(sp.tot)}</span>`:''}</header>
+<header><div>${o.proj?`<a class="vproj" href="#e-${esc(v.project_id)}">${esc(p?p.name:'Έργο')}</a>`:''}<b>${esc(dshort(v.day))}</b> <span class="vtime">${sp?`${vHM(sp.from)}–${sp.open?'τώρα':vHM(sp.to)}`:''}</span></div>${sp?`<span class="chip${sp.open?' wait':''}">${sp.open?esc(vOpenChip(v,sp)):vDur(sp.tot)}</span>`:''}</header>
 <p class="vcrew">${esc(crew)}</p>
 ${split?`<ul class="vsplit">${[...grp.entries()].map(([k,us])=>`<li><b>${esc(us.map(u=>sbShort(u)||'μέλος').join(', '))}</b> ${esc(k)}</li>`).join('')}</ul>`:''}
-${ps.length?`<ul class="vposts">${ps.map(w=>`<li data-wid="${esc(w.id)}"><span class="tx">${esc(w.text)}</span><span class="meta"><span>${esc(vNm(w.created_by))} · ${esc(vHM(w.created_at||vNow()))}</span>${w.edited_at&&w.updated_by?`<span>διορθώθηκε (${esc(vNm(w.updated_by))}, ${esc(dshort(dayOf(w.edited_at)))} ${esc(vHM(w.edited_at))})</span>`:''}<button class="lnk" type="button" data-wedit="${esc(w.id)}">Διόρθωση</button></span></li>`).join('')}</ul>`:'<p class="empty vno">Δεν γράφτηκε ακόμη τι έγινε.</p>'}
+${ps.length?`<ul class="vposts">${ps.map(w=>`<li data-wid="${esc(w.id)}"><span class="tx">${esc(w.text)}</span><span class="meta"><span>${esc(vNm(w.created_by))} · ${esc(vHM(w.created_at||vNow()))}</span>${adm&&w.edited_at&&w.updated_by?`<span>διορθώθηκε (${esc(vNm(w.updated_by))}, ${esc(dshort(dayOf(w.edited_at)))} ${esc(vHM(w.edited_at))})</span>`:''}<button class="lnk" type="button" data-wedit="${esc(w.id)}">Διόρθωση</button></span></li>`).join('')}</ul>`:'<p class="empty vno">Δεν γράφτηκε ακόμη τι έγινε.</p>'}
 ${its.length?`<p class="vnx"><b>Για την επόμενη φορά:</b> ${its.map(x=>`${x.st==='done'?'<s>':''}${esc(x.text)}${x.st==='done'?'</s>':''}`).join(' · ')}</p>`:''}
-${late.length?`<p class="prog">Ώρες γραμμένες εκ των υστέρων: ${[...new Map(late.map(s=>[s.created_by+vHM(s.created_at),`${vNm(s.created_by)}, ${dshort(dayOf(s.created_at))} ${vHM(s.created_at)}`])).values()].map(esc).join(' · ')}</p>`:''}
+${adm&&late.length?`<p class="prog">Ώρες γραμμένες εκ των υστέρων: ${[...new Map(late.map(s=>[s.created_by+vHM(s.created_at),`${vNm(s.created_by)}, ${dshort(dayOf(s.created_at))} ${vHM(s.created_at)}`])).values()].map(esc).join(' · ')}</p>`:''}
 <form class="vadd" data-vadd="${esc(vid)}"><input maxlength="2000" placeholder="Πρόσθεσε τι έγινε" aria-label="Πρόσθεσε τι έγινε"><button class="btn" type="submit">Προσθήκη</button></form>
 <div class="vfoot">${sp&&sp.open?`<button class="btn cr" type="button" data-vdep="${esc(vid)}">Check-out</button>`:''}<button class="lnk" type="button" data-vfix="${esc(vid)}">Διόρθωση ωρών και ατόμων</button>${logs.length?`<details class="vlog"><summary>Ιστορικό αλλαγών (${logs.length})</summary><ul>${logs.map(l=>`<li>${esc(vNm(l.changed_by))} · ${esc(dshort(dayOf(l.changed_at)))} ${esc(vHM(l.changed_at))}: ${esc(fld[l.field]||l.field)}${l.tbl==='presence'&&(l.who=l.who||(l.who_worker?'w:'+l.who_worker:''))?` ${esc(sbShort(l.who)||'')}`:''} ${l.field==='deleted'?'':`${esc(lv(l.old_val)||'—')} → ${esc(lv(l.new_val)||'—')}`}</li>`).join('')}</ul></details>`:''}</div>
 </article>`;
@@ -6290,12 +6396,13 @@ function vRenderDet(pid){
  if(E.mode!=='sb'||!pid){w.hidden=true;return}
  w.hidden=false;
  const vs=vVisitsOf(pid).map(v=>({v,sp:vSpan(v.id)})).filter(x=>x.sp).sort((a,b)=>b.sp.from-a.sp.from);
- const tot=vs.reduce((s,x)=>s+(x.sp.open?0:x.sp.tot),0);
- $('dDiaryN').textContent=vs.length?`${vs.length} ${vs.length===1?'επίσκεψη':'επισκέψεις'} · ${vDur(tot)}`:'';
+ $('dDiaryN').textContent=vDetN(vs);
+ if(vDetHold(pid))return;const back=vDetKeep();
  const lim=E.vAll===pid?999:4;
- const live=vs.find(x=>x.sp.open);
+ const live=vs.find(x=>vLiveNow(x.v,x.sp));
  $('dDiary').innerHTML=(live?'':`<div class="bar"><button class="btn cr" type="button" data-varr="${esc(pid)}">Check-in εδώ</button>${vs.length?`<button class="btn" type="button" data-vpdf="${esc(pid)}">Αναφορά για το γραφείο</button>`:''}</div>`)+
   (vs.length?vs.slice(0,lim).map(x=>vCard(x.v.id)).join('')+(vs.length>lim?`<button class="lnk" type="button" data-vall="${esc(pid)}">Όλες οι επισκέψεις (${vs.length})</button>`:''):'<p class="empty">Καμία επίσκεψη ακόμη. Την επόμενη φορά πατήστε Check-in.</p>');
+ back();
 }
 
 /* ---------- κοινό ημερολόγιο και «Η μέρα μου» ---------- */
@@ -6378,14 +6485,14 @@ function vFixSave0(e){
  if(u){const a=vAt($('vfA').value||'09:00',v.day),l=$('vfLv').value?vAt($('vfLv').value,v.day):null;
   if(l&&Date.parse(l)<Date.parse(a)){$('vfMsg').textContent='Η ώρα που έφυγε είναι πριν από την ώρα που ήρθε.';return}
   vPut('pres',{id:eId(),visit_id:f.vid,user_id:u,arrived_at:a,left_at:l});n++}
- dlgShut($('vFix'));if(n){sbKick();toast('Διορθώθηκε. Φαίνεται ποιος το διόρθωσε και πότε.')}
+ dlgShut($('vFix'));if(n){sbKick();toast('Διορθώθηκε.')}
 }
 
 /* ---------- αναφορά για το γραφείο (εκτύπωση ή PDF) ---------- */
 function vReport(pid){
  const p=E.P[pid];if(!p)return;
  const vs=vVisitsOf(pid).map(v=>({v,sp:vSpan(v.id)})).filter(x=>x.sp).sort((a,b)=>a.sp.from-b.sp.from);
- const tot=vs.reduce((s,x)=>s+(x.sp.open?0:x.sp.tot),0);
+ const tot=vTot(vs);
  const open=eItems(x=>x.erg===pid&&x.kind==='todo'&&x.st!=='done');
  const rows=vs.map(x=>{const ps=vPosts(x.v.id);const its=eItems(i=>i.vis===x.v.id);
   return `<tr><td>${esc(dshort(x.v.day))}</td><td>${esc(vHM(x.sp.from))}–${esc(x.sp.open?'…':vHM(x.sp.to))}</td><td>${esc(x.sp.people.map(vFull).join(', '))}</td><td>${ps.map(w=>`${esc(w.text)} <i>(${esc(sbShort(w.created_by)||'')})</i>`).join('<br>')||'—'}${its.length?`<br><b>Για την επόμενη φορά:</b> ${its.map(i=>esc(i.text)).join(' · ')}`:''}</td></tr>`}).join('');
@@ -6396,7 +6503,7 @@ td:nth-child(1),td:nth-child(2){white-space:nowrap}h2{font-size:13pt;margin:18px
 @media print{body{margin:12mm}.np{display:none}}</style></head><body>
 <p class="np"><button onclick="print()">Εκτύπωση ή αποθήκευση PDF</button></p>
 <h1>${esc(p.name)}</h1><p class="s">${esc([p.place,p.desc].filter(Boolean).join(' · '))}</p>
-<p><span class="k"><b>Επισκέψεις:</b> ${vs.length}</span><span class="k"><b>Χρόνος ομάδας στο έργο:</b> ${esc(vDur(tot))}</span>${p.next?`<span class="k"><b>Επόμενη επίσκεψη:</b> ${esc(dshort(p.next))}</span>`:''}</p>
+<p><span class="k"><b>Επισκέψεις:</b> ${vs.length}</span><span class="k"><b>Χρόνος ομάδας στο έργο:</b> ${esc(vDur(tot))}${vs.some(x=>vLiveNow(x.v,x.sp))?' ως τώρα':''}</span>${p.next?`<span class="k"><b>Επόμενη επίσκεψη:</b> ${esc(dshort(p.next))}</span>`:''}</p>
 <table><thead><tr><th>Ημέρα</th><th>Ώρες</th><th>Ομάδα</th><th>Τι έγινε</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Καμία επίσκεψη.</td></tr>'}</tbody></table>
 ${open.length?`<h2>Ανοιχτές εκκρεμότητες</h2><ul>${open.map(i=>`<li>${esc(i.text)}${i.due?` (έως ${esc(dshort(i.due))})`:''}</li>`).join('')}</ul>`:''}
 <footer>BT Energy · ${esc(new Date().toLocaleString('el-GR'))} · ${esc(SM.me?sbFullName(SM.me):'')}</footer></body></html>`;
@@ -6440,13 +6547,13 @@ function vBoot(){
   if((b=t.closest('[data-wedit]'))){const w=E.W[b.dataset.wedit];if(!w)return;const li=b.closest('li');
    li.innerHTML=`<form class="vwed"><textarea maxlength="2000" rows="3">${esc(w.text)}</textarea><div class="bar"><button class="btn cr" type="submit">Αποθήκευση</button><button class="btn" type="button" data-wcancel>Άκυρο</button><button class="ibtn sbx" type="button" data-wdel>Διαγραφή</button></div></form>`;
    li.querySelector('textarea').focus();E.vEditing=w.id;return}
-  if((b=t.closest('[data-wcancel]'))){E.vEditing=null;E.sbSig='';vRenderAll();return}
+  if((b=t.closest('[data-wcancel]'))){document.activeElement.blur();E.vEditing=null;E.vLate='';E.sbSig='';vRenderAll();return}
   if((b=t.closest('[data-wdel]'))){const id=E.vEditing;eArm(b,()=>{if(id){vDel('posts',id);E.vEditing=null;sbKick()}});return}
  });
  document.addEventListener('submit',e=>{
   const f=e.target;
-  if(f.matches('.vadd')){e.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t)return;vPut('posts',{id:eId(),visit_id:f.dataset.vadd,kind:'done',text:t.slice(0,2000),edited_at:null});i.value='';sbKick();return}
-  if(f.matches('.vwed')){e.preventDefault();const id=E.vEditing,w=E.W[id],t=f.querySelector('textarea').value.trim();E.vEditing=null;if(!w)return;
+  if(f.matches('.vadd')){e.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t)return;i.blur();E.vLate='';vPut('posts',{id:eId(),visit_id:f.dataset.vadd,kind:'done',text:t.slice(0,2000),edited_at:null});i.value='';sbKick();return}
+  if(f.matches('.vwed')){e.preventDefault();const id=E.vEditing,w=E.W[id],t=f.querySelector('textarea').value.trim();document.activeElement.blur();E.vEditing=null;E.vLate='';E.sbSig='';if(!w)return;
    if(!t){vDel('posts',id)}else if(t!==w.text)vPut('posts',{...w,text:t.slice(0,2000),edited_at:vNow()});sbKick();return}
  });
  $('vdyF').addEventListener('change',e=>{E.vfil=e.target.value;vRenderDiary()});
@@ -6649,9 +6756,13 @@ function v9ErgaPost(){
  v9ErgaFilter();
 }
 function v9ErgaFilter(){
- const q=(V9.q||'').trim().toLowerCase();
- const qn=q.replace(/[\s-]/g,'');
- for(const w of document.querySelectorAll('#pList .pcw,#pDone .pcw,#pList>a.pc')){const a=w.matches('a')?w:w.querySelector('a[href^="#e-"]'),id=a?decodeURIComponent((a.getAttribute('href')||'').slice(3)):'',sp=String((E.P[id]||{}).supply||'').replace(/[\s-]/g,'');w.hidden=!!q&&!w.textContent.toLowerCase().includes(q)&&!(qn&&sp.includes(qn))}
+ const q=(V9.q||'').trim(),C=[...document.querySelectorAll('#pList .pcw,#pDone .pcw,#pList>a.pc')].map(w=>{const a=w.matches('a')?w:w.querySelector('a[href^="#e-"]');let id='';try{id=a?decodeURIComponent((a.getAttribute('href')||'').slice(3)):''}catch(e){}return {w,id,p:E.P[id]||{name:w.textContent},done:!!w.closest('#pDone')}});
+ const r=q?sFind(q,C,x=>sPrj(x.p)):null,ok=r?new Set(r.list):null;
+ for(const x of C)x.w.hidden=!!ok&&!ok.has(x);
+ const n=$('e9No');if(!n)return;
+ const inDone=V9.pf==='done',here=r?r.list.filter(x=>x.done===inDone).length:1,other=r?r.list.length-here:0;
+ n.hidden=!q||(here>0&&!r.near);
+ n.innerHTML=here?'Δεν βρέθηκε ακριβώς αυτό. Μήπως εννοείς:':`Δεν βρέθηκε έργο ${inDone?'στα ολοκληρωμένα':'σε εξέλιξη'}.${other?` <button class="lnk" type="button" data-pf="${inDone?'act':'done'}">Υπάρχει${other>1?'ουν '+other:''} ${inDone?'σε εξέλιξη':'στα ολοκληρωμένα'}</button>`:''}`;
 }
 
 /* ---------- ειδοποιήσεις ομάδας (καμπανάκι) ---------- */
@@ -6789,7 +6900,7 @@ function v9Boot(){
  $('pfTeamBody').addEventListener('click',sbTeamAct);$('pfTeamBody').addEventListener('submit',sbAddSubmit);
  // Έργα
  $('e9Seg').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;V9.pf=b.dataset.pf;v9ErgaPost()});
- $('e9Q').addEventListener('input',e=>{V9.q=e.target.value;v9ErgaFilter()});
+ $('e9Q').addEventListener('input',e=>{V9.q=e.target.value;v9ErgaFilter()});$('e9Q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
  // κατάσταση συγχρονισμού και ειδοποιήσεις διαχειριστή → τελεία στο προφίλ
  const mo=new MutationObserver(()=>v9Avi());
  for(const id of ['eSync','sbNote','sbMig'])if($(id))mo.observe($(id),{attributes:true,childList:true,characterData:true,subtree:true});
@@ -7014,14 +7125,13 @@ function p10Boot(){
 /* ===== v0.10.1 · Πρόγραμμα: αναζήτηση έργου και νέο έργο μέσα στο ίδιο φύλλο ===== */
 const vpRow=(id,name,sub,on)=>`<li><button type="button" class="vpick${on?' on':''}" data-vpp="${esc(id)}" aria-pressed="${!!on}"><b>${esc(name)}</b>${sub?`<span>${esc(sub)}</span>`:''}</button></li>`;
 function vpList(){
- const raw=$('vpQ').value.trim(),q=raw.toLowerCase(),cur=$('vpP').value;
+ const raw=$('vpQ').value.trim(),q=sFold(raw),cur=$('vpP').value;
  const all=Object.entries(E.P).filter(([k,x])=>x.status!=='done'||k===cur||k===V9.plKeep);
- const hit=([,x])=>!q||`${x.name} ${x.place||''} ${x.label||''}`.toLowerCase().includes(q);
  const last=id=>{try{const l=vLast(id);return l?l.sp.from:0}catch(e){return 0}};
- const L=all.filter(hit).sort((a,b)=>q?(+!String(b[1].name).toLowerCase().startsWith(q))-(+!String(a[1].name).toLowerCase().startsWith(q))||String(a[1].name).localeCompare(String(b[1].name),'el')
-  :(last(b[0])-last(a[0]))||String(a[1].name).localeCompare(String(b[1].name),'el'));
- const none=!q||'χωρίς έργο γραφείο αποθήκη άλλο'.includes(q);
- $('vpL').innerHTML=`<ul class="vpl">${none?vpRow('','Χωρίς έργο','γραφείο, αποθήκη, άλλο',V9.plSet&&!cur):''}${L.map(([k,x])=>vpRow(k,x.name,[x.place,x.status==='done'?'ολοκληρωμένο':''].filter(Boolean).join(' · '),k===cur)).join('')}</ul>`
+ const az=(a,b)=>String(a[1].name).localeCompare(String(b[1].name),'el'),R=q?sFind(raw,all.sort(az),([,x])=>sPrj(x)):null;
+ const L=R?R.list:all.sort((a,b)=>(last(b[0])-last(a[0]))||az(a,b));
+ const none=!q||sScore(raw,'χωρίς έργο','γραφείο αποθήκη άλλο')>0;
+ $('vpL').innerHTML=`${R&&R.near?'<p class="vh">Μήπως εννοείς</p>':''}<ul class="vpl">${none?vpRow('','Χωρίς έργο','γραφείο, αποθήκη, άλλο',V9.plSet&&!cur):''}${L.map(([k,x])=>vpRow(k,x.name,[x.place,x.status==='done'?'ολοκληρωμένο':''].filter(Boolean).join(' · '),k===cur)).join('')}</ul>`
   +(q&&!L.length?'<p class="empty">Δεν βρέθηκε έργο με αυτό το όνομα.</p>':'')
   +`<button type="button" class="vpick vpadd" data-vpnew><b>+ Νέο έργο${raw?` «${esc(raw.slice(0,60))}»`:''}</b><span>Φτιάχνεται εδώ, χωρίς να φύγεις από το πρόγραμμα</span></button>`;
 }
@@ -7041,7 +7151,7 @@ function vpNewOpen(){
 function vpNewAdd(){
  const name=$('vpNn').value.trim().slice(0,120),place=$('vpNp').value.trim().slice(0,120);
  if(!name){$('vpNm').textContent='Γράψε όνομα έργου.';$('vpNn').focus();return}
- const same=Object.entries(E.P).find(([,x])=>String(x.name).trim().toLowerCase()===name.toLowerCase()&&(!place||!x.place||String(x.place).toLowerCase()===place.toLowerCase()));
+ const same=Object.entries(E.P).find(([,x])=>sFold(x.name).trim()===sFold(name)&&(!place||!x.place||sFold(x.place).trim()===sFold(place)));
  if(same){vpPick(same[0]);toast(`Υπάρχει ήδη το «${same[1].name}»· μπήκε αυτό στο πρόγραμμα.`);return}
  const id=eId();
  ePut('erga',id,{name,place,desc:'',next:'',status:'active',created:new Date().toISOString()});
@@ -7063,6 +7173,184 @@ function vpBoot(){
 }
 
 
+/* ===== v0.12 · ζωντανές αλλαγές, ανανέωση με τράβηγμα, check-out που φαίνεται, φύλλα πάνω από το πληκτρολόγιο ===== */
+const APPV='v0.12';
+
+// ---------- πόση ώρα είστε εκεί: μετράει και η ανοιχτή επίσκεψη ----------
+const vLiveNow=(v,sp)=>!!(sp&&sp.open&&v&&v.day===isoDay(new Date()));   // ανοιχτή από άλλη μέρα = ξεχασμένο check-out
+const vTot=vs=>vs.reduce((s,x)=>s+(x.sp.open&&!vLiveNow(x.v,x.sp)?0:x.sp.tot),0);
+const vDetN=vs=>vs.length?`${vs.length} ${vs.length===1?'επίσκεψη':'επισκέψεις'} · ${vDur(vTot(vs))}${vs.some(x=>vLiveNow(x.v,x.sp))?' ως τώρα':''}`:'';
+const vOpenChip=(v,sp)=>vLiveNow(v,sp)?`Τώρα · ${vDur(sp.tot)}`:'Χωρίς check-out';
+function vTick(){
+ if(document.hidden||E.mode!=='sb'||!E.sel||E.sel==='gen'||$('v-erga').hidden)return;
+ const vs=vVisitsOf(E.sel).map(v=>({v,sp:vSpan(v.id)})).filter(x=>x.sp);
+ $('dDiaryN').textContent=vDetN(vs);
+ for(const c of document.querySelectorAll('#dDiary .vcard.live')){const v=E.V[c.dataset.vid],sp=v&&vSpan(v.id),h=c.querySelector('header .chip');if(sp&&sp.open&&h)h.textContent=vOpenChip(v,sp)}
+}
+
+// ---------- το ημερολόγιο ξαναζωγραφίζεται χωρίς να χάνεται ό,τι γράφεις ----------
+function vDetHold(pid){
+ const D=$('dDiary');if(D.dataset.pid!==pid){D.dataset.pid=pid;E.vEditing=null;E.vLate='';return false}
+ if(E.vEditing&&D.querySelector('.vwed'))return true;
+ const a=document.activeElement;if(a&&D.contains(a)&&a.matches('input,textarea')){E.vLate=pid;return true}   // γράφει τώρα: μόλις τελειώσει
+ return false;
+}
+function vDetKeep(){
+ const D=$('dDiary'),t=new Map(),o=new Set();
+ for(const f of D.querySelectorAll('.vadd')){const i=f.querySelector('input');if(i&&i.value)t.set(f.dataset.vadd,i.value)}
+ for(const c of D.querySelectorAll('.vcard'))if(c.querySelector('.vlog[open]'))o.add(c.dataset.vid);
+ return ()=>{for(const f of D.querySelectorAll('.vadd'))if(t.has(f.dataset.vadd))f.querySelector('input').value=t.get(f.dataset.vadd);
+  for(const c of D.querySelectorAll('.vcard'))if(o.has(c.dataset.vid)){const l=c.querySelector('.vlog');if(l)l.open=true}};
+}
+
+// ---------- ζωντανά: μόλις γράψει κάποιος άλλος, η βάση ειδοποιεί και το app φέρνει την αλλαγή ----------
+// Από εδώ έρχεται μόνο το «άλλαξε κάτι». Τα δεδομένα έρχονται με τον κανονικό συγχρονισμό, με τους ίδιους κανόνες πρόσβασης.
+// Αν η ζωντανή σύνδεση δεν είναι διαθέσιμη, μένει ο έλεγχος κάθε 30 δευτερόλεπτα.
+const RT={ws:null,ok:false,tok:'',ref:0,n:0,t:null,hb:null,ping:0,ev:null,at:0};
+const RTOP='realtime:bt-energy';
+function rtTables(){return ['projects','items',...(SM.dOk?['visits','presence','visit_posts']:[]),...(SM.plOk?['plans']:[]),...(SM.v7?['workers']:[])]}
+function rtSend(event,payload,topic){try{RT.ws.send(JSON.stringify({topic:topic||RTOP,event,payload,ref:String(++RT.ref),join_ref:topic?null:'1'}))}catch(e){}}
+function rtOff(){const w=RT.ws;RT.ws=null;RT.ok=false;clearInterval(RT.hb);if(w){w.onopen=w.onmessage=w.onclose=w.onerror=null;try{w.close()}catch(e){}}}
+function rtRetry(){clearTimeout(RT.t);if(document.hidden)return;const s=[2,5,10,30,60,300][Math.min(RT.n++,5)];RT.t=setTimeout(rtOn,s*1000+Math.random()*1500)}
+function rtHit(){   // πολλές αλλαγές μαζί = ένας συγχρονισμός
+ if(RT.ev)return;const w=Math.max(250,1200-(Date.now()-RT.at));
+ RT.ev=setTimeout(()=>{RT.ev=null;RT.at=Date.now();if(!document.hidden)sbSync()},w);
+}
+function rtOn(){
+ clearTimeout(RT.t);RT.t=null;
+ if(RT.ws&&(E.mode!=='sb'||!SBS))rtOff();   // αποσύνδεση
+ if(E.mode!=='sb'||!SBS||!SBS.at||document.hidden||RT.ws||typeof WebSocket!=='function'||!SM.me||!SM.me.active)return;
+ if(SBS.exp<Date.now()+30000){rtRetry();return}
+ let ws;try{ws=new WebSocket(SB.url.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SB.key)+'&vsn=1.0.0')}catch(e){rtRetry();return}
+ RT.ws=ws;RT.ok=false;
+ const drop=()=>{if(RT.ws!==ws)return;rtOff();sbPanel();rtRetry()};
+ ws.onclose=drop;ws.onerror=drop;
+ ws.onopen=()=>{
+  RT.tok=SBS.at;RT.ping=0;
+  rtSend('phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:rtTables().map(table=>({event:'*',schema:'public',table})),private:false},access_token:SBS.at});
+  RT.hb=setInterval(()=>{
+   if(RT.ping>=2){drop();return}   // δύο χτύποι χωρίς απάντηση: η σύνδεση έχει χαθεί
+   RT.ping++;rtSend('heartbeat',{},'phoenix');
+   if(SBS&&SBS.at!==RT.tok){RT.tok=SBS.at;rtSend('access_token',{access_token:SBS.at})}
+  },20000);
+ };
+ ws.onmessage=m=>{
+  let d;try{d=JSON.parse(m.data)}catch(e){return}
+  if(d.topic==='phoenix'){RT.ping=0;return}
+  if(d.topic!==RTOP)return;
+  if(d.event==='postgres_changes'){rtHit();return}
+  if(d.event==='phx_reply'&&d.payload&&d.payload.status==='error'){drop();return}
+  if(d.event==='system'&&d.payload&&d.payload.extension==='postgres_changes'){
+   if(d.payload.status==='ok'){const again=RT.n>0;RT.ok=true;RT.n=0;sbPanel();if(again)sbSync()}else if(RT.ok){RT.ok=false;sbPanel()}
+   return}
+  if(d.event==='phx_error'||d.event==='phx_close')drop();
+ };
+}
+function rtBoot(){
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(RT.t);rtOff()}else{RT.n=0;setTimeout(rtOn,400)}});
+ addEventListener('online',()=>{RT.n=0;rtOn()});
+ setInterval(()=>{if(RT.ws&&(E.mode!=='sb'||!SBS))rtOff();else if(!document.hidden&&!RT.ws&&!RT.t)rtOn()},30000);
+}
+
+// ---------- τράβηγμα προς τα κάτω = ανανέωση (iPhone από την αρχική οθόνη· στο Android το κάνει ο browser) ----------
+const PTR={y:0,x:0,on:false,d:0,busy:false};
+async function appFresh(){   // νέα έκδοση; τότε ξαναφορτώνει όλη η σελίδα
+ try{const r=await fetch('./index.html',{cache:'no-store'});if(!r.ok)return false;const m=/<p class="pfver">BT Energy · (v[\d.]+)<\/p>/.exec(await r.text());return !!(m&&m[1]!==APPV)}catch(e){return false}
+}
+async function appReload(){
+ if(PTR.busy)return;PTR.busy=true;ptrUi(1,true);
+ const t0=Date.now(),timeout=ms=>new Promise(r=>setTimeout(()=>r('late'),ms));
+ const [ver,ok]=await Promise.all([Promise.race([appFresh(),timeout(5000)]),Promise.race([E.mode==='sb'?sbSyncNow():E.mode==='gh'?Promise.resolve(ghSync()).then(()=>true):Promise.resolve(true),timeout(12000)])]);
+ if(ver===true&&!E.out.length){location.reload();return}
+ fetch('alerts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.items)){A.data=d;renderAlerts()}}).catch(()=>{});
+ rtOn();
+ await new Promise(r=>setTimeout(r,Math.max(0,600-(Date.now()-t0))));
+ PTR.busy=false;ptrUi(0);
+ toast(ok===true?'Ανανεώθηκε.':'Δεν υπάρχει σύνδεση· θα ξαναδοκιμάσει μόνο του.');
+}
+function ptrUi(k,spin){
+ let el=$('ptr');
+ if(!el){document.body.insertAdjacentHTML('beforeend','<div id="ptr" role="status" aria-label="Ανανέωση" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5v4h-4"/></svg></div>');el=$('ptr')}
+ el.hidden=k<=0;el.classList.toggle('spin',!!spin);el.classList.toggle('go',k>=1);
+ el.style.transform=`translate(-50%,${Math.round(k*46)-46}px)`;el.style.opacity=String(Math.min(1,k*1.2));
+ if(!spin)el.firstElementChild.style.transform=`rotate(${Math.round(k*270)}deg)`;else el.firstElementChild.style.transform='';
+}
+function ptrBoot(){
+ if(navigator.standalone!==true)return;
+ const free=t=>!PTR.busy&&scrollY<=0&&$('v-map').hidden&&!A.open&&!V9.nOpen&&!document.querySelector('dialog[open]')&&!document.body.classList.contains('rep-on')&&!(t.closest&&t.closest('input,textarea,select'));
+ addEventListener('touchstart',e=>{PTR.on=e.touches.length===1&&free(e.target);PTR.d=0;if(PTR.on){PTR.y=e.touches[0].clientY;PTR.x=e.touches[0].clientX}},{passive:true});
+ addEventListener('touchmove',e=>{
+  if(!PTR.on)return;const dy=e.touches[0].clientY-PTR.y,dx=Math.abs(e.touches[0].clientX-PTR.x);
+  if(PTR.d===0&&(dy<0||dx>Math.max(8,dy))){if(Math.abs(dy)>6||dx>8){PTR.on=false}return}
+  if(e.touches.length>1||scrollY>0){PTR.on=false;ptrUi(0);return}
+  PTR.d=Math.max(0,dy-14);ptrUi(Math.min(1,PTR.d/90));
+ },{passive:true});
+ const end=()=>{if(!PTR.on)return;PTR.on=false;if(PTR.d>=90)appReload();else if(PTR.d>0)ptrUi(0);PTR.d=0};
+ addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(PTR.on){PTR.on=false;PTR.d=0;ptrUi(0)}},{passive:true});
+}
+
+// ---------- πληκτρολόγιο: τα φύλλα και τα αποτελέσματα μένουν από πάνω του ----------
+function kbSync(){
+ const v=window.visualViewport,R=document.documentElement;if(!v)return;
+ const a=document.activeElement,typing=!!(a&&a.matches&&a.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'));
+ const hid=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop)),on=typing&&v.scale<1.05&&innerHeight-v.height>120;
+ R.style.setProperty('--kbb',(on?hid:0)+'px');R.style.setProperty('--kbt',(on?Math.max(0,Math.round(v.offsetTop)):0)+'px');R.style.setProperty('--kbh',(on?Math.round(v.height):innerHeight)+'px');
+ const was=R.classList.contains('kb');R.classList.toggle('kb',on);
+ if(on&&!was){kbTop();const sh=a.closest('.lsheet');if(sh)setTimeout(()=>{if(a.type==='search')sh.scrollTop+=a.getBoundingClientRect().top-sh.getBoundingClientRect().top-14;else try{a.scrollIntoView({block:'nearest'})}catch(e){}},60)}
+}
+function kbTop(){   // Έργα: η αναζήτηση ανεβαίνει ψηλά, ώστε τα αποτελέσματα να χωράνε πάνω από το πληκτρολόγιο
+ const a=document.activeElement;if(!a||(a.id!=='e9Q'&&a.id!=='mQ')||!matchMedia('(pointer:coarse)').matches)return;
+ const b=a.closest(a.id==='e9Q'?'.e9bar':'.msearch'),top=document.querySelector('.top');if(!b)return;
+ setTimeout(()=>{const y=b.getBoundingClientRect().top+scrollY-(top?top.getBoundingClientRect().height:0)-14;scrollTo({top:Math.max(0,y),behavior:'smooth'})},80);
+}
+function kbBoot(){
+ const v=window.visualViewport;if(!v)return;
+ v.addEventListener('resize',kbSync);v.addEventListener('scroll',kbSync);
+ document.addEventListener('focusin',()=>setTimeout(kbSync,60));document.addEventListener('focusout',()=>setTimeout(kbSync,60));
+}
+
+// ---------- check-out: φαίνεται πάντα ότι δεν έγινε ακόμη, και αν μείνει στη μέση το θυμίζει ----------
+const COK='wg.checkout.open.v1';
+function vDepPrep(vid,at){
+ const ps=vPosts(vid),m=$('vdMore'),a0=Math.min(...vSegs(vid).filter(s=>!s.left_at).map(s=>Date.parse(s.arrived_at)));
+ const now=ps.some(w=>Date.parse(w.created_at||vNow())>=a0);   // γράφτηκε κάτι από το check-in και μετά; τότε τα πεδία μένουν διπλωμένα
+ $('vdHas').hidden=!ps.length;
+ $('vdHas').innerHTML=ps.length?`<b>Ήδη γραμμένα:</b> ${ps.slice(-3).map(w=>esc(String(w.text).slice(0,90))).join(' · ')}`:'';
+ m.open=!now;$('vdMoreT').textContent=now?'Πρόσθεσε κι άλλο (προαιρετικά)':'Τι κάναμε και τι μένει (προαιρετικά)';
+ if(at&&$('vdDW').hidden)$('vdTm').value=vHM(at);
+ E.vdDone=false;E.vdAt=at||Date.now();vDepLbl();
+}
+function vDepLeft(){   // έκλεισε το φύλλο χωρίς check-out
+ store.set(COK,null);if(E.vdDone||!E.vd)return;
+ const v=E.V[E.vd.vid];if(v&&vSegs(v.id).some(s=>!s.left_at))toast(v.day===isoDay(new Date())?`Δεν έγινε check-out: είστε ακόμη στο ${pName(v.project_id)}.`:'Δεν έγινε check-out.');
+ v11Out();
+}
+function vDepHide(){   // κλείδωσε το κινητό ή άλλαξε εφαρμογή με το φύλλο ανοιχτό
+ const d=$('vDep');if(document.hidden&&d.open&&E.vd&&!E.vdDone)store.set(COK,{vid:E.vd.vid,at:E.vdAt||Date.now()});
+}
+function vHalf(){
+ const h=store.get(COK,null);if(!h||!h.vid)return null;
+ const v=E.V[h.vid];
+ if($('vDep').open)return null;
+ if(Date.now()-h.at>18*3600e3||(v&&!vSegs(h.vid).some(s=>!s.left_at))){store.set(COK,null);return null}
+ return v&&vLiveNow(v,vSpan(v.id))?{v,at:h.at}:null;
+}
+
+function v12Boot(){
+ rtBoot();ptrBoot();kbBoot();
+ setInterval(vTick,20000);
+ document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('#dDiary'))setTimeout(()=>{const p=E.vLate;const a=document.activeElement;if(p&&p===E.sel&&!(a&&$('dDiary').contains(a)&&a.matches('input,textarea'))){E.vLate='';vRenderDet(p)}},150)});
+ $('vDep').addEventListener('close',vDepLeft);
+ document.addEventListener('visibilitychange',vDepHide);addEventListener('pagehide',()=>{const d=$('vDep');if(d.open&&E.vd&&!E.vdDone)store.set(COK,{vid:E.vd.vid,at:E.vdAt||Date.now()})});
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-half]');if(!b)return;const h=store.get(COK,null),vid=b.dataset.half,v=E.V[vid];if(!v)return;
+  if(b.dataset.halfNo!==undefined){store.set(COK,null);v11Out();return}
+  vDepOpen(vid,h&&h.at);
+ });
+ $('vdTm').addEventListener('input',vDepLbl);
+ $('e9No').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(b){const t=$('e9Seg').querySelector(`[data-pf="${b.dataset.pf}"]`);if(t)t.click()}});
+}
+
 /* ===== v0.11 · εργάτες, στοιχεία έργου, ξεχασμένο check-out, αναφορά μέσα στο app ===== */
 // ---------- ποιος: μέλος (uuid) ή εργάτης ('w:<id>') ----------
 const vPk=s=>s.user_id||(s.worker_id?'w:'+s.worker_id:'');
@@ -7081,7 +7369,7 @@ const vChips=(box,ids,on)=>{box.innerHTML=ids.map(id=>vChipHtml(id,on.has(id))).
 function wkCreate(full){
  const t=String(full||'').trim().replace(/\s+/g,' ');if(!t)return null;
  const [f,...r]=t.split(' ');const first=f.slice(0,40),last=r.join(' ').slice(0,40);
- const same=Object.values(E.WK||{}).find(w=>String(w.first_name).toLowerCase()===first.toLowerCase()&&String(w.last_name||'').toLowerCase()===last.toLowerCase());
+ const same=Object.values(E.WK||{}).find(w=>sFold(w.first_name)===sFold(first)&&sFold(w.last_name||'')===sFold(last));
  if(same){if(same.active===false){vPut('workers',{...same,active:true});E.WK[same.id]={...same,active:true}}return 'w:'+same.id}
  const id=eId(),w={id,first_name:first,last_name:last,active:true};
  vPut('workers',w);E.WK={...(E.WK||{}),[id]:w};
@@ -7162,7 +7450,7 @@ function vFixSave(e){
  }
  if(bad){$('vfMsg').textContent=bad;return}
  for(const o of ops)o();
- dlgShut($('vFix'));if(n){sbKick();toast('Διορθώθηκε. Φαίνεται ποιος το διόρθωσε και πότε.')}
+ dlgShut($('vFix'));if(n){sbKick();toast('Διορθώθηκε.')}
 }
 
 // ---------- αναφορά για το γραφείο: μέσα στο app, με «Κλείσιμο» ----------
@@ -7226,12 +7514,14 @@ function v11Out(){
  const c=$('h9Out');if(!c)return;
  if(E.mode!=='sb'){c.hidden=true;return}
  const S=v11Stale(),g=E.geoAway&&vMine()&&vMine().visit_id===E.geoAway.vid?E.geoAway:null;
- if(!S.length&&!g){c.hidden=true;c.innerHTML='';return}
+ const hf=vHalf();
+ if(!S.length&&!g&&!hf){c.hidden=true;c.innerHTML='';return}
  const who=ss=>[...new Set(ss.map(vPk))].map(k=>k===vMe()?'εσύ':(vIsW(k)?wkShort(k):sbShort(k)||'μέλος')).join(', ');
- const h=(g?`<div class="o11"><p><b>Φαίνεται ότι έφυγες από ${esc(pName(E.V[g.vid].project_id))}</b> (${g.km<10?g.km.toFixed(1).replace('.',','):Math.round(g.km)} km μακριά). Ξέχασες το check-out;</p><div class="bar"><button class="btn cr" type="button" data-o11="${esc(g.vid)}">Check-out τώρα</button><button class="btn" type="button" data-o11stay="${esc(g.vid)}">Είμαι ακόμη εκεί</button></div></div>`:'')
+ const h=(hf?`<div class="o11"><p><b>Το check-out δεν ολοκληρώθηκε · ${esc(pName(hf.v.project_id))}</b><br>Άνοιξες τη σελίδα στις ${esc(vHM(hf.at))}, αλλά δεν πατήθηκε το κουμπί. Είστε ακόμη μέσα.</p><div class="bar"><button class="btn cr" type="button" data-half="${esc(hf.v.id)}">Check-out ${esc(vHM(hf.at))}</button><button class="btn" type="button" data-half="${esc(hf.v.id)}" data-half-no>Είμαστε ακόμη εκεί</button></div></div>`:'')
+  +(g&&!hf?`<div class="o11"><p><b>Φαίνεται ότι έφυγες από ${esc(pName(E.V[g.vid].project_id))}</b> (${g.km<10?g.km.toFixed(1).replace('.',','):Math.round(g.km)} km μακριά). Ξέχασες το check-out;</p><div class="bar"><button class="btn cr" type="button" data-o11="${esc(g.vid)}">Check-out τώρα</button><button class="btn" type="button" data-o11stay="${esc(g.vid)}">Είμαι ακόμη εκεί</button></div></div>`:'')
   +S.map(({v,ss})=>`<div class="o11"><p><b>Δεν έγινε check-out · ${esc(pName(v.project_id))}</b><br>${esc(dshort(v.day))}, από ${esc(vHM(Math.min(...ss.map(s=>Date.parse(s.arrived_at)))))} · ${esc(who(ss))}</p><div class="bar"><button class="btn cr" type="button" data-o11="${esc(v.id)}">Τι ώρα φύγατε;</button></div></div>`).join('');
  if(c.dataset.h===h&&!c.hidden)return;
- c.dataset.h=h;c.innerHTML=`<h2>Ξεχασμένο check-out</h2>${h}`;c.hidden=false;
+ c.dataset.h=h;c.innerHTML=`<h2>${S.length?'Ξεχασμένο check-out':'Check-out'}</h2>${h}`;c.hidden=false;
 }
 // από την ειδοποίηση των 16:00: #out-<επίσκεψη>
 function v11OutHash(){
@@ -7276,7 +7566,7 @@ function v11Boot(){
  setTimeout(()=>v11Geo(true),3000);setInterval(()=>v11Geo(),60000);
 }
 
-eSetKind('todo');eInit();sbBoot();vBoot();v9Boot();p10Boot();vpBoot();v11Boot();
+eSetKind('todo');eInit();sbBoot();vBoot();v9Boot();p10Boot();vpBoot();v11Boot();v12Boot();
 if(window.fetch)fetch('equipment.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&(Array.isArray(d.studies)||Array.isArray(d.library))){EQ.data=d;renderStudies();renderLib()}}).catch(()=>{});
 route();mInit();
 }
