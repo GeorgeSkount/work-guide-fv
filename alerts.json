@@ -1,7 +1,37 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "method": "Αυτόματος καθημερινός έλεγχος",
  "items": [
+  {
+   "id": "dam-ape-mme-b",
+   "cat": "sub",
+   "date": "2026-12-23",
+   "due": "2027-02-26",
+   "t": "Τρίπολη, Μεγαλόπολη (ΕΣΔΙΜ): 60 εκατ. € για ΑΠΕ σε νέες και υφιστάμενες ΜΜΕ, με ΦΒ + μπαταρία για ιδιοκατανάλωση",
+   "x": "Δύο προσκλήσεις ΔΑΜ (Β΄ φάση): υφιστάμενες ΜΜΕ 20 εκατ. € (10 εκατ. € για ΕΣΔΙΜ Μεγαλόπολης, που περιλαμβάνει τους Δήμους Μεγαλόπολης, Τριπόλεως, Γορτυνίας και Οιχαλίας) και νέες/υπό σύσταση ΜΜΕ 40 εκατ. € (20 εκατ. € για Μεγαλόπολη). Αιτήσεις στο ΟΠΣΚΕ από 28/12/2026 13:00 έως 26/2/2027 14:00· επιχορηγούμενος π/υ 300.000 € έως 12 εκατ. € ανά σχέδιο, ένταση έως 65% (πολύ μικρές/μικρές) και 55% (μεσαίες) για δαπάνες άρθρου 41 ΓΑΚ. Αποκλείονται αιολικά και ΦΒ προς πώληση· κατ’ εξαίρεση ενισχύονται νέα ΦΒ σε συνδυασμό με αποθήκευση για αυτοπαραγωγή και ιδιοκατανάλωση.",
+   "st": "Ανοιχτή πρόσκληση",
+   "sc": "ok",
+   "src": [
+    [
+     "ΕΥΔΑΜ – Υφιστάμενες ΜΜΕ (23/12/2026)",
+     "https://eydam.gr/en/23-12-2026-prosklisi-ypovolis-aitiseon-chrimatodotisis-sti-drasi-enischysi-ependytikon-schedion-yfistamenon-mikromesaion-epicheiriseon-gia-tin-proothisi-tis-paragogis-energeias-apo-ananeosimes/"
+    ],
+    [
+     "ΕΥΔΑΜ – Νέες/υπό σύσταση ΜΜΕ (23/12/2026)",
+     "https://eydam.gr/en/23-12-2026-prosklisi-ypovolis-aitiseon-chrimatodotisis-sti-drasi-enischysi-ependytikon-schedion-neon-kai-ypo-systasi-mikromesaion-epicheiriseon-gia-tin-proothisi-tis-paragogis-energeias-apo-an/"
+    ],
+    [
+     "ΕΥΔΑΜ – Πρόσκληση υφιστάμενων ΜΜΕ (PDF)",
+     "https://eydam.gr/wp-content/uploads/2026/12/2.2.5.2.1-Υφιστάμενες-ΜΜΕ-Ενέργεια-ΔΑΜ-Β-Φάση_vol.2_9Η52Η-73Υ.pdf"
+    ],
+    [
+     "businessvoice (29/12/2026)",
+     "https://businessvoice.gr/epicheiriseis/1010102/dikaii-metavasi-60-ekat-energeiakes-ependyseis-mme/"
+    ]
+   ],
+   "note": "",
+   "imp": true
+  },
   {
    "id": "apothikefsi-autonomes-23",
    "cat": "sub",
